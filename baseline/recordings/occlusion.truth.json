@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "clip": "occlusion.mp4",
+  "fps": 29.567,
+  "frame_count": 1501,
+  "blinks": [
+    0.5411,
+    2.1477,
+    3.2469,
+    8.1341,
+    9.7744,
+    11.0427,
+    12.8522,
+    18.8386,
+    19.887,
+    20.9524,
+    21.984,
+    24.9433,
+    26.3808,
+    31.5893,
+    33.1281,
+    34.5994,
+    37.9477,
+    45.0671,
+    46.3693,
+    47.7221,
+    48.8721,
+    50.0051
+  ],
+  "annotated_at": "2026-08-22T16:42:43",
+  "annotator_note": "Confirmed on 6x-enlarged crops (spot-checked frames 15-17 and 325-328 in detail; both show a full open-closed-open cycle). Two separate hand-over-face events are visible in the raw video (around frames 130-215 and 420-530, located with a coarse full-frame scan) and neither overlaps any of these 22 spans -- detection stayed at 100% through the hand events (MediaPipe kept tracking through the partial occlusion) but they never crossed the blink threshold, so this list is not contaminated by them. Finding: Blink F1 1.000, open spread 0.018 and no false interval alarms; this hand-occlusion take retains detectable face landmarks."
+}

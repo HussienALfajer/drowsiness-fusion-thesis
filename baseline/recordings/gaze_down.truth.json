@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "clip": "gaze_down.mp4",
+  "fps": 29.768,
+  "frame_count": 1501,
+  "blinks": [
+    1.1086,
+    2.8218,
+    4.2663,
+    6.8866,
+    9.6748,
+    14.1091,
+    36.281,
+    39.1024,
+    39.8414,
+    40.58,
+    44.5781,
+    47.803
+  ],
+  "annotated_at": "2026-10-02",
+  "annotator_note": "Headless contact-sheet annotation by Codex: raw eye-region sequences around EAR/blendshape-assisted candidates visually reviewed, full-face 1 s overviews; schedules used for navigation only. Not blinded; one annotator, no inter-rater validation. Calibration mouth opening is excluded from yawn truth. Finding: Reading posture lowers the eyelids for many seconds while iris remains visible; this is not a long closure or a fatigue head drop. Blink visibility during desk reading is limited. Measurement: Desk reading yields minimum open EAR 0.018 and spread 0.091, four false long closures and 17.468 s RED; no head-drop FP.",
+  "sequence": "",
+  "person": "P1",
+  "long_closures": [],
+  "yawns": [],
+  "head_drops": []
+}

@@ -1,0 +1,59 @@
+{
+  "version": 2,
+  "clip": "closures.mp4",
+  "fps": 29.781,
+  "frame_count": 2101,
+  "blinks": [
+    1.3096,
+    8.2939,
+    10.8123,
+    14.103,
+    22.4976,
+    25.6875,
+    29.5155,
+    31.3287,
+    34.0486,
+    42.9468,
+    45.163,
+    53.1547,
+    55.7402,
+    59.501,
+    60.9113,
+    62.1201,
+    63.1611,
+    65.8474,
+    70.1454
+  ],
+  "annotated_at": "2026-10-02",
+  "annotator_note": "Headless contact-sheet annotation by Codex: raw eye-region sequences around EAR/blendshape-assisted candidates visually reviewed, full-face 1 s overviews; schedules used for navigation only. Not blinded; one annotator, no inter-rater validation. Calibration mouth opening is excluded from yawn truth. Finding: The 70 s take contains five scripted long closures and one short instruction performed for about 1 s; short closures at 22/42/52/62 s were visible. Guided mouth opening is not a yawn event. Measurement: Six sustained closures matched, but four extra long-closure alarms and one late-calibration yawn; blink F1 0.692. Eye calibration rejected: no measured EAR separation.",
+  "sequence": "",
+  "person": "P1",
+  "long_closures": [
+    [
+      26.49,
+      27.9
+    ],
+    [
+      31.83,
+      32.84
+    ],
+    [
+      36.27,
+      37.74
+    ],
+    [
+      46.64,
+      48.15
+    ],
+    [
+      57.02,
+      58.52
+    ],
+    [
+      66.99,
+      68.22
+    ]
+  ],
+  "yawns": [],
+  "head_drops": []
+}

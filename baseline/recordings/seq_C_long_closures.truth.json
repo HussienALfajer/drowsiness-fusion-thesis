@@ -1,0 +1,59 @@
+{
+  "version": 2,
+  "clip": "seq_C_long_closures.mp4",
+  "fps": 29.77,
+  "frame_count": 2701,
+  "blinks": [
+    1.2093,
+    3.5942,
+    6.7854,
+    9.6742,
+    19.1132,
+    22.9426,
+    29.9966,
+    33.8596,
+    38.6967,
+    40.7121,
+    42.3917,
+    51.5956,
+    58.4145,
+    59.4894,
+    60.6651,
+    82.1633,
+    85.5223,
+    88.4783,
+    90.0235
+  ],
+  "annotated_at": "2026-10-02",
+  "annotator_note": "Headless contact-sheet annotation by Codex: raw eye-region sequences around EAR/blendshape-assisted candidates visually reviewed, full-face 1 s overviews; schedules used for navigation only. Not blinded; one annotator, no inter-rater validation. Calibration mouth opening is excluded from yawn truth. Finding: Six sustained closures verified on boundary contact sheets; actual closures are about 0.94-2.19 s, shorter than the intended 1.5-3 s schedule. Measurement: All six long closures matched (one extra), warning latency 1.052 s; eight missed blinks lower blink F1 to 0.609. RED 3.292 s occurs through the warning override, max index 47.772.",
+  "sequence": "C",
+  "person": "P1",
+  "long_closures": [
+    [
+      25.06,
+      26.03
+    ],
+    [
+      35.54,
+      36.48
+    ],
+    [
+      45.68,
+      47.87
+    ],
+    [
+      55.76,
+      56.84
+    ],
+    [
+      65.67,
+      67.01
+    ],
+    [
+      75.61,
+      77.49
+    ]
+  ],
+  "yawns": [],
+  "head_drops": []
+}

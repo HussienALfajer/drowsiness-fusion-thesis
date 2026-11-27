@@ -1,0 +1,8 @@
+﻿Laufende Nummer;Zeitstempel (ISO 8601);Bildnummer;Beginn in Sekunden;Ende in Sekunden;Dauer in ms;Kleinster Augenöffnungswert;Art des Ereignisses;Beginn (ISO 8601);Warnung erreicht;Spitzenwert (MAR oder Grad)
+1;2026-10-02T02:21:42;23;0,573;0,708;134,9;0,0836;Blinzler;2026-10-02T02:21:42;;
+2;2026-10-02T02:21:43;46;1,349;1,484;134,9;0,0871;Blinzler;2026-10-02T02:21:43;;
+3;2026-10-02T02:21:44;72;2,226;2,361;134,9;0,0878;Blinzler;2026-10-02T02:21:44;;
+4;2026-10-02T02:21:45;98;3,070;3,238;168,7;0,0701;Blinzler;2026-10-02T02:21:44;;
+5;2026-10-02T02:21:46;129;4,048;4,284;236,1;0,0540;Blinzler;2026-10-02T02:21:45;;
+6;2026-10-02T02:21:47;155;5,026;5,161;134,9;0,0827;Blinzler;2026-10-02T02:21:46;;
+7;2026-10-02T02:21:48;184;5,970;6,139;168,7;0,0787;Blinzler;2026-10-02T02:21:47;;

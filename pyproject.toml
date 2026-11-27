@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drowsyfusion"
+version = "0.1.0"
+description = "Camera-based drowsiness index through visual feature fusion (thesis)"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "blinkdetect",  # installed editable from ./baseline
+    "numpy<2",
+    "pandas>=2.2,<2.3",
+    "scipy>=1.13,<1.16",
+    "scikit-learn>=1.5,<1.8",
+    "pyarrow>=16,<21",
+    "matplotlib>=3.8,<3.11",
+    "fastapi>=0.115,<0.120",
+    "uvicorn[standard]>=0.30,<0.36",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27,<0.29"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

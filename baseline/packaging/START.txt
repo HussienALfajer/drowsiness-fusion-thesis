@@ -1,0 +1,146 @@
+Blinzelerkennung – Prototyp
+============================
+
+WICHTIG VOR DEM START: Diesen ZIP-Ordner vollständig entpacken (Rechtsklick
+auf die ZIP-Datei -> "Alle extrahieren"), dann erst BlinkDetection.exe aus
+dem entpackten Ordner starten. Ein Doppelklick direkt aus der ZIP-Vorschau
+heraus (ohne vorheriges Entpacken) kann dazu führen, dass Windows nicht alle
+Dateien findet und die Meldung "Modelldatei fehlt" erscheint, obwohl sie
+vorhanden ist.
+
+Start: BlinkDetection.exe im entpackten Ordner doppelklicken.
+
+Python und ein separater Modelldownload sind nicht erforderlich. Den gesamten
+Ordner behalten, insbesondere _internal; die .exe allein reicht nicht.
+In einen beschreibbaren Ordner entpacken, z. B. unter Dokumente.
+Dies ist ein Prototyp, keine medizinisch validierte Müdigkeitserkennung.
+Die Anzeigen dürfen nicht zur Beurteilung der Fahrtüchtigkeit verwendet werden.
+
+- Eine Webcam wird benötigt. Beim ersten "Start"-Klick im Fenster öffnet
+  Windows evtl. eine Sicherheitsabfrage für Kamerazugriff – bitte erlauben.
+- Das Kamera-Öffnen dauert ca. 3–4 Sekunden ("Kamera wird geöffnet …").
+- Nach "Start" beginnt die geführte Kalibrierung automatisch: 10 Sekunden
+  normal blinzeln, dann nach Bildschirmansage 3 Sekunden Mund geschlossen
+  und 3 Sekunden Mund weit offen, mit Pausen insgesamt etwa 20 Sekunden.
+  "Kalibrieren" wiederholt den Ablauf. Automatische Grenzwerte werden
+  angezeigt und können manuell überschrieben werden. Abgelehnte Kalibrierung
+  verwendet gekennzeichnete Ersatzwerte, keine behauptete Personenanpassung.
+- Neben den Augen wird auch der Mund ausgewertet: eine Mundöffnung von
+  mindestens 1,2 Sekunden zählt als Gähnen (Anzeige "Gähnvorgänge").
+- "Videodatei öffnen" wertet eine Aufnahme (MP4, AVI, MOV, MKV, WMV, M4V)
+  statt der Kamera aus. "Kamera wählen" schaltet zurück auf die Kamera.
+- Lange Augenschließungen, ihre Warnung und Kopfhaltung werden zusätzlich
+  angezeigt. Der regelbasierte Müdigkeitsindex (0–100) mit Ampel benötigt
+  zuerst 30 Sekunden gültige Daten nach der Augenphase; eine aktive lange
+  Schließwarnung kann schon vorher ROT erzwingen. Gewichte sind einstellbar.
+- Jede Messung wird automatisch nach data\ (neben der .exe) als CSV
+  aufgezeichnet; "CSV-Export" kopiert die Datei an einen frei wählbaren Ort.
+  Die Spalte "Quelle" nennt die Videodatei bzw. die Kamera.
+- Esc oder Q schließt das Fenster.
+- Ein Konsolenfenster bleibt im Hintergrund offen – das ist normal und zeigt
+  Diagnosemeldungen, falls etwas nicht funktioniert.
+
+Falls examples\sample_clip.mp4 mitgeliefert wurde, kann es über
+"Videodatei öffnen" geprüft werden. Es dauert nur 6,7 Sekunden und ist damit
+zu kurz für eine vollständige Kalibrierung oder Müdigkeitsbewertung.
+Für diese Prüfung die Webcam verwenden und den Anweisungen folgen.
+Die Oberfläche ist zwischen Deutsch und Englisch umschaltbar.
+
+Falsche Kamera öffnet sich (z. B. Rückkamera statt Frontkamera)
+-----------------------------------------------------------------
+Solange noch keine Kamera gewählt wurde, startet das Programm mit der Kamera,
+deren Gerätename sie als Frontkamera ausweist (z. B. "Surface Camera Front");
+die Infrarotkamera von Windows Hello wird dabei nie gewählt. Passt das nicht,
+im Toolbar-Button "Kamera wählen" (links neben "Start") das richtige
+Vorschaubild anklicken – jede Kamera wird mit Bild und Gerätenamen gezeigt,
+die Auswahl wird gespeichert und bei jedem künftigen Start verwendet.
+"Neu suchen" findet eine eben angesteckte USB-Kamera. Der Button ist
+deaktiviert, während eine Messung läuft – vorher auf "Stopp" klicken.
+
+"Modelldatei fehlt" trotz vollständigem Entpacken
+-----------------------------------------------------------------
+1. Prüfen, ob der Ordner "_internal" direkt neben BlinkDetection.exe liegt
+   und nicht leer ist (er muss mehrere hundert MB enthalten).
+2. Falls Windows Defender / ein Virenscanner eine Datei meldet: den genauen
+   Hinweis an den Absender schicken. Schutzprogramme nicht deaktivieren und
+   keine pauschale Ausnahme anlegen.
+3. Falls das Problem bestehen bleibt, bitte eine Kopie des Konsolenfensters
+   (Text oder Screenshot) an uns schicken.
+
+Umlaute oder andere Sonderzeichen im Ordnerpfad (z. B. im Windows-
+Benutzernamen) sind kein Problem.
+
+Kein Quellcode ist in diesem Paket enthalten.
+
+------------------------------------------------------------------
+
+Blink Detection – Prototype
+============================
+
+IMPORTANT BEFORE STARTING: Fully extract this ZIP folder first (right-click
+the ZIP -> "Extract All"), then run BlinkDetection.exe from the extracted
+folder. Double-clicking the exe directly from within the ZIP preview
+(without extracting first) can make Windows unable to find all files and
+trigger a "model file missing" message even though it is present.
+
+Start: double-click BlinkDetection.exe in the extracted folder.
+
+No Python installation or separate model download is required. Keep the whole
+folder, especially _internal; the exe alone is not enough. Extract to a
+writable folder, for example under Documents.
+This is a prototype, not medically validated drowsiness detection. Do not use
+the displays to assess fitness to drive.
+
+- A webcam is required. Windows may show a camera-permission prompt on the
+  first "Start" click – please allow it.
+- Opening the camera takes about 3–4 seconds ("Opening camera …").
+- "Start" automatically begins guided calibration: blink normally for
+  10 seconds, then follow the prompts for 3 seconds with your mouth closed
+  and 3 seconds with it wide open, about 20 seconds including pauses.
+  "Calibrate" repeats the sequence. Automatic thresholds are displayed and
+  can be manually overridden. Rejected calibration uses labelled fallback
+  values rather than claiming a personal adjustment.
+- Besides the eyes the mouth is evaluated too: a mouth opening of at least
+  1.2 seconds counts as a yawn (shown as "Yawns").
+- "Open video file" analyses a recording (MP4, AVI, MOV, MKV, WMV, M4V)
+  instead of the camera. "Select camera" switches back to the camera.
+- Long eye closures, their warning and head posture are also displayed.
+  The rule-based fatigue index (0–100) and traffic light first need
+  30 seconds of valid data after eye calibration; an active long-closure
+  warning can force RED earlier. Feature weights can be adjusted.
+- Every session is recorded automatically to data\ (next to the .exe) as a
+  CSV file; "CSV-Export" copies it to a location of your choice. The
+  "Source" column names the video file or the camera.
+- Esc or Q closes the window.
+- A console window stays open in the background – that is expected and
+  shows diagnostic messages if something goes wrong.
+
+If examples\sample_clip.mp4 is included, use "Open video file" to try it.
+It is only 6.7 seconds long, too short for complete calibration or fatigue
+assessment. Use the webcam and follow the prompts for that test.
+The interface can switch between German and English.
+
+Wrong camera opens (e.g. rear camera instead of front)
+-----------------------------------------------------------------
+Until a camera has been chosen, the program starts with the camera whose
+device name marks it as the front camera (e.g. "Surface Camera Front"); the
+Windows Hello infrared camera is never chosen. If that is not right, use the
+"Select camera" toolbar button (next to "Start") and click the right preview
+– every camera is shown with its picture and device name, and the choice is
+saved for every future start. "Rescan" finds a USB camera that was just
+plugged in. The button is disabled while a measurement is running – click
+"Stop" first.
+
+"Model file missing" despite extracting fully
+-----------------------------------------------------------------
+1. Check that the "_internal" folder sits right next to BlinkDetection.exe
+   and is not empty (it should contain several hundred MB).
+2. If Windows Defender / an antivirus flags a file, send the exact warning
+   to the sender. Do not disable protection or add a blanket exclusion.
+3. If it still happens, please send us the console window's text or a
+   screenshot.
+
+Umlauts or other special characters in the folder path (for example in the
+Windows user name) are not a problem.
+
+No source code is included in this package.

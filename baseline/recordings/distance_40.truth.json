@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "clip": "distance_40.mp4",
+  "fps": 29.774,
+  "frame_count": 1501,
+  "blinks": [
+    1.1755,
+    4.1311,
+    8.766,
+    11.7552,
+    14.5093,
+    22.3013,
+    24.9547,
+    27.3057,
+    30.1605,
+    32.478,
+    34.7619,
+    36.9786,
+    39.5983,
+    41.9829,
+    44.4683,
+    47.6926
+  ],
+  "annotated_at": "2026-10-02",
+  "annotator_note": "Headless contact-sheet annotation by Codex: raw eye-region sequences around EAR/blendshape-assisted candidates visually reviewed, full-face 1 s overviews; schedules used for navigation only. Not blinded; one annotator, no inter-rater validation. Calibration mouth opening is excluded from yawn truth. Finding: Clear frontal eye crops at 40 cm; wide calibration mouth phase excluded as a yawn. Measurement: Blink F1 0.700 with no FP blinks, one false long closure and one late-calibration yawn. Minimum nominally open EAR 0.041 despite frontal capture.",
+  "sequence": "",
+  "person": "P1",
+  "long_closures": [],
+  "yawns": [],
+  "head_drops": []
+}

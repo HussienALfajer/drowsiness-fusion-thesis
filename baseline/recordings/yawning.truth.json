@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "clip": "yawning.mp4",
+  "fps": 29.758,
+  "frame_count": 1800,
+  "blinks": [
+    3.5957,
+    5.948,
+    8.3339,
+    11.0559,
+    21.2716,
+    28.0261,
+    31.0841,
+    33.3356,
+    42.1399,
+    45.7356,
+    55.044,
+    56.9931
+  ],
+  "annotated_at": "2026-10-02",
+  "annotator_note": "Headless contact-sheet annotation by Codex: raw eye-region sequences around EAR/blendshape-assisted candidates visually reviewed, full-face 1 s overviews; schedules used for navigation only. Not blinded; one annotator, no inter-rater validation. Calibration mouth opening is excluded from yawn truth. Finding: Three sustained yawns verified on boundary contact sheets; eye squints during them retain iris, not full long closures. Guided calibration mouth opening excluded; interval uncertainty about 0.2 s. Measurement: All three yawns matched with no FP yawns; four false long closures and four FP blinks on yawn squints, blink F1 0.632.",
+  "sequence": "",
+  "person": "P1",
+  "long_closures": [],
+  "yawns": [
+    [
+      22.7,
+      27.4
+    ],
+    [
+      35.25,
+      40.15
+    ],
+    [
+      48.65,
+      54.1
+    ]
+  ],
+  "head_drops": []
+}

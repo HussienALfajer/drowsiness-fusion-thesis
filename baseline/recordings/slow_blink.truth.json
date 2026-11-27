@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "clip": "slow_blink.mp4",
+  "fps": 29.734,
+  "frame_count": 1501,
+  "blinks": [
+    1.2444,
+    3.4809,
+    6.7768,
+    10.4426,
+    13.3013,
+    16.1936,
+    19.1027,
+    21.8605,
+    24.5678,
+    26.9725,
+    29.1585,
+    31.5632,
+    34.3882,
+    37.0619,
+    39.4498,
+    41.6527,
+    43.5865,
+    45.7221,
+    48.7153,
+    50.0605
+  ],
+  "annotated_at": "2026-08-22T16:42:43",
+  "annotator_note": "All 20 spans confirmed visually as a full open-to-closed-to-open cycle on contact sheets covering every frame of every span. Every span lasts 538-1145 ms (measured from this clip's own 29.7 fps), i.e. all of them exceed blink.BlinkSettings.max_blink_ms=500 -- by the detector's own definition every one of these deliberate slow blinks is a long closure, not a blink. That boundary is what this condition exists to probe. Finding: Legacy v1 truth labels seventeen >500 ms closures as blinks: current blink F1 0.111 and sixteen long events are schema/classification disagreement, not sixteen confirmed physical false closures."
+}

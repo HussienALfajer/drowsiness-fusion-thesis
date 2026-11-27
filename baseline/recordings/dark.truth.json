@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "clip": "dark.mp4",
+  "fps": 29.754,
+  "frame_count": 1500,
+  "blinks": [],
+  "annotated_at": "2026-10-02",
+  "annotator_note": "Headless contact-sheet annotation by Codex: raw eye-region sequences around EAR/blendshape-assisted candidates visually reviewed, full-face 1 s overviews; schedules used for navigation only. Not blinded; one annotator, no inter-rater validation. Calibration mouth opening is excluded from yawn truth. Fixed raw eye crops at 10 Hz also checked through dropouts; dark inspected with gamma 0.25. Finding: Unscorable: even gamma-0.25 raw-eye contact sheets retain block-compressed eyes with no resolvable lid boundaries; empty event lists mean no verifiable marks, not no events. Signal/detection measurements only. Measurement: Unscorable: compressed raw eyes do not resolve lid boundaries. Signal measurements only; no event scores or inferred absence of events.",
+  "sequence": "",
+  "person": "P1",
+  "long_closures": [],
+  "yawns": [],
+  "head_drops": []
+}

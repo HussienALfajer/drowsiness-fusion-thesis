@@ -1,0 +1,32 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+data/
+config/datasets.json
+
+# Baseline: model and videos are not versioned (truth files are)
+baseline/models/*.task
+baseline/recordings/*
+!baseline/recordings/*.truth.json
+baseline/data/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# LaTeX build products
+thesis/*.aux
+thesis/*.bbl
+thesis/*.bcf
+thesis/*.blg
+thesis/*.fdb_latexmk
+thesis/*.fls
+thesis/*.log
+thesis/*.out
+thesis/*.run.xml
+thesis/*.toc
+thesis/*.synctex.gz

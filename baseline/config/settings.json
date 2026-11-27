@@ -1,0 +1,100 @@
+{
+  "camera": {
+    "index": 0,
+    "width": 640,
+    "height": 480,
+    "backends": [
+      "MSMF",
+      "DSHOW"
+    ],
+    "prefer_front": true
+  },
+  "signal": {
+    "median_window": 3,
+    "calibration_seconds": 10.0,
+    "min_separation": 0.08,
+    "t_close_factor": 0.35,
+    "t_open_factor": 0.55,
+    "perclos_closed_factor": 0.2,
+    "track_baseline": true,
+    "baseline_window_s": 30.0
+  },
+  "blink": {
+    "min_closed_ms": 70.0,
+    "max_blink_ms": 500.0,
+    "reopen_ms": 40.0,
+    "gap_bridge_ms": 300.0,
+    "long_closure_warn_ms": 1000.0
+  },
+  "yawn": {
+    "mar_threshold": 0.32,
+    "min_open_ms": 1200.0,
+    "close_confirm_ms": 250.0
+  },
+  "perclos": {
+    "window_s": 60.0,
+    "min_validity": 0.5
+  },
+  "pose": {
+    "max_yaw_deg": 25.0,
+    "max_pitch_deg": 20.0
+  },
+  "csv": {
+    "dialect": "excel_de",
+    "sample_every_n": 1
+  },
+  "ui": {
+    "language": "de",
+    "graph_seconds": 10.0,
+    "calibrate_on_start": true
+  },
+  "calibration": {
+    "mouth_closed_s": 3.0,
+    "mouth_open_s": 3.0,
+    "phase_gap_s": 1.0,
+    "yawn_factor": 0.6,
+    "min_mouth_separation": 0.15
+  },
+  "posture": {
+    "turn_deg": 15.0,
+    "tilt_deg": 12.0,
+    "hysteresis_deg": 3.0,
+    "head_drop_deg": 15.0,
+    "head_drop_min_ms": 2000.0,
+    "head_drop_release_ms": 300.0
+  },
+  "fatigue": {
+    "perclos_weight": 30.0,
+    "long_closure_weight": 20.0,
+    "blink_duration_weight": 15.0,
+    "yawn_weight": 15.0,
+    "head_drop_weight": 10.0,
+    "blink_rate_weight": 10.0,
+    "perclos_normal": 0.075,
+    "perclos_severe": 0.15,
+    "long_closure_normal": 0.0,
+    "long_closure_severe": 3.0,
+    "blink_duration_normal": 150.0,
+    "blink_duration_severe": 400.0,
+    "yawn_normal": 0.0,
+    "yawn_severe": 3.0,
+    "head_drop_normal": 0.0,
+    "head_drop_severe": 2.0,
+    "blink_rate_normal": 20.0,
+    "blink_rate_severe": 35.0,
+    "blink_window_s": 60.0,
+    "long_closure_window_s": 120.0,
+    "yawn_window_s": 300.0,
+    "head_drop_window_s": 300.0,
+    "min_feature_coverage": 0.5,
+    "min_blinks": 3,
+    "min_weight_share": 0.5,
+    "warmup_s": 30.0,
+    "yellow_from": 31.0,
+    "red_from": 61.0,
+    "level_hysteresis": 4.0
+  },
+  "evaluation": {
+    "interval_tolerance_s": 0.5
+  }
+}

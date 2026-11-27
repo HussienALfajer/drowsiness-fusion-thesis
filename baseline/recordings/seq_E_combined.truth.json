@@ -1,0 +1,87 @@
+{
+  "version": 2,
+  "clip": "seq_E_combined.mp4",
+  "fps": 29.758,
+  "frame_count": 4201,
+  "blinks": [
+    4.2342,
+    7.1241,
+    9.8797,
+    23.1198,
+    32.8315,
+    40.863,
+    50.5746,
+    54.54,
+    56.9595,
+    59.4462,
+    66.6711,
+    71.4766,
+    73.8289,
+    81.7931,
+    84.7839,
+    87.7075,
+    94.7644,
+    102.4262,
+    110.5921,
+    112.9444,
+    115.1959,
+    127.3607,
+    131.4604,
+    135.9298,
+    138.3157
+  ],
+  "annotated_at": "2026-10-02",
+  "annotator_note": "Headless contact-sheet annotation by Codex: raw eye-region sequences around EAR/blendshape-assisted candidates visually reviewed, full-face 1 s overviews; schedules used for navigation only. Not blinded; one annotator, no inter-rater validation. Calibration mouth opening is excluded from yawn truth. Finding: Slow-blink section contains three actual sustained closures; two scripted eye closures and closures accompanying the two deliberate nods are also visible. First head lowering lasts only about 1.45 s; second about 3.1 s. Late mouth opening through 21.7 s is calibration, not a third yawn. Boundary uncertainty about 0.2 s. Measurement: All seven visible long closures matched with seven extras, both yawns matched with one extra, one of two head drops detected (no FP). First drop is shorter than 2 s. Blink F1 0.789; max index 60.455 with 14.551 s RED.",
+  "sequence": "E",
+  "person": "P1",
+  "long_closures": [
+    [
+      24.05,
+      25.25
+    ],
+    [
+      28.45,
+      31.65
+    ],
+    [
+      34.6,
+      38.25
+    ],
+    [
+      45.5,
+      47.75
+    ],
+    [
+      76.2,
+      78.3
+    ],
+    [
+      91.17,
+      92.34
+    ],
+    [
+      121.5,
+      122.35
+    ]
+  ],
+  "yawns": [
+    [
+      60.55,
+      65.4
+    ],
+    [
+      106.5,
+      110.45
+    ]
+  ],
+  "head_drops": [
+    [
+      77.8,
+      79.25
+    ],
+    [
+      121.5,
+      124.6
+    ]
+  ]
+}

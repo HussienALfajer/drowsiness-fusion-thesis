@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Modelldatei wird per scripts/fetch_model.py geladen (3.7 MB, nicht versioniert)
+models/*.task
+
+# Testaufnahmen und Messdaten. Die Referenzannotationen sind ausgenommen:
+# sie sind wenige Kilobyte Text und der Beleg für jede Zahl des
+# Testprotokolls (scripts/step8_eval.py). Ohne sie ist es nicht nachrechenbar.
+recordings/*
+!recordings/*.truth.json
+data/
+*.csv
+!examples/*.csv
+!examples/*.json
+
+# Lokale Werkzeugzustände
+.claude/scheduled_tasks.lock

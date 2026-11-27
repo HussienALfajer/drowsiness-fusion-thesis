@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "clip": "laughing.mp4",
+  "fps": 29.78,
+  "frame_count": 1500,
+  "blinks": [
+    2.6192,
+    5.7085,
+    8.7979,
+    12.5923,
+    20.9201,
+    22.9013,
+    23.0692,
+    23.2707,
+    24.312,
+    25.8227,
+    26.9644,
+    27.1323,
+    27.6024,
+    29.55,
+    35.594,
+    39.221,
+    42.344,
+    47.683
+  ],
+  "annotated_at": "2026-10-02",
+  "annotator_note": "Headless contact-sheet annotation by Codex: raw eye-region sequences around EAR/blendshape-assisted candidates visually reviewed, full-face 1 s overviews; schedules used for navigation only. Not blinded; one annotator, no inter-rater validation. Calibration mouth opening is excluded from yawn truth. Finding: Laughing lowers eyelids for several seconds with iris still visible between brief closures; no yawns or fatigue head drops. Some laugh squints resemble full closure at this resolution. Measurement: Post-20-s laughing MAR peaks at 0.319 below personal 0.488; the one FP yawn is 18.032-19.678 s, delayed calibration. Three false long closures (two during laughter), blink F1 0.571.",
+  "sequence": "",
+  "person": "P1",
+  "long_closures": [],
+  "yawns": [],
+  "head_drops": []
+}

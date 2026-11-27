@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "clip": "sidelight.mp4",
+  "fps": 29.77,
+  "frame_count": 1501,
+  "blinks": [
+    10.2452,
+    13.8226,
+    16.7115,
+    19.953,
+    21.5317,
+    23.2113,
+    26.1841,
+    27.6117,
+    29.0729,
+    36.866,
+    38.5623,
+    40.8633,
+    42.61,
+    44.0712,
+    47.3967,
+    49.261,
+    50.2015
+  ],
+  "annotated_at": "2026-08-22T16:42:43",
+  "annotator_note": "Candidate spans found via a per-frame EAR dip search (median-3, threshold 0.55x the clip's own 85th percentile), then confirmed one by one on enlarged eye-region contact sheets: every span shows the iris disappearing and reappearing. One eye is in near-total shadow for the whole clip (only the far side is lit) and reads far noisier than the lit eye (per-eye EAR std 0.055 vs 0.026) though detection itself stayed at 100%; blinks were confirmed on the lit eye's clear closure, not on the shadowed one. Finding: Blink F1 0.756 with eleven FP blinks against the unchanged v1 reference; shallow model-supported contacts need independent re-annotation. No false interval alarms or RED."
+}
