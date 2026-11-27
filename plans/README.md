@@ -30,7 +30,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done
 | # | Plan | Work package | Status | Tests | Date | Notes |
 |---|---|---|---|---|---|---|
 | 00 | Repository & baseline copy | — | ✅ | 3502 (baseline) + 3 | 2026-11-27 | Baseline `a6aeaa8` copied verbatim with 25 recordings and model; reproduces step5 exactly (41 blinks, PERCLOS 16.4 %) |
-| 01 | [Feature cache & datasets](PLAN-01-feature-cache.md) | 2 | ⬜ | | | |
+| 01 | [Feature cache & datasets](PLAN-01-feature-cache.md) | 2 | ✅ | 29 + 3502 (baseline) | 2026-11-27 | All 25 recordings cached (6.3 MB Parquet, 69 columns) in ~75 s wall with 12 processes; re-run is a no-op in 2.0 s, all of it import time. **Control group holds exactly:** at the baseline's windows, `windows.core_features` equals the baseline's raw value and availability of all six features on **every in-segment frame of all 25 recordings** (rtol 1e-9), and the cache reproduces the published maxima 40.881 / 42.454 / 66.667. Two facts `Metrics` does not carry are captured by wrapping the pipeline's own `PerclosCalculator.update` and `BlinkDetector.update` instances (baseline unmodified): which frames fed PERCLOS (and with what verdict) and which fed the blink machine — without them PERCLOS and the rate cannot be recomputed for other windows. Blink rate is reported per minute for any window; extended candidates (duration median/p90, amplitude, AVR *proxy*, EAR/pitch/yaw spread, event rates over observed time) are in `windows.extended_features` for PLAN-02 |
 | 02 | [Feature analysis & review](PLAN-02-feature-analysis.md) | 2 | ⬜ | | | |
 | 03 | [Fusion approaches](PLAN-03-fusion-approaches.md) | 3 | ⬜ | | | |
 | 04 | [Experiment engine: combinations, weights, windows](PLAN-04-experiments.md) | 4 | ⬜ | | | |
