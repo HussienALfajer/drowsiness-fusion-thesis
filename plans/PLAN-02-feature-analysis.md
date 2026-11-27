@@ -37,10 +37,10 @@ measurements, and reviews the baseline's feature calculations.
 
 ## Definition of Done
 
-- [ ] Correlation heatmap, availability chart, effect-size forest plot,
+- [x] Correlation heatmap, availability chart, effect-size forest plot,
       per-scenario distributions generated reproducibly.
-- [ ] Every review item has a number and a verdict.
-- [ ] Tests on synthetic series with known correlation/effect size.
+- [x] Every review item has a number and a verdict.
+- [x] Tests on synthetic series with known correlation/effect size.
 
 ## Verification
 

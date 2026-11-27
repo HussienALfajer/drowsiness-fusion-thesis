@@ -1,0 +1,16 @@
+{
+  "name": "02_feature_analysis",
+  "kind": "feature_analysis",
+  "description": "RQ1: descriptive statistics, redundancy, availability, staged discriminability and latency of the core and extended features; measured review of the baseline calculations.",
+  "dataset": "baseline",
+  "truth": "staged scenario labels and v2 event annotations (P1, acted)",
+  "output": "thesis/generated/02",
+  "windows": "baseline",
+  "step_s": 1.0,
+  "extended_window_s": 60.0,
+  "bootstrap": {"n": 1000, "n_kendall": 300, "block_s": 60.0, "seed": 20261127, "resample_recordings": true},
+  "mutual_information": {"n_neighbors": 3, "seed": 0},
+  "reference_scenarios": ["alert", "control"],
+  "staged_scenarios": ["frequent_blinks", "long_closures", "slow_blinks", "yawns", "combined"],
+  "lag_horizon_s": 30.0
+}

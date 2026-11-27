@@ -29,6 +29,18 @@ def _cmd_extract(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_run(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from drowsyfusion.runner import run
+
+    summary = run(Path(args.config))
+    for key, value in summary.items():
+        if key not in ("figures", "tables"):
+            print(f"{key}: {value}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     enable_utf8_output()
     parser = argparse.ArgumentParser(prog="python -m drowsyfusion")
@@ -40,6 +52,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--jobs", type=int, default=0, help="parallel processes (0 = half the CPUs)")
     p.add_argument("--force", action="store_true", help="re-extract even when the cache is fresh")
     p.set_defaults(func=_cmd_extract)
+
+    p = sub.add_parser("run", help="run an experiment config from experiments/")
+    p.add_argument("config", help="path to the experiment JSON")
+    p.set_defaults(func=_cmd_run)
 
     args = parser.parse_args(argv)
     return int(args.func(args))

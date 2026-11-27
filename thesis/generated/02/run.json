@@ -1,0 +1,89 @@
+{
+  "config_path": "experiments/02_feature_analysis.json",
+  "config_sha256": "0b02c489c5d79811db7a867df374a02163dae09e681f968118127f00480072cb",
+  "config": {
+    "name": "02_feature_analysis",
+    "kind": "feature_analysis",
+    "description": "RQ1: descriptive statistics, redundancy, availability, staged discriminability and latency of the core and extended features; measured review of the baseline calculations.",
+    "dataset": "baseline",
+    "truth": "staged scenario labels and v2 event annotations (P1, acted)",
+    "output": "thesis/generated/02",
+    "windows": "baseline",
+    "step_s": 1.0,
+    "extended_window_s": 60.0,
+    "bootstrap": {
+      "n": 1000,
+      "n_kendall": 300,
+      "block_s": 60.0,
+      "seed": 20261127,
+      "resample_recordings": true
+    },
+    "mutual_information": {
+      "n_neighbors": 3,
+      "seed": 0
+    },
+    "reference_scenarios": [
+      "alert",
+      "control"
+    ],
+    "staged_scenarios": [
+      "frequent_blinks",
+      "long_closures",
+      "slow_blinks",
+      "yawns",
+      "combined"
+    ],
+    "lag_horizon_s": 30.0
+  },
+  "repository_commit": "f8a13dcde4524e1623e048d6b31dedc9aa7e6527",
+  "source_clean": false,
+  "baseline_commit": "a6aeaa8",
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.9"
+  },
+  "summary": {
+    "samples": 1335,
+    "recordings": 25,
+    "figures": [
+      "corr_spearman.pdf",
+      "corr_spearman.png",
+      "corr_kendall.pdf",
+      "corr_kendall.png",
+      "mutual_information.pdf",
+      "mutual_information.png",
+      "availability.pdf",
+      "availability.png",
+      "effect_sizes.pdf",
+      "effect_sizes.png",
+      "distributions_core.pdf",
+      "distributions_core.png",
+      "distributions_extended.pdf",
+      "distributions_extended.png"
+    ],
+    "tables": [
+      "descriptive_by_recording.csv",
+      "descriptive_by_scenario.csv",
+      "availability.csv",
+      "corr_spearman.csv",
+      "corr_kendall.csv",
+      "mutual_information.csv",
+      "effect_sizes.csv",
+      "event_lags.csv",
+      "event_lag_summary.csv",
+      "review.csv"
+    ],
+    "review": {
+      "R1": "minor",
+      "R2": "confirmed",
+      "R3": "confirmed",
+      "R4": "confirmed",
+      "R5": "not_confirmed",
+      "R6": "confirmed"
+    },
+    "findings": 17
+  }
+}

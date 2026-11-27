@@ -1,0 +1,746 @@
+[
+  {
+    "id": "R1",
+    "title": "Blink-rate estimator",
+    "question": "Does using the pipeline's running `blinks_per_minute` instead of a count over `blink_window_s` change the feature?",
+    "rule": "confirmed if the p95 sub-score difference is >= 0.1",
+    "verdict": "minor",
+    "statement": "The baseline rate and a window-consistent count differ by a median of 0.017 blinks/min (p95 0.125, max 1.0); the blink-rate sub-score differs by up to 0.011 (p95 0.003). 82 % of the used samples lie in the first 60 s, where the baseline extrapolates.",
+    "numbers": {
+      "samples": 877,
+      "abs_diff_median_per_min": 0.017,
+      "abs_diff_p95_per_min": 0.125,
+      "abs_diff_max_per_min": 1.0,
+      "share_diff_over_2_per_min": 0.0,
+      "sub_score_diff_p95": 0.003,
+      "sub_score_diff_max": 0.011,
+      "share_samples_extrapolated": 0.818,
+      "abs_diff_median_extrapolated": 0.023,
+      "abs_diff_median_full_window": 0.0
+    },
+    "table": [
+      {
+        "recording": "closures",
+        "n": 42,
+        "abs_diff_median": 0.006,
+        "abs_diff_max": 0.017,
+        "sub_score_diff_max": 0.0
+      },
+      {
+        "recording": "dim",
+        "n": 39,
+        "abs_diff_median": 0.083,
+        "abs_diff_max": 0.672,
+        "sub_score_diff_max": 0.011
+      },
+      {
+        "recording": "distance_100",
+        "n": 29,
+        "abs_diff_median": 0.019,
+        "abs_diff_max": 0.036,
+        "sub_score_diff_max": 0.0
+      },
+      {
+        "recording": "distance_40",
+        "n": 26,
+        "abs_diff_median": 0.017,
+        "abs_diff_max": 0.025,
+        "sub_score_diff_max": 0.0
+      },
+      {
+        "recording": "gaze_down",
+        "n": 7,
+        "abs_diff_median": 0.005,
+        "abs_diff_max": 0.006,
+        "sub_score_diff_max": 0.0
+      },
+      {
+        "recording": "gaze_lr",
+        "n": 28,
+        "abs_diff_median": 0.039,
+        "abs_diff_max": 0.053,
+        "sub_score_diff_max": 0.003
+      },
+      {
+        "recording": "gaze_ud",
+        "n": 4,
+        "abs_diff_median": 0.005,
+        "abs_diff_max": 0.006,
+        "sub_score_diff_max": 0.0
+      },
+      {
+        "recording": "glasses_off",
+        "n": 36,
+        "abs_diff_median": 0.048,
+        "abs_diff_max": 0.168,
+        "sub_score_diff_max": 0.011
+      },
+      {
+        "recording": "glasses_on",
+        "n": 36,
+        "abs_diff_median": 0.046,
+        "abs_diff_max": 0.168,
+        "sub_score_diff_max": 0.011
+      },
+      {
+        "recording": "headmove",
+        "n": 38,
+        "abs_diff_median": 0.024,
+        "abs_diff_max": 0.376,
+        "sub_score_diff_max": 0.011
+      },
+      {
+        "recording": "headmove_strong",
+        "n": 27,
+        "abs_diff_median": 0.021,
+        "abs_diff_max": 0.032,
+        "sub_score_diff_max": 0.0
+      },
+      {
+        "recording": "laughing",
+        "n": 26,
+        "abs_diff_median": 0.013,
+        "abs_diff_max": 0.025,
+        "sub_score_diff_max": 0.0
+      },
+      {
+        "recording": "occlusion",
+        "n": 32,
+        "abs_diff_median": 0.034,
+        "abs_diff_max": 0.081,
+        "sub_score_diff_max": 0.005
+      },
+      {
+        "recording": "reference_normal",
+        "n": 34,
+        "abs_diff_median": 0.12,
+        "abs_diff_max": 0.908,
+        "sub_score_diff_max": 0.0
+      },
+      {
+        "recording": "seq_A_alert",
+        "n": 59,
+        "abs_diff_median": 0.018,
+        "abs_diff_max": 0.042,
+        "sub_score_diff_max": 0.002
+      },
+      {
+        "recording": "seq_B_frequent_blinks",
+        "n": 59,
+        "abs_diff_median": 0.036,
+        "abs_diff_max": 0.055,
+        "sub_score_diff_max": 0.004
+      },
+      {
+        "recording": "seq_C_long_closures",
+        "n": 57,
+        "abs_diff_median": 0.005,
+        "abs_diff_max": 0.01,
+        "sub_score_diff_max": 0.0
+      },
+      {
+        "recording": "seq_D_yawns",
+        "n": 89,
+        "abs_diff_median": 0.009,
+        "abs_diff_max": 0.036,
+        "sub_score_diff_max": 0.0
+      },
+      {
+        "recording": "seq_E_combined",
+        "n": 110,
+        "abs_diff_median": 0.0,
+        "abs_diff_max": 1.0,
+        "sub_score_diff_max": 0.0
+      },
+      {
+        "recording": "sidelight",
+        "n": 39,
+        "abs_diff_median": 0.067,
+        "abs_diff_max": 0.669,
+        "sub_score_diff_max": 0.0
+      },
+      {
+        "recording": "talking",
+        "n": 32,
+        "abs_diff_median": 0.006,
+        "abs_diff_max": 0.015,
+        "sub_score_diff_max": 0.0
+      },
+      {
+        "recording": "yawning",
+        "n": 28,
+        "abs_diff_median": 0.009,
+        "abs_diff_max": 0.011,
+        "sub_score_diff_max": 0.0
+      }
+    ]
+  },
+  {
+    "id": "R2",
+    "title": "Window length vs. recording length",
+    "question": "Do the yawn/head-drop windows (300 s) exceed the recordings, and how large is the resulting count bias?",
+    "rule": "confirmed if a 300 s window is never full",
+    "verdict": "confirmed",
+    "statement": "Scoring segments last 35.5–131.1 s. The 300 s yawn/head-drop window is never full (full-window share 0.0); on average only 10 % of it is observed (at most 44 %), so a constant event rate is under-scored by the same factor against the per-300 s anchor. The 120 s long-closure window is full in 1 % of the samples.",
+    "numbers": {
+      "segment_duration_min_s": 35.5,
+      "segment_duration_max_s": 131.1,
+      "yawn_full_window_share": 0.0,
+      "yawn_effective_fraction_mean": 0.103,
+      "yawn_effective_fraction_max": 0.437,
+      "head_drop_effective_fraction_mean": 0.103,
+      "long_closure_full_window_share": 0.009,
+      "long_closure_effective_fraction_mean": 0.256
+    },
+    "table": [
+      {
+        "feature": "perclos",
+        "window_s": 60.0,
+        "full_window_share": 0.118,
+        "effective_fraction_mean": 0.466,
+        "effective_fraction_max": 1.0
+      },
+      {
+        "feature": "long_closure",
+        "window_s": 120.0,
+        "full_window_share": 0.009,
+        "effective_fraction_mean": 0.256,
+        "effective_fraction_max": 1.0
+      },
+      {
+        "feature": "blink_duration",
+        "window_s": 60.0,
+        "full_window_share": 0.118,
+        "effective_fraction_mean": 0.466,
+        "effective_fraction_max": 1.0
+      },
+      {
+        "feature": "yawn",
+        "window_s": 300.0,
+        "full_window_share": 0.0,
+        "effective_fraction_mean": 0.103,
+        "effective_fraction_max": 0.437
+      },
+      {
+        "feature": "head_drop",
+        "window_s": 300.0,
+        "full_window_share": 0.0,
+        "effective_fraction_mean": 0.103,
+        "effective_fraction_max": 0.437
+      },
+      {
+        "feature": "blink_rate",
+        "window_s": 60.0,
+        "full_window_share": 0.118,
+        "effective_fraction_mean": 0.466,
+        "effective_fraction_max": 1.0
+      }
+    ]
+  },
+  {
+    "id": "R3",
+    "title": "PERCLOS and long closures count the same closed time",
+    "question": "How much variance and closed time do PERCLOS and the long-closure count share?",
+    "rule": "confirmed if the shared closed-time share or rho^2 is >= 0.25",
+    "verdict": "confirmed",
+    "statement": "In the 19 recordings with detected long closures, 75.7 % of the PERCLOS closed time lies inside those long closures, i.e. it is counted by both features. Pooled over all recordings Spearman rho(PERCLOS, long closures) = 0.45 (shared rank variance 0.20).",
+    "numbers": {
+      "recordings_with_long_closures": 19,
+      "closed_share_inside_long_closures": 0.757,
+      "spearman_perclos_long_closure": 0.451,
+      "shared_rank_variance": 0.203,
+      "spearman_perclos_blink_duration": 0.071
+    },
+    "table": [
+      {
+        "recording": "closures",
+        "long_closures": 10,
+        "closed_s": 12.36,
+        "inside_long_closures_s": 11.01,
+        "share": 0.891
+      },
+      {
+        "recording": "dim",
+        "long_closures": 2,
+        "closed_s": 7.96,
+        "inside_long_closures_s": 4.31,
+        "share": 0.542
+      },
+      {
+        "recording": "distance_100",
+        "long_closures": 1,
+        "closed_s": 4.47,
+        "inside_long_closures_s": 2.76,
+        "share": 0.617
+      },
+      {
+        "recording": "distance_150",
+        "long_closures": 1,
+        "closed_s": 2.52,
+        "inside_long_closures_s": 2.35,
+        "share": 0.933
+      },
+      {
+        "recording": "distance_40",
+        "long_closures": 1,
+        "closed_s": 0.47,
+        "inside_long_closures_s": 0.17,
+        "share": 0.357
+      },
+      {
+        "recording": "gaze_down",
+        "long_closures": 4,
+        "closed_s": 15.28,
+        "inside_long_closures_s": 14.75,
+        "share": 0.965
+      },
+      {
+        "recording": "gaze_lr",
+        "long_closures": 2,
+        "closed_s": 6.62,
+        "inside_long_closures_s": 3.6,
+        "share": 0.543
+      },
+      {
+        "recording": "gaze_ud",
+        "long_closures": 4,
+        "closed_s": 2.82,
+        "inside_long_closures_s": 2.42,
+        "share": 0.857
+      },
+      {
+        "recording": "headmove",
+        "long_closures": 3,
+        "closed_s": 7.39,
+        "inside_long_closures_s": 4.9,
+        "share": 0.664
+      },
+      {
+        "recording": "headmove_strong",
+        "long_closures": 3,
+        "closed_s": 0.74,
+        "inside_long_closures_s": 0.07,
+        "share": 0.091
+      },
+      {
+        "recording": "laughing",
+        "long_closures": 3,
+        "closed_s": 2.22,
+        "inside_long_closures_s": 1.61,
+        "share": 0.727
+      },
+      {
+        "recording": "seq_A_alert",
+        "long_closures": 2,
+        "closed_s": 5.65,
+        "inside_long_closures_s": 3.07,
+        "share": 0.544
+      },
+      {
+        "recording": "seq_B_frequent_blinks",
+        "long_closures": 2,
+        "closed_s": 10.08,
+        "inside_long_closures_s": 1.31,
+        "share": 0.13
+      },
+      {
+        "recording": "seq_C_long_closures",
+        "long_closures": 7,
+        "closed_s": 9.34,
+        "inside_long_closures_s": 8.67,
+        "share": 0.928
+      },
+      {
+        "recording": "seq_D_yawns",
+        "long_closures": 12,
+        "closed_s": 7.36,
+        "inside_long_closures_s": 5.24,
+        "share": 0.712
+      },
+      {
+        "recording": "seq_E_combined",
+        "long_closures": 14,
+        "closed_s": 19.15,
+        "inside_long_closures_s": 18.15,
+        "share": 0.947
+      },
+      {
+        "recording": "slow_blink",
+        "long_closures": 16,
+        "closed_s": 11.0,
+        "inside_long_closures_s": 10.86,
+        "share": 0.988
+      },
+      {
+        "recording": "talking",
+        "long_closures": 2,
+        "closed_s": 5.72,
+        "inside_long_closures_s": 4.57,
+        "share": 0.799
+      },
+      {
+        "recording": "yawning",
+        "long_closures": 4,
+        "closed_s": 0.81,
+        "inside_long_closures_s": 0.07,
+        "share": 0.083
+      }
+    ]
+  },
+  {
+    "id": "R4",
+    "title": "PERCLOS sensitivity to false long closures",
+    "question": "How much of PERCLOS in the yawn sequence D is produced by squints that the baseline classifies as long closures?",
+    "rule": "confirmed if the PERCLOS sub-score in seq_D_yawns shifts by >= 0.1",
+    "verdict": "confirmed",
+    "statement": "53 detected long closures in 16 of 17 v2 recordings match no annotation. In seq_D_yawns (12 false), treating their frames as open lowers the maximum PERCLOS from 0.098 to 0.026 and the time at or above the severe anchor from 0 % to 0 %; the PERCLOS sub-score drops by up to 0.302.",
+    "numbers": {
+      "recordings_v2": 17,
+      "false_long_closures_total": 53,
+      "recordings_with_false": 16,
+      "focus": "seq_D_yawns",
+      "focus_detected": 12,
+      "focus_annotated": 0,
+      "focus_false": 12,
+      "focus_perclos_max": 0.098,
+      "focus_perclos_max_clean": 0.026,
+      "focus_share_above_severe": 0.0,
+      "focus_share_above_severe_clean": 0.0,
+      "focus_sub_score_shift_max": 0.302,
+      "sub_score_shift_max_any": 1.0
+    },
+    "table": [
+      {
+        "recording": "closures",
+        "detected": 10,
+        "annotated": 6,
+        "false": 4,
+        "perclos_max": 0.224,
+        "perclos_max_clean": 0.168,
+        "share_above_severe": 0.681,
+        "share_above_severe_clean": 0.208,
+        "sub_score_shift_max": 1.0
+      },
+      {
+        "recording": "dark",
+        "detected": 0,
+        "annotated": 0,
+        "false": 0,
+        "perclos_max": 0.0,
+        "perclos_max_clean": 0.0,
+        "share_above_severe": 0.0,
+        "share_above_severe_clean": 0.0,
+        "sub_score_shift_max": 0.0
+      },
+      {
+        "recording": "distance_100",
+        "detected": 1,
+        "annotated": 0,
+        "false": 1,
+        "perclos_max": 0.333,
+        "perclos_max_clean": 0.179,
+        "share_above_severe": 0.442,
+        "share_above_severe_clean": 0.019,
+        "sub_score_shift_max": 1.0
+      },
+      {
+        "recording": "distance_150",
+        "detected": 1,
+        "annotated": 0,
+        "false": 1,
+        "perclos_max": NaN,
+        "perclos_max_clean": NaN,
+        "share_above_severe": NaN,
+        "share_above_severe_clean": NaN,
+        "sub_score_shift_max": 0.0
+      },
+      {
+        "recording": "distance_40",
+        "detected": 1,
+        "annotated": 0,
+        "false": 1,
+        "perclos_max": 0.028,
+        "perclos_max_clean": 0.027,
+        "share_above_severe": 0.0,
+        "share_above_severe_clean": 0.0,
+        "sub_score_shift_max": 0.0
+      },
+      {
+        "recording": "gaze_down",
+        "detected": 4,
+        "annotated": 0,
+        "false": 4,
+        "perclos_max": 0.444,
+        "perclos_max_clean": 0.014,
+        "share_above_severe": 0.423,
+        "share_above_severe_clean": 0.0,
+        "sub_score_shift_max": 1.0
+      },
+      {
+        "recording": "gaze_lr",
+        "detected": 2,
+        "annotated": 0,
+        "false": 2,
+        "perclos_max": 0.375,
+        "perclos_max_clean": 0.103,
+        "share_above_severe": 0.673,
+        "share_above_severe_clean": 0.0,
+        "sub_score_shift_max": 1.0
+      },
+      {
+        "recording": "gaze_ud",
+        "detected": 4,
+        "annotated": 0,
+        "false": 4,
+        "perclos_max": 0.072,
+        "perclos_max_clean": 0.069,
+        "share_above_severe": 0.0,
+        "share_above_severe_clean": 0.0,
+        "sub_score_shift_max": 0.0
+      },
+      {
+        "recording": "headmove_strong",
+        "detected": 3,
+        "annotated": 0,
+        "false": 3,
+        "perclos_max": 0.038,
+        "perclos_max_clean": 0.035,
+        "share_above_severe": 0.0,
+        "share_above_severe_clean": 0.0,
+        "sub_score_shift_max": 0.0
+      },
+      {
+        "recording": "laughing",
+        "detected": 3,
+        "annotated": 0,
+        "false": 3,
+        "perclos_max": 0.077,
+        "perclos_max_clean": 0.024,
+        "share_above_severe": 0.0,
+        "share_above_severe_clean": 0.0,
+        "sub_score_shift_max": 0.033
+      },
+      {
+        "recording": "seq_A_alert",
+        "detected": 2,
+        "annotated": 0,
+        "false": 2,
+        "perclos_max": 0.317,
+        "perclos_max_clean": 0.044,
+        "share_above_severe": 0.235,
+        "share_above_severe_clean": 0.0,
+        "sub_score_shift_max": 1.0
+      },
+      {
+        "recording": "seq_B_frequent_blinks",
+        "detected": 2,
+        "annotated": 0,
+        "false": 2,
+        "perclos_max": 0.154,
+        "perclos_max_clean": 0.145,
+        "share_above_severe": 0.012,
+        "share_above_severe_clean": 0.0,
+        "sub_score_shift_max": 1.0
+      },
+      {
+        "recording": "seq_C_long_closures",
+        "detected": 7,
+        "annotated": 6,
+        "false": 1,
+        "perclos_max": 0.144,
+        "perclos_max_clean": 0.144,
+        "share_above_severe": 0.0,
+        "share_above_severe_clean": 0.0,
+        "sub_score_shift_max": 0.273
+      },
+      {
+        "recording": "seq_D_yawns",
+        "detected": 12,
+        "annotated": 0,
+        "false": 12,
+        "perclos_max": 0.098,
+        "perclos_max_clean": 0.026,
+        "share_above_severe": 0.0,
+        "share_above_severe_clean": 0.0,
+        "sub_score_shift_max": 0.302
+      },
+      {
+        "recording": "seq_E_combined",
+        "detected": 14,
+        "annotated": 7,
+        "false": 7,
+        "perclos_max": 0.288,
+        "perclos_max_clean": 0.261,
+        "share_above_severe": 0.469,
+        "share_above_severe_clean": 0.462,
+        "sub_score_shift_max": 0.61
+      },
+      {
+        "recording": "talking",
+        "detected": 2,
+        "annotated": 0,
+        "false": 2,
+        "perclos_max": 0.496,
+        "perclos_max_clean": 0.027,
+        "share_above_severe": 0.548,
+        "share_above_severe_clean": 0.0,
+        "sub_score_shift_max": 1.0
+      },
+      {
+        "recording": "yawning",
+        "detected": 4,
+        "annotated": 0,
+        "false": 4,
+        "perclos_max": 0.019,
+        "perclos_max_clean": 0.017,
+        "share_above_severe": 0.0,
+        "share_above_severe_clean": 0.0,
+        "sub_score_shift_max": 0.0
+      }
+    ]
+  },
+  {
+    "id": "R5",
+    "title": "Redundancy of the EAR-derived features",
+    "question": "Are the three EAR-derived features, which carry 65 % of the weight, redundant?",
+    "rule": "confirmed if the mean pairwise rho is >= 0.5 (minor from 0.3)",
+    "verdict": "not_confirmed",
+    "statement": "PERCLOS, long closures and blink duration carry 65 % of the weight. Their pairwise Spearman rho: perclos/long_closure 0.451 [0.271, 0.595]; perclos/blink_duration 0.071 [-0.243, 0.374]; long_closure/blink_duration -0.057 [-0.325, 0.261]. Effective number of independent features: 2.63 of 3.",
+    "numbers": {
+      "weight_share": 0.65,
+      "mean_abs_rho": 0.193,
+      "mean_rho": 0.155,
+      "effective_features": 2.63
+    },
+    "table": [
+      {
+        "a": "perclos",
+        "b": "long_closure",
+        "rho": 0.451,
+        "ci_lo": 0.271,
+        "ci_hi": 0.595,
+        "n": 1269
+      },
+      {
+        "a": "perclos",
+        "b": "blink_duration",
+        "rho": 0.071,
+        "ci_lo": -0.243,
+        "ci_hi": 0.374,
+        "n": 877
+      },
+      {
+        "a": "long_closure",
+        "b": "blink_duration",
+        "rho": -0.057,
+        "ci_lo": -0.325,
+        "ci_hi": 0.261,
+        "n": 877
+      }
+    ]
+  },
+  {
+    "id": "R6",
+    "title": "Population anchors vs. P1's alert data",
+    "question": "Do the literature anchors fit the one person the system was built on?",
+    "rule": "confirmed if a feature is above its normal anchor in >= 25 % of alert samples",
+    "verdict": "confirmed",
+    "statement": "In P1's alert and control recordings (790 samples): perclos 51 % above normal (32 % at severe); long_closure 56 % above normal (8 % at severe); blink_duration 44 % above normal (0 % at severe); yawn 32 % above normal (0 % at severe); head_drop 1 % above normal (0 % at severe); blink_rate 62 % above normal (25 % at severe). Flagged (>= 25 % above normal while alert): perclos, long_closure, blink_duration, yawn, blink_rate.",
+    "numbers": {
+      "reference_samples": 790,
+      "flagged": [
+        "perclos",
+        "long_closure",
+        "blink_duration",
+        "yawn",
+        "blink_rate"
+      ],
+      "perclos_share_above_normal": 0.509,
+      "long_closure_share_above_normal": 0.557,
+      "blink_duration_share_above_normal": 0.439,
+      "yawn_share_above_normal": 0.316,
+      "head_drop_share_above_normal": 0.012,
+      "blink_rate_share_above_normal": 0.62,
+      "perclos_share_at_severe": 0.317,
+      "long_closure_share_at_severe": 0.077,
+      "blink_duration_share_at_severe": 0.0,
+      "yawn_share_at_severe": 0.0,
+      "head_drop_share_at_severe": 0.0,
+      "blink_rate_share_at_severe": 0.25
+    },
+    "table": [
+      {
+        "feature": "perclos",
+        "n": 731,
+        "normal": 0.075,
+        "severe": 0.15,
+        "median": 0.088,
+        "p95": 0.403,
+        "share_above_normal": 0.509,
+        "share_at_severe": 0.317,
+        "alert_n": 70,
+        "alert_share_above_normal": 0.871
+      },
+      {
+        "feature": "long_closure",
+        "n": 731,
+        "normal": 0.0,
+        "severe": 3.0,
+        "median": 1.0,
+        "p95": 3.0,
+        "share_above_normal": 0.557,
+        "share_at_severe": 0.077,
+        "alert_n": 70,
+        "alert_share_above_normal": 0.886
+      },
+      {
+        "feature": "blink_duration",
+        "n": 492,
+        "normal": 150.0,
+        "severe": 400.0,
+        "median": 148.48,
+        "p95": 208.587,
+        "share_above_normal": 0.439,
+        "share_at_severe": 0.0,
+        "alert_n": 59,
+        "alert_share_above_normal": 0.169
+      },
+      {
+        "feature": "yawn",
+        "n": 731,
+        "normal": 0.0,
+        "severe": 3.0,
+        "median": 0.0,
+        "p95": 1.0,
+        "share_above_normal": 0.316,
+        "share_at_severe": 0.0,
+        "alert_n": 70,
+        "alert_share_above_normal": 0.0
+      },
+      {
+        "feature": "head_drop",
+        "n": 731,
+        "normal": 0.0,
+        "severe": 2.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "share_above_normal": 0.012,
+        "share_at_severe": 0.0,
+        "alert_n": 70,
+        "alert_share_above_normal": 0.0
+      },
+      {
+        "feature": "blink_rate",
+        "n": 492,
+        "normal": 20.0,
+        "severe": 35.0,
+        "median": 23.679,
+        "p95": 67.748,
+        "share_above_normal": 0.62,
+        "share_at_severe": 0.25,
+        "alert_n": 59,
+        "alert_share_above_normal": 0.78
+      }
+    ]
+  }
+]
