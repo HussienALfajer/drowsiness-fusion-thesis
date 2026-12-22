@@ -1,0 +1,38 @@
+{
+  "config_path": "experiments/04_weights.json",
+  "config_sha256": "3c1ea96699e2b74b745dad2de9e397fcb259851fb28332980e25d88f2257f331",
+  "config": {
+    "name": "04_weights",
+    "kind": "weights",
+    "description": "RQ3: literature, equal, one-at-a-time, random (Dirichlet) and data-driven weights of the baseline rule.",
+    "dataset": "baseline",
+    "truth": "staged scenario labels (P1, acted)",
+    "output": "thesis/generated/04/weights",
+    "step_s": 1.0,
+    "one_at_a_time": 0.5,
+    "dirichlet": {
+      "n": 2000,
+      "alpha": 1.0,
+      "seed": 20261223
+    }
+  },
+  "repository_commit": "c13820be9c46b4701e873c0b75d859e5baba970b",
+  "source_clean": false,
+  "baseline_commit": "a6aeaa8",
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.9"
+  },
+  "summary": {
+    "runs": 2017,
+    "auc_percentile": {
+      "literature": 0.58225,
+      "equal": 0.61375,
+      "decorrelated_inverse": 0.3425,
+      "pca": 0.9532499999999999
+    }
+  }
+}

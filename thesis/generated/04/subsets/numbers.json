@@ -1,0 +1,99 @@
+{
+  "LooBlinkDurationAuc": {
+    "text": "-0.027",
+    "value": -0.02678571428571419
+  },
+  "LooBlinkRateAuc": {
+    "text": "0.036",
+    "value": 0.03571428571428581
+  },
+  "LooHeadDropAuc": {
+    "text": "-0.009",
+    "value": -0.008928571428571397
+  },
+  "LooLongClosureAuc": {
+    "text": "-0.080",
+    "value": -0.0803571428571428
+  },
+  "LooPerclosAuc": {
+    "text": "0.112",
+    "value": 0.1116071428571429
+  },
+  "LooYawnAuc": {
+    "text": "-0.107",
+    "value": -0.1071428571428571
+  },
+  "ShapleyBlinkDuration": {
+    "text": "0.036",
+    "value": 0.036446759259259255
+  },
+  "ShapleyBlinkRate": {
+    "text": "-0.089",
+    "value": -0.08925760582010583
+  },
+  "ShapleyHeadDrop": {
+    "text": "0.001",
+    "value": 0.0009193121693121642
+  },
+  "ShapleyLongClosure": {
+    "text": "0.204",
+    "value": 0.2035532407407407
+  },
+  "ShapleyPerclos": {
+    "text": "0.000",
+    "value": 0.0003191137566137328
+  },
+  "ShapleyYawn": {
+    "text": "0.143",
+    "value": 0.142662037037037
+  },
+  "SubsetBestAuc": {
+    "text": "0.93",
+    "value": 0.9330357142857143
+  },
+  "SubsetBestContrast": {
+    "text": "26.8",
+    "value": 26.82573916531492
+  },
+  "SubsetBestFeatures": {
+    "is_text": true,
+    "text": "Lange Lidschlüsse, Blinzeldauer, Gähnen, Kopfnicken",
+    "value": "Lange Lidschlüsse, Blinzeldauer, Gähnen, Kopfnicken"
+  },
+  "SubsetBestTau": {
+    "text": "0.55",
+    "value": 0.5479051469118565
+  },
+  "SubsetComparable": {
+    "text": "56",
+    "value": 56.0
+  },
+  "SubsetConsistencyHi": {
+    "text": "0.96",
+    "value": 0.9590731383431662
+  },
+  "SubsetConsistencyLo": {
+    "text": "0.80",
+    "value": 0.795323023913069
+  },
+  "SubsetFullAuc": {
+    "text": "0.79",
+    "value": 0.7946428571428571
+  },
+  "SubsetFullContrast": {
+    "text": "20.5",
+    "value": 20.485890432345574
+  },
+  "SubsetFullRank": {
+    "text": "17",
+    "value": 17.0
+  },
+  "SubsetFullTau": {
+    "text": "0.40",
+    "value": 0.40408036182395457
+  },
+  "SubsetScoredRecordings": {
+    "text": "23",
+    "value": 23.0
+  }
+}

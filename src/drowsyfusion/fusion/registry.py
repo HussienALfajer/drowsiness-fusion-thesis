@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import inspect
 from dataclasses import dataclass
-from typing import Any, Mapping, Sequence
+from typing import Any, Collection, Mapping, Sequence
 
 import numpy as np
 
@@ -168,15 +168,16 @@ def _usable(batch: FeatureBatch, min_coverage: float) -> np.ndarray:
     return np.where(keep, batch.values, np.nan)
 
 
-def fit_fuser(fuser: Fuser, references: Sequence[Reference], exclude: str | None = None,
+def fit_fuser(fuser: Fuser, references: Sequence[Reference], exclude: str | Collection[str] | None = None,
               bayes_from_data: bool = False) -> Fuser:
-    """Estimate everything that comes from data, never from `exclude`.
+    """Estimate everything that comes from data, never from the recording or
+    recordings in `exclude`.
 
     Personal normalisers use the alert recordings only; the correlation
-    matrix uses all of them. Every recording counts equally for the personal
-    reference, because each contributes its own samples once.
+    matrix uses all of them.
     """
-    refs = [r for r in references if r.recording != exclude]
+    left_out = {exclude} if isinstance(exclude, str) else set(exclude or ())
+    refs = [r for r in references if r.recording not in left_out]
     if not refs:
         raise ValueError("no reference recordings left to fit on")
     share = fuser.gates.min_coverage

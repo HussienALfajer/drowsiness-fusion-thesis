@@ -1,0 +1,11 @@
+{
+  "name": "04_subsets",
+  "kind": "subsets",
+  "description": "RQ3: all 63 non-empty subsets of the six core features, for each unsupervised fusion rule; leave-one-out and add-one-in paths of the baseline rule.",
+  "dataset": "baseline",
+  "truth": "staged scenario labels (P1, acted)",
+  "output": "thesis/generated/04/subsets",
+  "step_s": 1.0,
+  "rules": ["linear", "power", "decorrelated", "fuzzy", "bayes", "evidential"],
+  "top": 15
+}

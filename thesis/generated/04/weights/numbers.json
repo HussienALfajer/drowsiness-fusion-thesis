@@ -1,0 +1,119 @@
+{
+  "WeightDecorrelatedInverseAuc": {
+    "text": "0.71",
+    "value": 0.7142857142857143
+  },
+  "WeightDecorrelatedInverseContrast": {
+    "text": "13.8",
+    "value": 13.840487085186183
+  },
+  "WeightDecorrelatedInversePercentile": {
+    "text": "34",
+    "value": 34.25
+  },
+  "WeightEffectBlinkDuration": {
+    "text": "0.02",
+    "value": 0.018583821245138476
+  },
+  "WeightEffectBlinkRate": {
+    "text": "-0.67",
+    "value": -0.6660941027715692
+  },
+  "WeightEffectHeadDrop": {
+    "text": "0.00",
+    "value": 0.0005240465352005582
+  },
+  "WeightEffectLongClosure": {
+    "text": "0.54",
+    "value": 0.5358270896092084
+  },
+  "WeightEffectPerclos": {
+    "text": "-0.22",
+    "value": -0.2203570880342155
+  },
+  "WeightEffectYawn": {
+    "text": "0.47",
+    "value": 0.47254757890622257
+  },
+  "WeightEqualAuc": {
+    "text": "0.80",
+    "value": 0.8035714285714286
+  },
+  "WeightEqualContrast": {
+    "text": "14.9",
+    "value": 14.937841872080725
+  },
+  "WeightEqualPercentile": {
+    "text": "61",
+    "value": 61.375
+  },
+  "WeightLiteratureAuc": {
+    "text": "0.79",
+    "value": 0.7946428571428571
+  },
+  "WeightLiteratureContrast": {
+    "text": "20.5",
+    "value": 20.485890432345574
+  },
+  "WeightLiteraturePercentile": {
+    "text": "58",
+    "value": 58.225
+  },
+  "WeightOatAlertFeature": {
+    "is_text": true,
+    "text": "PERCLOS",
+    "value": "PERCLOS"
+  },
+  "WeightOatAlertMax": {
+    "text": "2.6",
+    "value": 2.6459787058158852
+  },
+  "WeightOatAucMax": {
+    "text": "0.062",
+    "value": 0.0625
+  },
+  "WeightPcaAuc": {
+    "text": "0.92",
+    "value": 0.9196428571428571
+  },
+  "WeightPcaContrast": {
+    "text": "19.2",
+    "value": 19.158787825603874
+  },
+  "WeightPcaPercentile": {
+    "text": "95",
+    "value": 95.32499999999999
+  },
+  "WeightRandomAucHi": {
+    "text": "0.93",
+    "value": 0.9285714285714286
+  },
+  "WeightRandomAucLo": {
+    "text": "0.47",
+    "value": 0.47305059523809523
+  },
+  "WeightRandomAucMedian": {
+    "text": "0.77",
+    "value": 0.7678571428571429
+  },
+  "WeightRandomContrastHi": {
+    "text": "32.6",
+    "value": 32.57046038650337
+  },
+  "WeightRandomContrastLo": {
+    "text": "-5.5",
+    "value": -5.5263733234442425
+  },
+  "WeightRandomKappa": {
+    "text": "0.55",
+    "value": 0.552127162225339
+  },
+  "WeightRandomMae": {
+    "text": "12.0",
+    "value": 12.026661746060828
+  },
+  "WeightRandomN": {
+    "text": "2000",
+    "value": 2000.0
+  }
+}

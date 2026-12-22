@@ -1,0 +1,90 @@
+{
+  "config_path": "experiments/04_windows.json",
+  "config_sha256": "545e5c4296f940ee34d4baaf3b32a959c286725b26bf8a019e5464d0ad23ed7a",
+  "config": {
+    "name": "04_windows",
+    "kind": "windows",
+    "description": "RQ3: window lengths per feature group, with fixed and rate-scaled count anchors; smoothing, hysteresis and normalisation at the baseline windows.",
+    "dataset": "baseline",
+    "truth": "staged scenario labels (P1, acted)",
+    "output": "thesis/generated/04/windows",
+    "step_s": 1.0,
+    "perclos_s": [
+      30,
+      60,
+      120,
+      180
+    ],
+    "blink_s": [
+      30,
+      60,
+      120
+    ],
+    "event_s": [
+      60,
+      120,
+      300
+    ],
+    "uniform_s": [
+      30,
+      60,
+      120,
+      180,
+      300
+    ],
+    "anchor_scaling": [
+      "fixed",
+      "rate"
+    ],
+    "ema_s": [
+      2,
+      5,
+      10,
+      20,
+      30
+    ],
+    "median_s": [
+      5,
+      15,
+      30
+    ],
+    "hysteresis": [
+      0,
+      2,
+      4,
+      8,
+      12
+    ],
+    "warmup_s": [
+      10,
+      20,
+      30
+    ],
+    "normalisers": [
+      "anchors",
+      "zscore",
+      "percentile"
+    ],
+    "trajectories": [
+      "seq_A_alert",
+      "seq_B_frequent_blinks",
+      "seq_C_long_closures",
+      "seq_D_yawns",
+      "seq_E_combined"
+    ]
+  },
+  "repository_commit": "c13820be9c46b4701e873c0b75d859e5baba970b",
+  "source_clean": false,
+  "baseline_commit": "a6aeaa8",
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.9"
+  },
+  "summary": {
+    "runs": 102,
+    "best_grid": "grid/rate/30/30/300"
+  }
+}

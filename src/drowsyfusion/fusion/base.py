@@ -139,6 +139,8 @@ class FusionSeries:
     confidence: np.ndarray
     level: np.ndarray
     """Level codes into `LEVELS`, after hysteresis and override."""
+    index_level: np.ndarray
+    """The level from the index alone, without the long-closure override."""
     override: np.ndarray
     extras: Mapping[str, np.ndarray]
     features: tuple[str, ...]
@@ -362,8 +364,8 @@ class Fuser:
             state.level = self.levels.step(state.level, index[i]) if batch.in_segment[i] else UNKNOWN
             level[i] = state.level
         override = batch.warning & self.levels.override
-        level[override] = RED
-        return FusionSeries(batch.t, index, contributions, confidence, level, override, extras, self.features)
+        shown = np.where(override, RED, level)
+        return FusionSeries(batch.t, index, contributions, confidence, shown, level, override, extras, self.features)
 
     def _smooth(self, batch: FeatureBatch, index: np.ndarray, contributions: np.ndarray, state: _State) -> None:
         cfg = self.smoothing

@@ -1,0 +1,7 @@
+feature,separation_auc,contrast,alert_index
+perclos,-0.220357,0.12031,0.362676
+long_closure,0.535827,0.674756,0.414479
+blink_duration,0.0185838,-0.155918,-0.396698
+yawn,0.472548,0.272158,-0.289708
+head_drop,0.000524047,-0.256811,-0.535654
+blink_rate,-0.666094,-0.607554,0.400281

@@ -1,0 +1,7 @@
+feature,separation_auc,ordering_tau,contrast
+perclos,0.111607,0.0729031,-0.699559
+long_closure,-0.0803571,-0.120655,-8.03126
+blink_duration,-0.0267857,-0.0254251,1.33645
+yawn,-0.107143,-0.132848,-0.695806
+head_drop,-0.00892857,-0.0110707,2.45937
+blink_rate,0.0357143,0.0469649,4.28467

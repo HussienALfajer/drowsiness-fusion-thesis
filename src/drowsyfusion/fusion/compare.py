@@ -13,13 +13,12 @@ import pandas as pd
 
 from drowsyfusion.analysis import plots
 from drowsyfusion.datasets import Recording, iter_recordings
+from drowsyfusion.evaluation.metrics import ALERT_SCENARIOS
 from drowsyfusion.extract import cache_path, load_cache
 from drowsyfusion.fusion.base import GREEN, RED, YELLOW, Fuser, FusionSeries, batch_from_cache
 from drowsyfusion.fusion.registry import Reference, build_fuser, fit_fuser, info, needs_fit
 from drowsyfusion.truth import load_truth
 from drowsyfusion.windows import WindowSpec
-
-ALERT_SCENARIOS = ("alert", "control")
 
 
 def load_references(dataset: str, spec: WindowSpec | None = None, step_s: float = 1.0) -> list[Reference]:

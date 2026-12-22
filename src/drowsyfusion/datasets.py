@@ -35,8 +35,8 @@ _CUE_LABELS = {
     "yawning": "yawns",
 }
 SCENARIOS = ("control", "alert", "frequent_blinks", "long_closures", "slow_blinks", "yawns", "combined")
-"""Every staged scenario label, in the order of increasing staged drowsiness
-cues used by the plausibility ordering in PLAN-05."""
+"""Every staged scenario label, in display order. The expected order of the
+index is `drowsyfusion.evaluation.metrics.EXPECTED_RANK`."""
 
 
 @dataclass(frozen=True)

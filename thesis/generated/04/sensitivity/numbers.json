@@ -1,0 +1,198 @@
+{
+  "SobolAlertIndexFirst": {
+    "is_text": true,
+    "text": "Fenster lange Lidschlüsse",
+    "value": "Fenster lange Lidschlüsse"
+  },
+  "SobolAlertIndexFirstTotal": {
+    "text": "0.51",
+    "value": 0.5062431383143154
+  },
+  "SobolAlertIndexRangeHi": {
+    "text": "37.2",
+    "value": 37.18753517086724
+  },
+  "SobolAlertIndexRangeLo": {
+    "text": "22.6",
+    "value": 22.619022318305348
+  },
+  "SobolAlertIndexSecond": {
+    "is_text": true,
+    "text": "Gewicht PERCLOS",
+    "value": "Gewicht PERCLOS"
+  },
+  "SobolAlertIndexSecondTotal": {
+    "text": "0.18",
+    "value": 0.18046191077298712
+  },
+  "SobolAlertIndexSumMain": {
+    "text": "0.96",
+    "value": 0.964426412322235
+  },
+  "SobolAlertIndexThird": {
+    "is_text": true,
+    "text": "Fenster Gähnen",
+    "value": "Fenster Gähnen"
+  },
+  "SobolAlertIndexThirdTotal": {
+    "text": "0.15",
+    "value": 0.1510760627061679
+  },
+  "SobolAlertIndexTimeMain": {
+    "text": "0.63",
+    "value": 0.6298460055738292
+  },
+  "SobolAlertIndexWeightsMain": {
+    "text": "0.33",
+    "value": 0.3345804067484059
+  },
+  "SobolContrastFirst": {
+    "is_text": true,
+    "text": "Gewicht Lange Lidschlüsse",
+    "value": "Gewicht Lange Lidschlüsse"
+  },
+  "SobolContrastFirstTotal": {
+    "text": "0.48",
+    "value": 0.4789871484595587
+  },
+  "SobolContrastRangeHi": {
+    "text": "25.2",
+    "value": 25.235070217307772
+  },
+  "SobolContrastRangeLo": {
+    "text": "13.9",
+    "value": 13.874945933107696
+  },
+  "SobolContrastSecond": {
+    "is_text": true,
+    "text": "EMA-Zeitkonstante",
+    "value": "EMA-Zeitkonstante"
+  },
+  "SobolContrastSecondTotal": {
+    "text": "0.17",
+    "value": 0.16787527219165793
+  },
+  "SobolContrastSumMain": {
+    "text": "0.97",
+    "value": 0.968539885228597
+  },
+  "SobolContrastThird": {
+    "is_text": true,
+    "text": "Gewicht Blinzelrate",
+    "value": "Gewicht Blinzelrate"
+  },
+  "SobolContrastThirdTotal": {
+    "text": "0.17",
+    "value": 0.1670352054396372
+  },
+  "SobolContrastTimeMain": {
+    "text": "0.25",
+    "value": 0.24589857715037317
+  },
+  "SobolContrastWeightsMain": {
+    "text": "0.72",
+    "value": 0.7226413080782239
+  },
+  "SobolInputs": {
+    "text": "12",
+    "value": 12.0
+  },
+  "SobolRuns": {
+    "text": "14336",
+    "value": 14336.0
+  },
+  "SobolSeparationAucFirst": {
+    "is_text": true,
+    "text": "Gewicht PERCLOS",
+    "value": "Gewicht PERCLOS"
+  },
+  "SobolSeparationAucFirstTotal": {
+    "text": "0.38",
+    "value": 0.3835209691213446
+  },
+  "SobolSeparationAucRangeHi": {
+    "text": "0.86",
+    "value": 0.8571428571428571
+  },
+  "SobolSeparationAucRangeLo": {
+    "text": "0.70",
+    "value": 0.6964285714285714
+  },
+  "SobolSeparationAucSecond": {
+    "is_text": true,
+    "text": "Gewicht Lange Lidschlüsse",
+    "value": "Gewicht Lange Lidschlüsse"
+  },
+  "SobolSeparationAucSecondTotal": {
+    "text": "0.25",
+    "value": 0.25298325720805515
+  },
+  "SobolSeparationAucSumMain": {
+    "text": "0.89",
+    "value": 0.8863847222128655
+  },
+  "SobolSeparationAucThird": {
+    "is_text": true,
+    "text": "Fenster lange Lidschlüsse",
+    "value": "Fenster lange Lidschlüsse"
+  },
+  "SobolSeparationAucThirdTotal": {
+    "text": "0.20",
+    "value": 0.19800859176210606
+  },
+  "SobolSeparationAucTimeMain": {
+    "text": "0.27",
+    "value": 0.2682850308961856
+  },
+  "SobolSeparationAucWeightsMain": {
+    "text": "0.62",
+    "value": 0.6180996913166799
+  },
+  "SobolStagedIndexFirst": {
+    "is_text": true,
+    "text": "Gewicht Lange Lidschlüsse",
+    "value": "Gewicht Lange Lidschlüsse"
+  },
+  "SobolStagedIndexFirstTotal": {
+    "text": "0.27",
+    "value": 0.27199686749501806
+  },
+  "SobolStagedIndexRangeHi": {
+    "text": "57.7",
+    "value": 57.65856434290951
+  },
+  "SobolStagedIndexRangeLo": {
+    "text": "40.6",
+    "value": 40.55895366776533
+  },
+  "SobolStagedIndexSecond": {
+    "is_text": true,
+    "text": "Fenster lange Lidschlüsse",
+    "value": "Fenster lange Lidschlüsse"
+  },
+  "SobolStagedIndexSecondTotal": {
+    "text": "0.23",
+    "value": 0.2338348106670676
+  },
+  "SobolStagedIndexSumMain": {
+    "text": "0.96",
+    "value": 0.9641376256943214
+  },
+  "SobolStagedIndexThird": {
+    "is_text": true,
+    "text": "Fenster Gähnen",
+    "value": "Fenster Gähnen"
+  },
+  "SobolStagedIndexThirdTotal": {
+    "text": "0.15",
+    "value": 0.1492983728469771
+  },
+  "SobolStagedIndexTimeMain": {
+    "text": "0.38",
+    "value": 0.37962354319991193
+  },
+  "SobolStagedIndexWeightsMain": {
+    "text": "0.58",
+    "value": 0.5845140824944094
+  }
+}

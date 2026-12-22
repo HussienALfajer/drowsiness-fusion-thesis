@@ -1,0 +1,211 @@
+{
+  "NormAnchorsAlert": {
+    "text": "28.7",
+    "value": 28.680337125048485
+  },
+  "NormAnchorsAuc": {
+    "text": "0.79",
+    "value": 0.7946428571428571
+  },
+  "NormAnchorsStaged": {
+    "text": "49.2",
+    "value": 49.16622755739406
+  },
+  "NormAnchorsTau": {
+    "text": "0.40",
+    "value": 0.40408036182395457
+  },
+  "NormAnchorsYellow": {
+    "text": "44",
+    "value": 43.93341083022668
+  },
+  "NormPercentileAlert": {
+    "text": "25.7",
+    "value": 25.713621841864352
+  },
+  "NormPercentileAuc": {
+    "text": "0.84",
+    "value": 0.8392857142857143
+  },
+  "NormPercentileStaged": {
+    "text": "46.2",
+    "value": 46.244135203712794
+  },
+  "NormPercentileTau": {
+    "text": "0.45",
+    "value": 0.4483631412019222
+  },
+  "NormPercentileYellow": {
+    "text": "39",
+    "value": 39.09446921667562
+  },
+  "NormZscoreAlert": {
+    "text": "7.6",
+    "value": 7.5929955928057495
+  },
+  "NormZscoreAuc": {
+    "text": "0.88",
+    "value": 0.875
+  },
+  "NormZscoreStaged": {
+    "text": "26.5",
+    "value": 26.54096578268718
+  },
+  "NormZscoreTau": {
+    "text": "0.49",
+    "value": 0.4877475255560303
+  },
+  "NormZscoreYellow": {
+    "text": "5",
+    "value": 5.365905379914345
+  },
+  "WarmupOneZeroAuc": {
+    "text": "0.76",
+    "value": 0.7647058823529411
+  },
+  "WarmupOneZeroShare": {
+    "text": "78",
+    "value": 78.04935696129628
+  },
+  "WarmupThreeZeroAuc": {
+    "text": "0.79",
+    "value": 0.7946428571428571
+  },
+  "WarmupThreeZeroShare": {
+    "text": "40",
+    "value": 40.21540304213948
+  },
+  "WarmupTwoZeroAuc": {
+    "text": "0.77",
+    "value": 0.773109243697479
+  },
+  "WarmupTwoZeroShare": {
+    "text": "58",
+    "value": 58.271521162479765
+  },
+  "WindowBaseAuc": {
+    "text": "0.79",
+    "value": 0.7946428571428571
+  },
+  "WindowBaseFlips": {
+    "text": "0.44",
+    "value": 0.4434208577527102
+  },
+  "WindowBaseVariation": {
+    "text": "43.0",
+    "value": 42.988821881111235
+  },
+  "WindowBestAuc": {
+    "text": "0.89",
+    "value": 0.8928571428571429
+  },
+  "WindowBestBlink": {
+    "text": "30",
+    "value": 30.0
+  },
+  "WindowBestEvent": {
+    "text": "300",
+    "value": 300.0
+  },
+  "WindowBestPerclos": {
+    "text": "30",
+    "value": 30.0
+  },
+  "WindowBestScaling": {
+    "is_text": true,
+    "text": "skalierten",
+    "value": "skalierten"
+  },
+  "WindowEmaFiveAuc": {
+    "text": "0.77",
+    "value": 0.7678571428571429
+  },
+  "WindowEmaFiveVariation": {
+    "text": "19.5",
+    "value": 19.465881866064468
+  },
+  "WindowEmaOneZeroAuc": {
+    "text": "0.73",
+    "value": 0.7321428571428571
+  },
+  "WindowEmaOneZeroVariation": {
+    "text": "13.7",
+    "value": 13.701448883441119
+  },
+  "WindowEmaThreeZeroAuc": {
+    "text": "0.71",
+    "value": 0.7053571428571429
+  },
+  "WindowEmaThreeZeroVariation": {
+    "text": "7.0",
+    "value": 7.023900229718701
+  },
+  "WindowEventFixedOneTwoZeroAlert": {
+    "text": "28.7",
+    "value": 28.680337125048485
+  },
+  "WindowEventFixedOneTwoZeroAuc": {
+    "text": "0.79",
+    "value": 0.7946428571428571
+  },
+  "WindowEventFixedSixZeroAlert": {
+    "text": "28.7",
+    "value": 28.680337125048485
+  },
+  "WindowEventFixedSixZeroAuc": {
+    "text": "0.79",
+    "value": 0.7857142857142857
+  },
+  "WindowEventFixedThreeZeroZeroAlert": {
+    "text": "28.7",
+    "value": 28.680337125048485
+  },
+  "WindowEventFixedThreeZeroZeroAuc": {
+    "text": "0.79",
+    "value": 0.7946428571428571
+  },
+  "WindowEventRateOneTwoZeroAlert": {
+    "text": "31.5",
+    "value": 31.492837125048485
+  },
+  "WindowEventRateOneTwoZeroAuc": {
+    "text": "0.78",
+    "value": 0.7767857142857143
+  },
+  "WindowEventRateSixZeroAlert": {
+    "text": "35.3",
+    "value": 35.347003791715146
+  },
+  "WindowEventRateSixZeroAuc": {
+    "text": "0.77",
+    "value": 0.7678571428571429
+  },
+  "WindowEventRateThreeZeroZeroAlert": {
+    "text": "23.5",
+    "value": 23.472003791715153
+  },
+  "WindowEventRateThreeZeroZeroAuc": {
+    "text": "0.81",
+    "value": 0.8125
+  },
+  "WindowGridAucHi": {
+    "text": "0.89",
+    "value": 0.8928571428571429
+  },
+  "WindowGridAucLo": {
+    "text": "0.76",
+    "value": 0.7589285714285714
+  },
+  "WindowGridN": {
+    "text": "72",
+    "value": 72.0
+  },
+  "WindowHysteresisEightFlips": {
+    "text": "0.33",
+    "value": 0.33256564331453264
+  },
+  "WindowHysteresisZeroFlips": {
+    "text": "0.89",
+    "value": 0.8868417155054203
+  }
+}
