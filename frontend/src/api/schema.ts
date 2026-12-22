@@ -404,6 +404,7 @@ export interface components {
             response?: components["schemas"]["Table"] | null;
             monotonicity?: components["schemas"]["Table"] | null;
             robustness?: components["schemas"]["Table"] | null;
+            robustness_friedman?: components["schemas"]["Table"] | null;
             robustness_summary?: components["schemas"]["Table"] | null;
             criteria?: components["schemas"]["Table"] | null;
         };
@@ -1738,7 +1739,9 @@ export interface operations {
     };
     get_live_api_live_status_get: {
         parameters: {
-            query?: never;
+            query?: {
+                history?: boolean;
+            };
             header?: never;
             path?: never;
             cookie?: never;

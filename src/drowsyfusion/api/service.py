@@ -404,7 +404,7 @@ def evaluation_summary() -> m.EvaluationSummary:
     return m.EvaluationSummary(
         available=True, systems=get(compare / "comparison.csv"), friedman=get(compare / "friedman.csv"), wilcoxon=get(compare / "wilcoxon.csv"),
         response=get(compare / "response.csv"), monotonicity=get(compare / "monotonicity.csv"), robustness=get(robust / "robustness.csv"),
-        robustness_summary=get(robust / "summary.csv"), criteria=get(robust / "criteria.csv"))
+        robustness_friedman=get(robust / "friedman.csv"), robustness_summary=get(robust / "summary.csv"), criteria=get(robust / "criteria.csv"))
 
 
 class Jobs:

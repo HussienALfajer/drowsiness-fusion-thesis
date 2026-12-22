@@ -238,6 +238,7 @@ class EvaluationSummary(BaseModel):
     response: Table | None = None
     monotonicity: Table | None = None
     robustness: Table | None = None
+    robustness_friedman: Table | None = None
     robustness_summary: Table | None = None
     criteria: Table | None = None
 

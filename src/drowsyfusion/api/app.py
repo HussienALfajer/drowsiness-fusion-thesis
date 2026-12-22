@@ -167,8 +167,8 @@ def create_app(engine: LiveEngine | None = None, dist: Path | None = None) -> Fa
 
     # ------------------------------------------------------------------ live
     @app.get("/api/live/status", tags=["live"])
-    def get_live() -> m.LiveStatus:
-        return m.LiveStatus(message=live_ws.update_model(live.latest, live.overlay), history=[live_ws.tick_model(t) for t in live.history],
+    def get_live(history: bool = True) -> m.LiveStatus:
+        return m.LiveStatus(message=live_ws.update_model(live.latest, live.overlay), history=[live_ws.tick_model(t) for t in live.history] if history else [],
                             fusers=live.configs)
 
     @app.get("/api/live/cameras", tags=["live"])

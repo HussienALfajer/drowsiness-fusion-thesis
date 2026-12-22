@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Tokens are described in DESIGN.md. Components use the names, never hex. */
+@theme inline {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --color-ground: var(--ground);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-level-green: var(--level-green);
+  --color-level-yellow: var(--level-yellow);
+  --color-level-red: var(--level-red);
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0d1217;
+  --panel: #141a21;
+  --raised: #1d252e;
+  --line: #2b3540;
+  --ink: #e8edf2;
+  --soft: #9fadbb;
+  --accent: #8fb8e8;
+  --on-accent: #0d1a2a;
+  --danger: #ff9a8f;
+  --level-green: #58c48a;
+  --level-yellow: #f0c040;
+  --level-red: #ff6f61;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --ground: #f3f5f7;
+  --panel: #ffffff;
+  --raised: #eaeef2;
+  --line: #d3dae1;
+  --ink: #17202a;
+  --soft: #51606f;
+  --accent: #24588f;
+  --on-accent: #ffffff;
+  --danger: #b3261e;
+  --level-green: #1c7a4a;
+  --level-yellow: #8a5a00;
+  --level-red: #b3261e;
+}
+
+@layer base {
+  html {
+    font-size: 15px;
+  }
+  body {
+    @apply bg-ground text-ink font-sans antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  select:not(:disabled),
+  label:has(input:not(:disabled)) {
+    cursor: pointer;
+  }
+  input[type="range"],
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
