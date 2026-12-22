@@ -1,0 +1,32 @@
+rule,candidate,recordings
+linear,"zscore, LDGKR",13
+linear,"anchors, LDGKR",10
+linear,"zscore, PLGKR",1
+linear,"percentile, LDGKR",1
+power,"p=2, percentile, LDGKR",13
+power,"p=inf, percentile, PLDGK",3
+power,"p=0.5, zscore, LDGKR",3
+power,"p=inf, zscore, PLDGK",2
+power,"p=0.5, zscore, PLGKR",1
+power,"p=4, anchors, LDGKR",1
+power,"p=inf, zscore, PLGKR",1
+power,"p=4, percentile, LDGKR",1
+decorrelated,"mode=inverse, zscore, LDGKR",16
+decorrelated,"mode=pca, anchors, PLDGK",5
+decorrelated,"mode=pca, anchors, PLDGKR",2
+decorrelated,"mode=inverse, zscore, PLGKR",1
+decorrelated,"mode=pca, percentile, LDGKR",1
+fuzzy,"low_until=0.2, zscore, LDGKR",19
+fuzzy,"low_until=0.2, anchors, LDGKR",2
+fuzzy,"low_until=0.0, anchors, LDGKR",2
+fuzzy,"low_until=0.0, zscore, LDGKR",2
+bayes,"sd=1.0, zscore, PLGKR",11
+bayes,"sd=0.75, weighted=True, anchors, LDGKR",10
+bayes,"sd=0.75, weighted=True, zscore, PLGKR",1
+bayes,"sd=0.75, anchors, PLDGK",1
+bayes,"sd=1.0, zscore, PLDGK",1
+bayes,"sd=0.75, weighted=True, percentile, LDGKR",1
+evidential,"max_reliability=0.8, anchors, LDGKR",17
+evidential,"max_reliability=0.8, percentile, LDGKR",4
+evidential,"max_reliability=0.8, zscore, LDGKR",3
+evidential,"max_reliability=0.6, anchors, LDGKR",1

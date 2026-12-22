@@ -1,0 +1,7 @@
+family,measure,recordings,statistic,p,critical_difference,rank_linear,rank_power,rank_decorrelated,rank_fuzzy,rank_bayes,rank_evidential,rank_linear_tuned,rank_power_tuned,rank_decorrelated_tuned,rank_fuzzy_tuned,rank_bayes_tuned,rank_evidential_tuned
+default,placement,23,10.809,0.0553015,1.57212,3.08696,3.34783,4.28261,3.65217,3.23913,3.3913,,,,,,
+default,level_accuracy,23,3.80495,0.577827,1.57212,3.34783,3.84783,3.41304,3.67391,3.21739,3.5,,,,,,
+default,stability,23,9.76471,0.0821834,1.57212,3.80435,3.5,3.97826,2.84783,2.93478,3.93478,,,,,,
+tuned,placement,23,18.4966,0.00510402,1.87814,3.67391,,,,,,4.21739,4.04348,3.56522,2.86957,4.86957,4.76087
+tuned,level_accuracy,23,6.50704,0.368846,1.87814,4.30435,,,,,,3.71739,4.36957,3.86957,3.6087,4.28261,3.84783
+tuned,stability,23,8.41298,0.209381,1.87814,4.78261,,,,,,4.15217,3.6087,4.13043,3.19565,4,4.13043

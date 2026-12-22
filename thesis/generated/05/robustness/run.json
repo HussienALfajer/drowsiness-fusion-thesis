@@ -1,0 +1,72 @@
+{
+  "config_path": "experiments/05_robustness.json",
+  "config_sha256": "6b8f2e527bc888ecf85ec12980325d8b28415625c7c7b2d425d8f486519996c3",
+  "config": {
+    "name": "05_robustness",
+    "kind": "robustness",
+    "description": "RQ4: the systems of 05_compare_fusers on disturbed recordings, and the multi-criteria summary. Run 05_compare_fusers first.",
+    "dataset": "baseline",
+    "truth": "the undisturbed run of the same recording; staged scenario labels for the AUC",
+    "output": "thesis/generated/05/robustness",
+    "compare": "thesis/generated/05/compare",
+    "step_s": 1.0,
+    "perturbations": {
+      "noise": [
+        0.05,
+        0.1,
+        0.2,
+        0.3
+      ],
+      "drop": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "fps": [
+        15,
+        10
+      ],
+      "face_loss": [
+        2,
+        6,
+        12
+      ],
+      "false_closure": [
+        1,
+        3,
+        6
+      ]
+    },
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "feature_dropout": true
+  },
+  "repository_commit": "5637067200bc50bca5575bd96bf60af2df3c8ce4",
+  "source_clean": false,
+  "baseline_commit": "a6aeaa8",
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.9"
+  },
+  "summary": {
+    "disturbed": 1794,
+    "pareto": [
+      "linear_tuned",
+      "power_tuned",
+      "decorrelated_tuned",
+      "fuzzy_tuned",
+      "bayes_tuned",
+      "evidential",
+      "evidential_tuned"
+    ]
+  }
+}

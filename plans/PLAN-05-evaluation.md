@@ -54,10 +54,10 @@ and without drowsiness labels, and compares approaches statistically.
 
 ## Definition of Done
 
-- [ ] Every metric unit-tested on synthetic series with known answers.
-- [ ] Full comparison of all fusers (best config per fuser from PLAN-04,
+- [x] Every metric unit-tested on synthetic series with known answers.
+- [x] Full comparison of all fusers (best config per fuser from PLAN-04,
       chosen leave-one-recording-out) with CIs and tests.
-- [ ] Results reproducible from the two configs.
+- [x] Results reproducible from the two configs.
 
 ## Verification
 

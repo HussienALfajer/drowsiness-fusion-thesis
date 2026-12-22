@@ -1,0 +1,403 @@
+{
+  "RobBayesDropout": {
+    "text": "9.7",
+    "value": 9.685027044548429
+  },
+  "RobBayesKappa": {
+    "text": "0.85",
+    "value": 0.8543737028192853
+  },
+  "RobBayesMae": {
+    "text": "4.8",
+    "value": 4.8265044556888475
+  },
+  "RobBayesRel": {
+    "text": "9.7",
+    "value": 9.654708140010335
+  },
+  "RobBayesRelHi": {
+    "text": "14.0",
+    "value": 13.967584480021522
+  },
+  "RobBayesRelLo": {
+    "text": "5.9",
+    "value": 5.945450316769323
+  },
+  "RobBayesTunedDropout": {
+    "text": "6.9",
+    "value": 6.887946411413953
+  },
+  "RobBayesTunedKappa": {
+    "text": "0.85",
+    "value": 0.8457839685867373
+  },
+  "RobBayesTunedMae": {
+    "text": "3.2",
+    "value": 3.2453218147617866
+  },
+  "RobBayesTunedRel": {
+    "text": "6.4",
+    "value": 6.373173299271402
+  },
+  "RobBayesTunedRelHi": {
+    "text": "8.4",
+    "value": 8.40418822580319
+  },
+  "RobBayesTunedRelLo": {
+    "text": "4.4",
+    "value": 4.429625276066105
+  },
+  "RobBayesTunedWorstAuc": {
+    "text": "0.59",
+    "value": 0.5857142857142856
+  },
+  "RobBayesWorstAuc": {
+    "text": "0.66",
+    "value": 0.6580357142857143
+  },
+  "RobDecorrelatedDropout": {
+    "text": "6.4",
+    "value": 6.419938803669965
+  },
+  "RobDecorrelatedKappa": {
+    "text": "0.73",
+    "value": 0.7276640312564078
+  },
+  "RobDecorrelatedMae": {
+    "text": "4.4",
+    "value": 4.444765879489784
+  },
+  "RobDecorrelatedRel": {
+    "text": "8.6",
+    "value": 8.595862705508573
+  },
+  "RobDecorrelatedRelHi": {
+    "text": "9.8",
+    "value": 9.832812516757288
+  },
+  "RobDecorrelatedRelLo": {
+    "text": "7.4",
+    "value": 7.445579204142416
+  },
+  "RobDecorrelatedTunedDropout": {
+    "text": "4.8",
+    "value": 4.8257906924138085
+  },
+  "RobDecorrelatedTunedKappa": {
+    "text": "0.85",
+    "value": 0.8533972281833584
+  },
+  "RobDecorrelatedTunedMae": {
+    "text": "3.7",
+    "value": 3.7031135458705147
+  },
+  "RobDecorrelatedTunedRel": {
+    "text": "7.3",
+    "value": 7.299896795024701
+  },
+  "RobDecorrelatedTunedRelHi": {
+    "text": "9.4",
+    "value": 9.404425880608787
+  },
+  "RobDecorrelatedTunedRelLo": {
+    "text": "5.5",
+    "value": 5.485532570085627
+  },
+  "RobDecorrelatedTunedWorstAuc": {
+    "text": "0.64",
+    "value": 0.6357142857142857
+  },
+  "RobDecorrelatedWorstAuc": {
+    "text": "0.59",
+    "value": 0.5928571428571429
+  },
+  "RobEvidentialDropout": {
+    "text": "7.3",
+    "value": 7.258997610988687
+  },
+  "RobEvidentialKappa": {
+    "text": "0.78",
+    "value": 0.7769866318594394
+  },
+  "RobEvidentialMae": {
+    "text": "4.6",
+    "value": 4.6161462291107185
+  },
+  "RobEvidentialRel": {
+    "text": "7.3",
+    "value": 7.277693266787306
+  },
+  "RobEvidentialRelHi": {
+    "text": "8.6",
+    "value": 8.649075036274992
+  },
+  "RobEvidentialRelLo": {
+    "text": "5.9",
+    "value": 5.945766731170584
+  },
+  "RobEvidentialTunedDropout": {
+    "text": "7.7",
+    "value": 7.725169406603508
+  },
+  "RobEvidentialTunedKappa": {
+    "text": "0.81",
+    "value": 0.8103696474513332
+  },
+  "RobEvidentialTunedMae": {
+    "text": "5.0",
+    "value": 4.959937162838958
+  },
+  "RobEvidentialTunedRel": {
+    "text": "6.4",
+    "value": 6.436661877399451
+  },
+  "RobEvidentialTunedRelHi": {
+    "text": "7.8",
+    "value": 7.787051806515143
+  },
+  "RobEvidentialTunedRelLo": {
+    "text": "5.0",
+    "value": 4.994878101327726
+  },
+  "RobEvidentialTunedWorstAuc": {
+    "text": "0.67",
+    "value": 0.6723214285714286
+  },
+  "RobEvidentialWorstAuc": {
+    "text": "0.71",
+    "value": 0.7133928571428572
+  },
+  "RobFriedmanDefaultP": {
+    "text": "0.626",
+    "value": 0.6257984247566005
+  },
+  "RobFriedmanDefaultStat": {
+    "text": "3.5",
+    "value": 3.484076433121013
+  },
+  "RobFriedmanTunedP": {
+    "text": "0.921",
+    "value": 0.9208554373181309
+  },
+  "RobFriedmanTunedStat": {
+    "text": "2.0",
+    "value": 1.9873817034700918
+  },
+  "RobFuzzyDropout": {
+    "text": "3.8",
+    "value": 3.7976326316137303
+  },
+  "RobFuzzyKappa": {
+    "text": "0.82",
+    "value": 0.8186930418784115
+  },
+  "RobFuzzyMae": {
+    "text": "3.8",
+    "value": 3.795076517390494
+  },
+  "RobFuzzyRel": {
+    "text": "7.5",
+    "value": 7.490070709954575
+  },
+  "RobFuzzyRelHi": {
+    "text": "9.8",
+    "value": 9.78757642435642
+  },
+  "RobFuzzyRelLo": {
+    "text": "5.3",
+    "value": 5.3187150400980965
+  },
+  "RobFuzzyTunedDropout": {
+    "text": "3.1",
+    "value": 3.0838014958917728
+  },
+  "RobFuzzyTunedKappa": {
+    "text": "0.81",
+    "value": 0.807016842990016
+  },
+  "RobFuzzyTunedMae": {
+    "text": "5.3",
+    "value": 5.346327806462765
+  },
+  "RobFuzzyTunedRel": {
+    "text": "9.6",
+    "value": 9.573786349797404
+  },
+  "RobFuzzyTunedRelHi": {
+    "text": "12.7",
+    "value": 12.676612257909381
+  },
+  "RobFuzzyTunedRelLo": {
+    "text": "6.6",
+    "value": 6.5578120863748826
+  },
+  "RobFuzzyTunedWorstAuc": {
+    "text": "0.69",
+    "value": 0.6892857142857143
+  },
+  "RobFuzzyWorstAuc": {
+    "text": "0.59",
+    "value": 0.5946428571428573
+  },
+  "RobKindDropKappa": {
+    "text": "0.83",
+    "value": 0.828195307469673
+  },
+  "RobKindDropMae": {
+    "text": "2.7",
+    "value": 2.690903948093315
+  },
+  "RobKindFaceLossKappa": {
+    "text": "0.84",
+    "value": 0.8351487544409093
+  },
+  "RobKindFaceLossMae": {
+    "text": "3.7",
+    "value": 3.672588866583038
+  },
+  "RobKindFalseClosureKappa": {
+    "text": "0.42",
+    "value": 0.4180572551641757
+  },
+  "RobKindFalseClosureMae": {
+    "text": "16.4",
+    "value": 16.408842093320903
+  },
+  "RobKindFpsKappa": {
+    "text": "0.76",
+    "value": 0.7613929062263928
+  },
+  "RobKindFpsMae": {
+    "text": "7.3",
+    "value": 7.296280638261389
+  },
+  "RobKindNoiseKappa": {
+    "text": "0.70",
+    "value": 0.7014382145671039
+  },
+  "RobKindNoiseMae": {
+    "text": "4.1",
+    "value": 4.096151005649171
+  },
+  "RobLinearDropout": {
+    "text": "6.3",
+    "value": 6.275884386865972
+  },
+  "RobLinearKappa": {
+    "text": "0.82",
+    "value": 0.8175943546140502
+  },
+  "RobLinearMae": {
+    "text": "4.0",
+    "value": 3.9614345452835646
+  },
+  "RobLinearRel": {
+    "text": "7.6",
+    "value": 7.588286368028037
+  },
+  "RobLinearRelHi": {
+    "text": "8.8",
+    "value": 8.778473323414286
+  },
+  "RobLinearRelLo": {
+    "text": "6.4",
+    "value": 6.422097745838179
+  },
+  "RobLinearTunedDropout": {
+    "text": "5.0",
+    "value": 4.963279763184242
+  },
+  "RobLinearTunedKappa": {
+    "text": "0.86",
+    "value": 0.8601763223184381
+  },
+  "RobLinearTunedMae": {
+    "text": "4.0",
+    "value": 3.986421590421702
+  },
+  "RobLinearTunedRel": {
+    "text": "7.6",
+    "value": 7.556968111719267
+  },
+  "RobLinearTunedRelHi": {
+    "text": "8.9",
+    "value": 8.897840427488987
+  },
+  "RobLinearTunedRelLo": {
+    "text": "6.3",
+    "value": 6.283509818781202
+  },
+  "RobLinearTunedWorstAuc": {
+    "text": "0.69",
+    "value": 0.69375
+  },
+  "RobLinearWorstAuc": {
+    "text": "0.70",
+    "value": 0.7035714285714285
+  },
+  "RobPareto": {
+    "is_text": true,
+    "text": "Gewichtetes Mittel (gewählt), Potenzmittel (gewählt), Redundanzbereinigt (gewählt), Fuzzy (Mamdani) (gewählt), Naiver Bayes (gewählt), Dempster-Shafer, Dempster-Shafer (gewählt)",
+    "value": "Gewichtetes Mittel (gewählt), Potenzmittel (gewählt), Redundanzbereinigt (gewählt), Fuzzy (Mamdani) (gewählt), Naiver Bayes (gewählt), Dempster-Shafer, Dempster-Shafer (gewählt)"
+  },
+  "RobPowerDropout": {
+    "text": "6.0",
+    "value": 5.98493294802963
+  },
+  "RobPowerKappa": {
+    "text": "0.78",
+    "value": 0.7821966180804066
+  },
+  "RobPowerMae": {
+    "text": "4.5",
+    "value": 4.5195549515379465
+  },
+  "RobPowerRel": {
+    "text": "8.1",
+    "value": 8.134987403095822
+  },
+  "RobPowerRelHi": {
+    "text": "9.9",
+    "value": 9.915389165235657
+  },
+  "RobPowerRelLo": {
+    "text": "6.5",
+    "value": 6.537348280566259
+  },
+  "RobPowerTunedDropout": {
+    "text": "5.2",
+    "value": 5.239549988656907
+  },
+  "RobPowerTunedKappa": {
+    "text": "0.84",
+    "value": 0.8374599668940397
+  },
+  "RobPowerTunedMae": {
+    "text": "6.1",
+    "value": 6.075546760093715
+  },
+  "RobPowerTunedRel": {
+    "text": "8.0",
+    "value": 8.013911637386602
+  },
+  "RobPowerTunedRelHi": {
+    "text": "10.3",
+    "value": 10.334557249440499
+  },
+  "RobPowerTunedRelLo": {
+    "text": "5.8",
+    "value": 5.750775477583814
+  },
+  "RobPowerTunedWorstAuc": {
+    "text": "0.63",
+    "value": 0.6285714285714286
+  },
+  "RobPowerWorstAuc": {
+    "text": "0.70",
+    "value": 0.7008928571428571
+  },
+  "RobRuns": {
+    "text": "1794",
+    "value": 1794.0
+  }
+}

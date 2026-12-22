@@ -1,0 +1,19 @@
+{
+  "name": "05_robustness",
+  "kind": "robustness",
+  "description": "RQ4: the systems of 05_compare_fusers on disturbed recordings, and the multi-criteria summary. Run 05_compare_fusers first.",
+  "dataset": "baseline",
+  "truth": "the undisturbed run of the same recording; staged scenario labels for the AUC",
+  "output": "thesis/generated/05/robustness",
+  "compare": "thesis/generated/05/compare",
+  "step_s": 1.0,
+  "perturbations": {
+    "noise": [0.05, 0.1, 0.2, 0.3],
+    "drop": [0.05, 0.1, 0.2, 0.4],
+    "fps": [15, 10],
+    "face_loss": [2, 6, 12],
+    "false_closure": [1, 3, 6]
+  },
+  "seeds": [1, 2, 3, 4, 5],
+  "feature_dropout": true
+}

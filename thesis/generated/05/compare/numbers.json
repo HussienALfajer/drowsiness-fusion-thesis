@@ -1,0 +1,1036 @@
+{
+  "CmpAlertScored": {
+    "text": "16",
+    "value": 16.0
+  },
+  "CmpBayesAlertIndex": {
+    "text": "6.0",
+    "value": 5.987176578109884
+  },
+  "CmpBayesAlertYellow": {
+    "text": "8",
+    "value": 7.806526859165705
+  },
+  "CmpBayesAuc": {
+    "text": "0.79",
+    "value": 0.7946428571428571
+  },
+  "CmpBayesAucHi": {
+    "text": "0.95",
+    "value": 0.9464285714285714
+  },
+  "CmpBayesAucLo": {
+    "text": "0.59",
+    "value": 0.5892594537815127
+  },
+  "CmpBayesDelta": {
+    "text": "0.59",
+    "value": 0.5867176021157803
+  },
+  "CmpBayesDeltaHi": {
+    "text": "0.88",
+    "value": 0.8816879620045286
+  },
+  "CmpBayesDeltaLo": {
+    "text": "0.18",
+    "value": 0.17539274637154612
+  },
+  "CmpBayesDiff": {
+    "text": "0.00",
+    "value": 0.0
+  },
+  "CmpBayesDiffHi": {
+    "text": "0.10",
+    "value": 0.09523809523809523
+  },
+  "CmpBayesDiffLo": {
+    "text": "-0.10",
+    "value": -0.09523809523809523
+  },
+  "CmpBayesLatency": {
+    "text": "4.9",
+    "value": 4.877784125277245
+  },
+  "CmpBayesResponse": {
+    "text": "26",
+    "value": 26.31578947368421
+  },
+  "CmpBayesStagedIndex": {
+    "text": "16.3",
+    "value": 16.30583461526171
+  },
+  "CmpBayesTau": {
+    "text": "0.37",
+    "value": 0.371603398482178
+  },
+  "CmpBayesTauHi": {
+    "text": "0.59",
+    "value": 0.5902653833786724
+  },
+  "CmpBayesTauLo": {
+    "text": "0.10",
+    "value": 0.09924534505964634
+  },
+  "CmpBayesTunedAlertIndex": {
+    "text": "19.5",
+    "value": 19.479756098471086
+  },
+  "CmpBayesTunedAlertYellow": {
+    "text": "18",
+    "value": 17.624373678798246
+  },
+  "CmpBayesTunedAuc": {
+    "text": "0.68",
+    "value": 0.6785714285714286
+  },
+  "CmpBayesTunedAucHi": {
+    "text": "0.88",
+    "value": 0.8763095238095232
+  },
+  "CmpBayesTunedAucLo": {
+    "text": "0.45",
+    "value": 0.4522959183673471
+  },
+  "CmpBayesTunedDelta": {
+    "text": "0.49",
+    "value": 0.491595650896268
+  },
+  "CmpBayesTunedDeltaHi": {
+    "text": "0.84",
+    "value": 0.844276412214706
+  },
+  "CmpBayesTunedDeltaLo": {
+    "text": "0.00",
+    "value": 0.0004883366383040078
+  },
+  "CmpBayesTunedDiff": {
+    "text": "-0.12",
+    "value": -0.11607142857142849
+  },
+  "CmpBayesTunedDiffHi": {
+    "text": "0.09",
+    "value": 0.08936449579831891
+  },
+  "CmpBayesTunedDiffLo": {
+    "text": "-0.33",
+    "value": -0.33340336134453774
+  },
+  "CmpBayesTunedLatency": {
+    "text": "4.5",
+    "value": 4.4785704684454615
+  },
+  "CmpBayesTunedResponse": {
+    "text": "37",
+    "value": 36.84210526315789
+  },
+  "CmpBayesTunedStagedIndex": {
+    "text": "25.0",
+    "value": 24.955081714196076
+  },
+  "CmpBayesTunedTau": {
+    "text": "0.26",
+    "value": 0.2566630217380095
+  },
+  "CmpBayesTunedTauHi": {
+    "text": "0.53",
+    "value": 0.5267556020751112
+  },
+  "CmpBayesTunedTauLo": {
+    "text": "-0.03",
+    "value": -0.030973667649950905
+  },
+  "CmpBayesTunedViolations": {
+    "text": "0.0",
+    "value": 0.0
+  },
+  "CmpBayesViolations": {
+    "text": "0.0",
+    "value": 0.0
+  },
+  "CmpCandidates": {
+    "text": "357",
+    "value": 357.0
+  },
+  "CmpChosenBayes": {
+    "is_text": true,
+    "text": "sd=1.0, zscore, PLGKR",
+    "value": "sd=1.0, zscore, PLGKR"
+  },
+  "CmpChosenDecorrelated": {
+    "is_text": true,
+    "text": "mode=inverse, zscore, LDGKR",
+    "value": "mode=inverse, zscore, LDGKR"
+  },
+  "CmpChosenEvidential": {
+    "is_text": true,
+    "text": "max_reliability=0.8, anchors, LDGKR",
+    "value": "max_reliability=0.8, anchors, LDGKR"
+  },
+  "CmpChosenFuzzy": {
+    "is_text": true,
+    "text": "low_until=0.2, zscore, LDGKR",
+    "value": "low_until=0.2, zscore, LDGKR"
+  },
+  "CmpChosenLinear": {
+    "is_text": true,
+    "text": "zscore, LDGKR",
+    "value": "zscore, LDGKR"
+  },
+  "CmpChosenPower": {
+    "is_text": true,
+    "text": "p=2, percentile, LDGKR",
+    "value": "p=2, percentile, LDGKR"
+  },
+  "CmpDecorrelatedAlertIndex": {
+    "text": "29.3",
+    "value": 29.285887931866874
+  },
+  "CmpDecorrelatedAlertYellow": {
+    "text": "41",
+    "value": 41.01264657038851
+  },
+  "CmpDecorrelatedAuc": {
+    "text": "0.71",
+    "value": 0.7142857142857143
+  },
+  "CmpDecorrelatedAucHi": {
+    "text": "0.91",
+    "value": 0.9143277310924367
+  },
+  "CmpDecorrelatedAucLo": {
+    "text": "0.48",
+    "value": 0.47619047619047616
+  },
+  "CmpDecorrelatedDelta": {
+    "text": "0.43",
+    "value": 0.4323538054657654
+  },
+  "CmpDecorrelatedDeltaHi": {
+    "text": "0.81",
+    "value": 0.8056131057221189
+  },
+  "CmpDecorrelatedDeltaLo": {
+    "text": "-0.03",
+    "value": -0.030258362699142196
+  },
+  "CmpDecorrelatedDiff": {
+    "text": "-0.08",
+    "value": -0.0803571428571428
+  },
+  "CmpDecorrelatedDiffHi": {
+    "text": "0.02",
+    "value": 0.023844537815125886
+  },
+  "CmpDecorrelatedDiffLo": {
+    "text": "-0.21",
+    "value": -0.2142857142857143
+  },
+  "CmpDecorrelatedLatency": {
+    "text": "1.2",
+    "value": 1.238225295813674
+  },
+  "CmpDecorrelatedResponse": {
+    "text": "42",
+    "value": 42.10526315789473
+  },
+  "CmpDecorrelatedStagedIndex": {
+    "text": "43.1",
+    "value": 43.12637501705306
+  },
+  "CmpDecorrelatedTau": {
+    "text": "0.27",
+    "value": 0.27123202369005167
+  },
+  "CmpDecorrelatedTauHi": {
+    "text": "0.53",
+    "value": 0.5305150850270974
+  },
+  "CmpDecorrelatedTauLo": {
+    "text": "-0.01",
+    "value": -0.006731348653229613
+  },
+  "CmpDecorrelatedTunedAlertIndex": {
+    "text": "14.8",
+    "value": 14.770119141020992
+  },
+  "CmpDecorrelatedTunedAlertYellow": {
+    "text": "17",
+    "value": 17.121242749248495
+  },
+  "CmpDecorrelatedTunedAuc": {
+    "text": "0.81",
+    "value": 0.8125
+  },
+  "CmpDecorrelatedTunedAucHi": {
+    "text": "0.98",
+    "value": 0.9821428571428571
+  },
+  "CmpDecorrelatedTunedAucLo": {
+    "text": "0.60",
+    "value": 0.5999553571428572
+  },
+  "CmpDecorrelatedTunedDelta": {
+    "text": "0.61",
+    "value": 0.606758742286218
+  },
+  "CmpDecorrelatedTunedDeltaHi": {
+    "text": "0.91",
+    "value": 0.9121216600808804
+  },
+  "CmpDecorrelatedTunedDeltaLo": {
+    "text": "0.13",
+    "value": 0.13000384538019433
+  },
+  "CmpDecorrelatedTunedDiff": {
+    "text": "0.02",
+    "value": 0.017857142857142905
+  },
+  "CmpDecorrelatedTunedDiffHi": {
+    "text": "0.24",
+    "value": 0.24375583566760006
+  },
+  "CmpDecorrelatedTunedDiffLo": {
+    "text": "-0.20",
+    "value": -0.19780219780219788
+  },
+  "CmpDecorrelatedTunedLatency": {
+    "text": "4.7",
+    "value": 4.651043510599383
+  },
+  "CmpDecorrelatedTunedResponse": {
+    "text": "42",
+    "value": 42.10526315789473
+  },
+  "CmpDecorrelatedTunedStagedIndex": {
+    "text": "30.2",
+    "value": 30.18875528538783
+  },
+  "CmpDecorrelatedTunedTau": {
+    "text": "0.40",
+    "value": 0.3977544223326778
+  },
+  "CmpDecorrelatedTunedTauHi": {
+    "text": "0.60",
+    "value": 0.6035864705441566
+  },
+  "CmpDecorrelatedTunedTauLo": {
+    "text": "0.16",
+    "value": 0.1613361161126421
+  },
+  "CmpDecorrelatedTunedViolations": {
+    "text": "0.0",
+    "value": 0.0
+  },
+  "CmpDecorrelatedViolations": {
+    "text": "0.0",
+    "value": 0.0
+  },
+  "CmpEventsAll": {
+    "text": "30",
+    "value": 30.0
+  },
+  "CmpEventsScored": {
+    "text": "19",
+    "value": 19.0
+  },
+  "CmpEvidentialAlertIndex": {
+    "text": "29.4",
+    "value": 29.423668545236993
+  },
+  "CmpEvidentialAlertYellow": {
+    "text": "42",
+    "value": 42.478048964338704
+  },
+  "CmpEvidentialAuc": {
+    "text": "0.78",
+    "value": 0.7767857142857143
+  },
+  "CmpEvidentialAucHi": {
+    "text": "0.94",
+    "value": 0.9411764705882353
+  },
+  "CmpEvidentialAucLo": {
+    "text": "0.56",
+    "value": 0.5630120798319328
+  },
+  "CmpEvidentialDelta": {
+    "text": "0.54",
+    "value": 0.5378489568028211
+  },
+  "CmpEvidentialDeltaHi": {
+    "text": "0.85",
+    "value": 0.8462318949618409
+  },
+  "CmpEvidentialDeltaLo": {
+    "text": "0.12",
+    "value": 0.11715828079687737
+  },
+  "CmpEvidentialDiff": {
+    "text": "-0.02",
+    "value": -0.017857142857142794
+  },
+  "CmpEvidentialDiffHi": {
+    "text": "0.03",
+    "value": 0.031746031746031744
+  },
+  "CmpEvidentialDiffLo": {
+    "text": "-0.09",
+    "value": -0.08571428571428569
+  },
+  "CmpEvidentialLatency": {
+    "text": "0.6",
+    "value": 0.628025263723714
+  },
+  "CmpEvidentialResponse": {
+    "text": "58",
+    "value": 57.89473684210527
+  },
+  "CmpEvidentialStagedIndex": {
+    "text": "51.3",
+    "value": 51.294786739399456
+  },
+  "CmpEvidentialTau": {
+    "text": "0.38",
+    "value": 0.3819389721349708
+  },
+  "CmpEvidentialTauHi": {
+    "text": "0.59",
+    "value": 0.5910212426835341
+  },
+  "CmpEvidentialTauLo": {
+    "text": "0.12",
+    "value": 0.12255744915394355
+  },
+  "CmpEvidentialTunedAlertIndex": {
+    "text": "19.5",
+    "value": 19.517356883707997
+  },
+  "CmpEvidentialTunedAlertYellow": {
+    "text": "26",
+    "value": 25.919694629684027
+  },
+  "CmpEvidentialTunedAuc": {
+    "text": "0.74",
+    "value": 0.7366071428571429
+  },
+  "CmpEvidentialTunedAucHi": {
+    "text": "0.95",
+    "value": 0.9464923469387752
+  },
+  "CmpEvidentialTunedAucLo": {
+    "text": "0.47",
+    "value": 0.4725274725274725
+  },
+  "CmpEvidentialTunedDelta": {
+    "text": "0.54",
+    "value": 0.538157508081105
+  },
+  "CmpEvidentialTunedDeltaHi": {
+    "text": "0.92",
+    "value": 0.9206495195862935
+  },
+  "CmpEvidentialTunedDeltaLo": {
+    "text": "-0.02",
+    "value": -0.021927489502755998
+  },
+  "CmpEvidentialTunedDiff": {
+    "text": "-0.06",
+    "value": -0.05803571428571419
+  },
+  "CmpEvidentialTunedDiffHi": {
+    "text": "0.22",
+    "value": 0.2232142857142857
+  },
+  "CmpEvidentialTunedDiffLo": {
+    "text": "-0.36",
+    "value": -0.3571428571428571
+  },
+  "CmpEvidentialTunedLatency": {
+    "text": "4.5",
+    "value": 4.501749109483171
+  },
+  "CmpEvidentialTunedResponse": {
+    "text": "42",
+    "value": 42.10526315789473
+  },
+  "CmpEvidentialTunedStagedIndex": {
+    "text": "43.0",
+    "value": 42.97797981430348
+  },
+  "CmpEvidentialTunedTau": {
+    "text": "0.29",
+    "value": 0.2884086077772127
+  },
+  "CmpEvidentialTunedTauHi": {
+    "text": "0.53",
+    "value": 0.5311148436602321
+  },
+  "CmpEvidentialTunedTauLo": {
+    "text": "0.01",
+    "value": 0.01425284531215093
+  },
+  "CmpEvidentialTunedViolations": {
+    "text": "0.0",
+    "value": 0.0
+  },
+  "CmpEvidentialViolations": {
+    "text": "0.0",
+    "value": 0.0
+  },
+  "CmpFuzzyAlertIndex": {
+    "text": "39.0",
+    "value": 39.028014699623995
+  },
+  "CmpFuzzyAlertYellow": {
+    "text": "69",
+    "value": 68.74249305000409
+  },
+  "CmpFuzzyAuc": {
+    "text": "0.76",
+    "value": 0.7589285714285714
+  },
+  "CmpFuzzyAucHi": {
+    "text": "0.93",
+    "value": 0.9285714285714286
+  },
+  "CmpFuzzyAucLo": {
+    "text": "0.54",
+    "value": 0.5401661706349207
+  },
+  "CmpFuzzyDelta": {
+    "text": "0.46",
+    "value": 0.4560387893035558
+  },
+  "CmpFuzzyDeltaHi": {
+    "text": "0.79",
+    "value": 0.7897741718078495
+  },
+  "CmpFuzzyDeltaLo": {
+    "text": "0.06",
+    "value": 0.059350510038993526
+  },
+  "CmpFuzzyDiff": {
+    "text": "-0.04",
+    "value": -0.0357142857142857
+  },
+  "CmpFuzzyDiffHi": {
+    "text": "0.05",
+    "value": 0.0535714285714286
+  },
+  "CmpFuzzyDiffLo": {
+    "text": "-0.13",
+    "value": -0.13395337301587298
+  },
+  "CmpFuzzyLatency": {
+    "text": "1.2",
+    "value": 1.2123043332213683
+  },
+  "CmpFuzzyResponse": {
+    "text": "37",
+    "value": 36.84210526315789
+  },
+  "CmpFuzzyStagedIndex": {
+    "text": "56.3",
+    "value": 56.27315879461183
+  },
+  "CmpFuzzyTau": {
+    "text": "0.37",
+    "value": 0.37354368381881425
+  },
+  "CmpFuzzyTauHi": {
+    "text": "0.60",
+    "value": 0.6007528797562
+  },
+  "CmpFuzzyTauLo": {
+    "text": "0.07",
+    "value": 0.06565821414764074
+  },
+  "CmpFuzzyTunedAlertIndex": {
+    "text": "16.3",
+    "value": 16.34363467258415
+  },
+  "CmpFuzzyTunedAlertYellow": {
+    "text": "20",
+    "value": 20.06014491018923
+  },
+  "CmpFuzzyTunedAuc": {
+    "text": "0.88",
+    "value": 0.8794642857142857
+  },
+  "CmpFuzzyTunedAucHi": {
+    "text": "1.00",
+    "value": 1.0
+  },
+  "CmpFuzzyTunedAucLo": {
+    "text": "0.68",
+    "value": 0.6764635854341737
+  },
+  "CmpFuzzyTunedDelta": {
+    "text": "0.75",
+    "value": 0.7526594181604467
+  },
+  "CmpFuzzyTunedDeltaHi": {
+    "text": "0.99",
+    "value": 0.991968234981393
+  },
+  "CmpFuzzyTunedDeltaLo": {
+    "text": "0.36",
+    "value": 0.35960617501669845
+  },
+  "CmpFuzzyTunedDiff": {
+    "text": "0.08",
+    "value": 0.0848214285714286
+  },
+  "CmpFuzzyTunedDiffHi": {
+    "text": "0.34",
+    "value": 0.3406746031746031
+  },
+  "CmpFuzzyTunedDiffLo": {
+    "text": "-0.16",
+    "value": -0.16388978668390436
+  },
+  "CmpFuzzyTunedLatency": {
+    "text": "3.6",
+    "value": 3.6015835048791196
+  },
+  "CmpFuzzyTunedResponse": {
+    "text": "11",
+    "value": 10.526315789473683
+  },
+  "CmpFuzzyTunedStagedIndex": {
+    "text": "48.0",
+    "value": 47.96488401184384
+  },
+  "CmpFuzzyTunedTau": {
+    "text": "0.47",
+    "value": 0.4699622731331106
+  },
+  "CmpFuzzyTunedTauHi": {
+    "text": "0.64",
+    "value": 0.637074376752577
+  },
+  "CmpFuzzyTunedTauLo": {
+    "text": "0.27",
+    "value": 0.27250675611606734
+  },
+  "CmpFuzzyTunedViolations": {
+    "text": "1.8",
+    "value": 1.7783857729138166
+  },
+  "CmpFuzzyViolations": {
+    "text": "5.5",
+    "value": 5.471956224350205
+  },
+  "CmpLinearAlertIndex": {
+    "text": "28.7",
+    "value": 28.680337125048485
+  },
+  "CmpLinearAlertYellow": {
+    "text": "44",
+    "value": 43.93341083022668
+  },
+  "CmpLinearAuc": {
+    "text": "0.79",
+    "value": 0.7946428571428571
+  },
+  "CmpLinearAucHi": {
+    "text": "0.95",
+    "value": 0.9495798319327731
+  },
+  "CmpLinearAucLo": {
+    "text": "0.59",
+    "value": 0.5904464285714286
+  },
+  "CmpLinearDelta": {
+    "text": "0.57",
+    "value": 0.5680869820746399
+  },
+  "CmpLinearDeltaHi": {
+    "text": "0.87",
+    "value": 0.865296260165294
+  },
+  "CmpLinearDeltaLo": {
+    "text": "0.15",
+    "value": 0.15424469874608787
+  },
+  "CmpLinearDiff": {
+    "text": "0.00",
+    "value": 0.0
+  },
+  "CmpLinearDiffHi": {
+    "text": "0.00",
+    "value": 0.0
+  },
+  "CmpLinearDiffLo": {
+    "text": "0.00",
+    "value": 0.0
+  },
+  "CmpLinearLatency": {
+    "text": "0.9",
+    "value": 0.9406818945246869
+  },
+  "CmpLinearResponse": {
+    "text": "58",
+    "value": 57.89473684210527
+  },
+  "CmpLinearStagedIndex": {
+    "text": "49.2",
+    "value": 49.16622755739406
+  },
+  "CmpLinearTau": {
+    "text": "0.40",
+    "value": 0.40408036182395457
+  },
+  "CmpLinearTauHi": {
+    "text": "0.61",
+    "value": 0.6073798329812097
+  },
+  "CmpLinearTauLo": {
+    "text": "0.14",
+    "value": 0.13941458685884167
+  },
+  "CmpLinearTunedAlertIndex": {
+    "text": "18.7",
+    "value": 18.70733260203444
+  },
+  "CmpLinearTunedAlertYellow": {
+    "text": "27",
+    "value": 27.397111730701933
+  },
+  "CmpLinearTunedAuc": {
+    "text": "0.76",
+    "value": 0.7633928571428571
+  },
+  "CmpLinearTunedAucHi": {
+    "text": "0.95",
+    "value": 0.9489795918367347
+  },
+  "CmpLinearTunedAucLo": {
+    "text": "0.53",
+    "value": 0.5267857142857143
+  },
+  "CmpLinearTunedDelta": {
+    "text": "0.51",
+    "value": 0.5098001763150162
+  },
+  "CmpLinearTunedDeltaHi": {
+    "text": "0.89",
+    "value": 0.8852795971438971
+  },
+  "CmpLinearTunedDeltaLo": {
+    "text": "0.01",
+    "value": 0.01377778472949998
+  },
+  "CmpLinearTunedDiff": {
+    "text": "-0.03",
+    "value": -0.03125
+  },
+  "CmpLinearTunedDiffHi": {
+    "text": "0.23",
+    "value": 0.23020833333333313
+  },
+  "CmpLinearTunedDiffLo": {
+    "text": "-0.29",
+    "value": -0.29465773809523815
+  },
+  "CmpLinearTunedLatency": {
+    "text": "4.5",
+    "value": 4.451436682183491
+  },
+  "CmpLinearTunedResponse": {
+    "text": "42",
+    "value": 42.10526315789473
+  },
+  "CmpLinearTunedStagedIndex": {
+    "text": "37.8",
+    "value": 37.75162906908308
+  },
+  "CmpLinearTunedTau": {
+    "text": "0.32",
+    "value": 0.3216865240591989
+  },
+  "CmpLinearTunedTauHi": {
+    "text": "0.54",
+    "value": 0.5377200454841086
+  },
+  "CmpLinearTunedTauLo": {
+    "text": "0.07",
+    "value": 0.07307849563226837
+  },
+  "CmpLinearTunedViolations": {
+    "text": "0.0",
+    "value": 0.0
+  },
+  "CmpLinearViolations": {
+    "text": "0.0",
+    "value": 0.0
+  },
+  "CmpPowerAlertIndex": {
+    "text": "42.0",
+    "value": 41.98259045570689
+  },
+  "CmpPowerAlertYellow": {
+    "text": "76",
+    "value": 76.0611948600076
+  },
+  "CmpPowerAuc": {
+    "text": "0.79",
+    "value": 0.7857142857142857
+  },
+  "CmpPowerAucHi": {
+    "text": "0.95",
+    "value": 0.9464285714285714
+  },
+  "CmpPowerAucLo": {
+    "text": "0.58",
+    "value": 0.5803571428571429
+  },
+  "CmpPowerDelta": {
+    "text": "0.63",
+    "value": 0.626094622392007
+  },
+  "CmpPowerDeltaHi": {
+    "text": "0.89",
+    "value": 0.8873374894495377
+  },
+  "CmpPowerDeltaLo": {
+    "text": "0.24",
+    "value": 0.236232816904886
+  },
+  "CmpPowerDiff": {
+    "text": "-0.01",
+    "value": -0.008928571428571397
+  },
+  "CmpPowerDiffHi": {
+    "text": "0.07",
+    "value": 0.0714285714285714
+  },
+  "CmpPowerDiffLo": {
+    "text": "-0.10",
+    "value": -0.09523809523809523
+  },
+  "CmpPowerLatency": {
+    "text": "1.4",
+    "value": 1.4249277505208653
+  },
+  "CmpPowerResponse": {
+    "text": "53",
+    "value": 52.63157894736842
+  },
+  "CmpPowerStagedIndex": {
+    "text": "65.6",
+    "value": 65.56106303906756
+  },
+  "CmpPowerTau": {
+    "text": "0.38",
+    "value": 0.3819389721349708
+  },
+  "CmpPowerTauHi": {
+    "text": "0.60",
+    "value": 0.597544355685137
+  },
+  "CmpPowerTauLo": {
+    "text": "0.11",
+    "value": 0.11028048410133615
+  },
+  "CmpPowerTunedAlertIndex": {
+    "text": "39.3",
+    "value": 39.28685974087831
+  },
+  "CmpPowerTunedAlertYellow": {
+    "text": "67",
+    "value": 66.79073031401391
+  },
+  "CmpPowerTunedAuc": {
+    "text": "0.74",
+    "value": 0.7410714285714286
+  },
+  "CmpPowerTunedAucHi": {
+    "text": "0.94",
+    "value": 0.9387755102040817
+  },
+  "CmpPowerTunedAucLo": {
+    "text": "0.52",
+    "value": 0.5237394957983195
+  },
+  "CmpPowerTunedDelta": {
+    "text": "0.55",
+    "value": 0.5498089920658242
+  },
+  "CmpPowerTunedDeltaHi": {
+    "text": "0.86",
+    "value": 0.8550872150639182
+  },
+  "CmpPowerTunedDeltaLo": {
+    "text": "0.14",
+    "value": 0.14139118299921194
+  },
+  "CmpPowerTunedDiff": {
+    "text": "-0.05",
+    "value": -0.05357142857142849
+  },
+  "CmpPowerTunedDiffHi": {
+    "text": "0.19",
+    "value": 0.19484577922077895
+  },
+  "CmpPowerTunedDiffLo": {
+    "text": "-0.30",
+    "value": -0.2968487394957981
+  },
+  "CmpPowerTunedLatency": {
+    "text": "3.4",
+    "value": 3.4075878755292734
+  },
+  "CmpPowerTunedResponse": {
+    "text": "26",
+    "value": 26.31578947368421
+  },
+  "CmpPowerTunedStagedIndex": {
+    "text": "69.0",
+    "value": 69.03048637155506
+  },
+  "CmpPowerTunedTau": {
+    "text": "0.29",
+    "value": 0.28898255582306337
+  },
+  "CmpPowerTunedTauHi": {
+    "text": "0.55",
+    "value": 0.5504894342211372
+  },
+  "CmpPowerTunedTauLo": {
+    "text": "0.02",
+    "value": 0.02282626295340685
+  },
+  "CmpPowerTunedViolations": {
+    "text": "0.0",
+    "value": 0.0
+  },
+  "CmpPowerViolations": {
+    "text": "0.0",
+    "value": 0.0
+  },
+  "CmpStagedScored": {
+    "text": "7",
+    "value": 7.0
+  },
+  "FriedmanDefaultLevelAccuracyCd": {
+    "text": "1.57",
+    "value": 1.5721177471374246
+  },
+  "FriedmanDefaultLevelAccuracyP": {
+    "text": "0.578",
+    "value": 0.5778269037404538
+  },
+  "FriedmanDefaultLevelAccuracyStat": {
+    "text": "3.8",
+    "value": 3.804945054944982
+  },
+  "FriedmanDefaultPlacementCd": {
+    "text": "1.57",
+    "value": 1.5721177471374246
+  },
+  "FriedmanDefaultPlacementP": {
+    "text": "0.055",
+    "value": 0.055301495513226134
+  },
+  "FriedmanDefaultPlacementStat": {
+    "text": "10.8",
+    "value": 10.808988764044932
+  },
+  "FriedmanDefaultStabilityCd": {
+    "text": "1.57",
+    "value": 1.5721177471374246
+  },
+  "FriedmanDefaultStabilityP": {
+    "text": "0.082",
+    "value": 0.08218342230396279
+  },
+  "FriedmanDefaultStabilityStat": {
+    "text": "9.8",
+    "value": 9.764705882352885
+  },
+  "FriedmanTunedLevelAccuracyCd": {
+    "text": "1.88",
+    "value": 1.8781448830588605
+  },
+  "FriedmanTunedLevelAccuracyP": {
+    "text": "0.369",
+    "value": 0.3688461134470607
+  },
+  "FriedmanTunedLevelAccuracyStat": {
+    "text": "6.5",
+    "value": 6.507042253521272
+  },
+  "FriedmanTunedPlacementCd": {
+    "text": "1.88",
+    "value": 1.8781448830588605
+  },
+  "FriedmanTunedPlacementP": {
+    "text": "0.005",
+    "value": 0.005104015110529782
+  },
+  "FriedmanTunedPlacementStat": {
+    "text": "18.5",
+    "value": 18.49655172413794
+  },
+  "FriedmanTunedStabilityCd": {
+    "text": "1.88",
+    "value": 1.8781448830588605
+  },
+  "FriedmanTunedStabilityP": {
+    "text": "0.209",
+    "value": 0.20938076343591297
+  },
+  "FriedmanTunedStabilityStat": {
+    "text": "8.4",
+    "value": 8.41298467087471
+  },
+  "WilcoxonDefaultLevelAccuracyPairs": {
+    "text": "15",
+    "value": 15.0
+  },
+  "WilcoxonDefaultLevelAccuracySignificant": {
+    "text": "0",
+    "value": 0.0
+  },
+  "WilcoxonDefaultPlacementPairs": {
+    "text": "15",
+    "value": 15.0
+  },
+  "WilcoxonDefaultPlacementSignificant": {
+    "text": "1",
+    "value": 1.0
+  },
+  "WilcoxonDefaultStabilityPairs": {
+    "text": "15",
+    "value": 15.0
+  },
+  "WilcoxonDefaultStabilitySignificant": {
+    "text": "0",
+    "value": 0.0
+  },
+  "WilcoxonTunedLevelAccuracyPairs": {
+    "text": "21",
+    "value": 21.0
+  },
+  "WilcoxonTunedLevelAccuracySignificant": {
+    "text": "0",
+    "value": 0.0
+  },
+  "WilcoxonTunedPlacementPairs": {
+    "text": "21",
+    "value": 21.0
+  },
+  "WilcoxonTunedPlacementSignificant": {
+    "text": "1",
+    "value": 1.0
+  },
+  "WilcoxonTunedStabilityPairs": {
+    "text": "21",
+    "value": 21.0
+  },
+  "WilcoxonTunedStabilitySignificant": {
+    "text": "0",
+    "value": 0.0
+  }
+}
