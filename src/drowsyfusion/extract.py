@@ -54,7 +54,7 @@ def settings_hash(settings: Settings) -> str:
 
 
 def cache_path(recording: Recording, root: Path = CACHE_ROOT) -> Path:
-    return root / recording.dataset / f"{recording.id}.parquet"
+    return recording.cache or root / recording.dataset / f"{recording.id}.parquet"
 
 
 def source_signature(video: Path) -> dict[str, int]:
@@ -85,6 +85,8 @@ def is_fresh(recording: Recording, settings: Settings, root: Path = CACHE_ROOT) 
     meta = read_meta(cache_path(recording, root))
     if meta is None:
         return False
+    if meta.get("live"):  # measured live; there is nothing to extract again
+        return True
     return {k: meta.get(k) for k in expected_key(recording, settings)} == expected_key(recording, settings)
 
 

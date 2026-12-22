@@ -1,0 +1,3344 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DrowsyFusion",
+    "description": "Measurement, fusion and evaluation of a camera-based drowsiness index. Not a medical device.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/datasets": {
+      "get": {
+        "tags": [
+          "recordings"
+        ],
+        "summary": "Get Datasets",
+        "operationId": "get_datasets_api_datasets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DatasetInfo"
+                  },
+                  "type": "array",
+                  "title": "Response Get Datasets Api Datasets Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/recordings": {
+      "get": {
+        "tags": [
+          "recordings"
+        ],
+        "summary": "Get Recordings",
+        "operationId": "get_recordings_api_recordings_get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "baseline",
+              "title": "Dataset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecordingInfo"
+                  },
+                  "title": "Response Get Recordings Api Recordings Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/recordings/{recording}/series": {
+      "get": {
+        "tags": [
+          "recordings"
+        ],
+        "summary": "Get Series",
+        "operationId": "get_series_api_recordings__recording__series_get",
+        "parameters": [
+          {
+            "name": "recording",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Recording"
+            }
+          },
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "baseline",
+              "title": "Dataset"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated",
+              "default": "ear_mean,mar",
+              "title": "Fields"
+            },
+            "description": "Comma-separated"
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 10,
+              "minimum": 0.03,
+              "default": 0.2,
+              "title": "Step"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeriesResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/recordings/{recording}/truth": {
+      "get": {
+        "tags": [
+          "recordings"
+        ],
+        "summary": "Get Truth",
+        "operationId": "get_truth_api_recordings__recording__truth_get",
+        "parameters": [
+          {
+            "name": "recording",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Recording"
+            }
+          },
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "baseline",
+              "title": "Dataset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TruthResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/recordings/{recording}/video": {
+      "get": {
+        "tags": [
+          "recordings"
+        ],
+        "summary": "Get Video",
+        "operationId": "get_video_api_recordings__recording__video_get",
+        "parameters": [
+          {
+            "name": "recording",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Recording"
+            }
+          },
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "baseline",
+              "title": "Dataset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/fusers": {
+      "get": {
+        "tags": [
+          "fusion"
+        ],
+        "summary": "Get Fusers",
+        "operationId": "get_fusers_api_fusers_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FusersResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/fuse": {
+      "post": {
+        "tags": [
+          "fusion"
+        ],
+        "summary": "Post Fuse",
+        "operationId": "post_fuse_api_fuse_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FuseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FuseResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiments": {
+      "get": {
+        "tags": [
+          "experiments"
+        ],
+        "summary": "Get Experiments",
+        "operationId": "get_experiments_api_experiments_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ExperimentInfo"
+                  },
+                  "type": "array",
+                  "title": "Response Get Experiments Api Experiments Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiments/{experiment}/results": {
+      "get": {
+        "tags": [
+          "experiments"
+        ],
+        "summary": "Get Results",
+        "operationId": "get_results_api_experiments__experiment__results_get",
+        "parameters": [
+          {
+            "name": "experiment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Experiment"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExperimentResults"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/experiments/{experiment}/figures/{name}.{suffix}": {
+      "get": {
+        "tags": [
+          "experiments"
+        ],
+        "summary": "Get Figure",
+        "operationId": "get_figure_api_experiments__experiment__figures__name___suffix__get",
+        "parameters": [
+          {
+            "name": "experiment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Experiment"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          },
+          {
+            "name": "suffix",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Suffix"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/experiments/{experiment}/run": {
+      "post": {
+        "tags": [
+          "experiments"
+        ],
+        "summary": "Post Run",
+        "operationId": "post_run_api_experiments__experiment__run_post",
+        "parameters": [
+          {
+            "name": "experiment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Experiment"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobInfo"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/jobs/current": {
+      "get": {
+        "tags": [
+          "experiments"
+        ],
+        "summary": "Get Current Job",
+        "operationId": "get_current_job_api_jobs_current_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/JobInfo"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Get Current Job Api Jobs Current Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/jobs/{job}/events": {
+      "get": {
+        "tags": [
+          "experiments"
+        ],
+        "summary": "Get Job Events",
+        "description": "Server-sent events: `line` for every progress line, `end` with the\nfinal state.",
+        "operationId": "get_job_events_api_jobs__job__events_get",
+        "parameters": [
+          {
+            "name": "job",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/evaluation/summary": {
+      "get": {
+        "tags": [
+          "evaluation"
+        ],
+        "summary": "Get Evaluation",
+        "operationId": "get_evaluation_api_evaluation_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationSummary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/live/status": {
+      "get": {
+        "tags": [
+          "live"
+        ],
+        "summary": "Get Live",
+        "operationId": "get_live_api_live_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveStatus"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/live/cameras": {
+      "get": {
+        "tags": [
+          "live"
+        ],
+        "summary": "Get Cameras",
+        "description": "Opens every camera for a moment; only on the user's request.",
+        "operationId": "get_cameras_api_live_cameras_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CameraModel"
+                  },
+                  "type": "array",
+                  "title": "Response Get Cameras Api Live Cameras Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/live/kss": {
+      "post": {
+        "tags": [
+          "live"
+        ],
+        "summary": "Post Kss",
+        "operationId": "post_kss_api_live_kss_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KssRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KssResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sessions": {
+      "get": {
+        "tags": [
+          "live"
+        ],
+        "summary": "Get Sessions",
+        "operationId": "get_sessions_api_sessions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SessionInfo"
+                  },
+                  "type": "array",
+                  "title": "Response Get Sessions Api Sessions Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sessions/{session}": {
+      "delete": {
+        "tags": [
+          "live"
+        ],
+        "summary": "Delete Session",
+        "description": "Deletes video, measurements and self-reports for good.",
+        "operationId": "delete_session_api_sessions__session__delete",
+        "parameters": [
+          {
+            "name": "session",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        }
+      }
+    },
+    "/api/live/protocol": {
+      "get": {
+        "tags": [
+          "live"
+        ],
+        "summary": "Get Protocol",
+        "description": "Documentation only: puts the WebSocket messages into the schema.",
+        "operationId": "get_protocol_api_live_protocol_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/LiveCommand"
+                      },
+                      {
+                        "$ref": "#/components/schemas/LiveReply"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "type": "object",
+                  "title": "Response Get Protocol Api Live Protocol Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CameraModel": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "title": "Index"
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width"
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height"
+          }
+        },
+        "type": "object",
+        "required": [
+          "index",
+          "width",
+          "height"
+        ],
+        "title": "CameraModel"
+      },
+      "DatasetInfo": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "recordings": {
+            "type": "integer",
+            "title": "Recordings"
+          },
+          "cached": {
+            "type": "integer",
+            "title": "Cached"
+          },
+          "label_kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label Kind"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "recordings",
+          "cached",
+          "label_kind"
+        ],
+        "title": "DatasetInfo"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message_de": {
+            "type": "string",
+            "title": "Message De"
+          },
+          "message_en": {
+            "type": "string",
+            "title": "Message En"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message_de",
+          "message_en"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "detail": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "ErrorResponse"
+      },
+      "EvaluationSummary": {
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "systems": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Table"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "friedman": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Table"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "wilcoxon": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Table"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "response": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Table"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "monotonicity": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Table"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "robustness": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Table"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "robustness_summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Table"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "criteria": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Table"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "available"
+        ],
+        "title": "EvaluationSummary"
+      },
+      "ExperimentInfo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "truth": {
+            "type": "string",
+            "title": "Truth"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "done",
+              "outdated",
+              "missing"
+            ],
+            "title": "Status"
+          },
+          "tables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tables"
+          },
+          "figures": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Figures"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "description",
+          "truth",
+          "status",
+          "tables",
+          "figures"
+        ],
+        "title": "ExperimentInfo"
+      },
+      "ExperimentResults": {
+        "properties": {
+          "info": {
+            "$ref": "#/components/schemas/ExperimentInfo"
+          },
+          "config": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Config"
+          },
+          "summary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Summary"
+          },
+          "findings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "tables": {
+            "items": {
+              "$ref": "#/components/schemas/Table"
+            },
+            "type": "array",
+            "title": "Tables"
+          }
+        },
+        "type": "object",
+        "required": [
+          "info",
+          "config",
+          "summary",
+          "findings",
+          "tables"
+        ],
+        "title": "ExperimentResults"
+      },
+      "FeatureInfo": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "weight": {
+            "type": "number",
+            "title": "Weight"
+          },
+          "normal": {
+            "type": "number",
+            "title": "Normal"
+          },
+          "severe": {
+            "type": "number",
+            "title": "Severe"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "weight",
+          "normal",
+          "severe"
+        ],
+        "title": "FeatureInfo"
+      },
+      "FuseRequest": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset",
+            "default": "baseline"
+          },
+          "recording": {
+            "type": "string",
+            "title": "Recording"
+          },
+          "fuser": {
+            "$ref": "#/components/schemas/FuserConfig"
+          },
+          "windows": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Windows",
+            "default": {}
+          },
+          "step_s": {
+            "type": "number",
+            "maximum": 10.0,
+            "minimum": 0.1,
+            "title": "Step S",
+            "default": 0.5
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "recording",
+          "fuser"
+        ],
+        "title": "FuseRequest"
+      },
+      "FuseResponse": {
+        "properties": {
+          "recording": {
+            "type": "string",
+            "title": "Recording"
+          },
+          "t": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "T"
+          },
+          "result": {
+            "$ref": "#/components/schemas/FusedSeries"
+          },
+          "baseline": {
+            "$ref": "#/components/schemas/FusedSeries"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/FuseSummary"
+          },
+          "baseline_summary": {
+            "$ref": "#/components/schemas/FuseSummary"
+          },
+          "monotone": {
+            "type": "boolean",
+            "title": "Monotone"
+          },
+          "fitted_on": {
+            "type": "integer",
+            "title": "Fitted On",
+            "description": "Reference recordings used for fitting; the shown one is never among them."
+          },
+          "elapsed_ms": {
+            "type": "number",
+            "title": "Elapsed Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "recording",
+          "t",
+          "result",
+          "baseline",
+          "summary",
+          "baseline_summary",
+          "monotone",
+          "fitted_on",
+          "elapsed_ms"
+        ],
+        "title": "FuseResponse"
+      },
+      "FuseSummary": {
+        "properties": {
+          "scored_share": {
+            "type": "number",
+            "title": "Scored Share"
+          },
+          "median": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median"
+          },
+          "p90": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P90"
+          },
+          "share_yellow": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Share Yellow"
+          },
+          "share_red": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Share Red"
+          },
+          "mean_abs_difference": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Abs Difference",
+            "description": "Mean absolute difference from the baseline index."
+          }
+        },
+        "type": "object",
+        "required": [
+          "scored_share",
+          "median",
+          "p90",
+          "share_yellow",
+          "share_red",
+          "mean_abs_difference"
+        ],
+        "title": "FuseSummary"
+      },
+      "FusedSeries": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "index": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Index"
+          },
+          "confidence": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Confidence"
+          },
+          "level": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "unknown",
+                "green",
+                "yellow",
+                "red"
+              ]
+            },
+            "type": "array",
+            "title": "Level"
+          },
+          "override": {
+            "items": {
+              "type": "boolean"
+            },
+            "type": "array",
+            "title": "Override"
+          },
+          "contributions": {
+            "additionalProperties": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Contributions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "index",
+          "confidence",
+          "level",
+          "override",
+          "contributions"
+        ],
+        "title": "FusedSeries"
+      },
+      "FuserConfig": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "params": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Params",
+            "default": {}
+          },
+          "weights": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weights"
+          },
+          "normaliser": {
+            "$ref": "#/components/schemas/NormaliserConfig",
+            "default": {
+              "kind": "anchors"
+            }
+          },
+          "smoothing": {
+            "$ref": "#/components/schemas/SmoothingConfig",
+            "default": {
+              "kind": "none",
+              "seconds": 0.0
+            }
+          },
+          "levels": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LevelsConfig"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "FuserConfig"
+      },
+      "FuserInfoModel": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "label_de": {
+            "type": "string",
+            "title": "Label De"
+          },
+          "label_en": {
+            "type": "string",
+            "title": "Label En"
+          },
+          "summary_de": {
+            "type": "string",
+            "title": "Summary De"
+          },
+          "summary_en": {
+            "type": "string",
+            "title": "Summary En"
+          },
+          "params": {
+            "items": {
+              "$ref": "#/components/schemas/ParamInfo"
+            },
+            "type": "array",
+            "title": "Params"
+          },
+          "needs_reference": {
+            "type": "boolean",
+            "title": "Needs Reference"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available",
+            "description": "False for supervised approaches while no labelled data exist."
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "label_de",
+          "label_en",
+          "summary_de",
+          "summary_en",
+          "params",
+          "needs_reference",
+          "available"
+        ],
+        "title": "FuserInfoModel"
+      },
+      "FusersResponse": {
+        "properties": {
+          "fusers": {
+            "items": {
+              "$ref": "#/components/schemas/FuserInfoModel"
+            },
+            "type": "array",
+            "title": "Fusers"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/FeatureInfo"
+            },
+            "type": "array",
+            "title": "Features"
+          },
+          "windows": {
+            "items": {
+              "$ref": "#/components/schemas/WindowInfo"
+            },
+            "type": "array",
+            "title": "Windows"
+          },
+          "normalisers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Normalisers"
+          },
+          "yellow_from": {
+            "type": "number",
+            "title": "Yellow From"
+          },
+          "red_from": {
+            "type": "number",
+            "title": "Red From"
+          },
+          "hysteresis": {
+            "type": "number",
+            "title": "Hysteresis"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fusers",
+          "features",
+          "windows",
+          "normalisers",
+          "yellow_from",
+          "red_from",
+          "hysteresis"
+        ],
+        "title": "FusersResponse"
+      },
+      "Interval": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "start": {
+            "type": "number",
+            "title": "Start"
+          },
+          "end": {
+            "type": "number",
+            "title": "End"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "start",
+          "end"
+        ],
+        "title": "Interval"
+      },
+      "JobInfo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "experiment": {
+            "type": "string",
+            "title": "Experiment"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "running",
+              "done",
+              "failed",
+              "cancelled"
+            ],
+            "title": "State"
+          },
+          "lines": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Lines"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "experiment",
+          "state",
+          "lines"
+        ],
+        "title": "JobInfo"
+      },
+      "KssReport": {
+        "properties": {
+          "t": {
+            "type": "number",
+            "title": "T"
+          },
+          "value": {
+            "type": "integer",
+            "title": "Value"
+          },
+          "at": {
+            "type": "string",
+            "title": "At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "t",
+          "value",
+          "at"
+        ],
+        "title": "KssReport"
+      },
+      "KssRequest": {
+        "properties": {
+          "value": {
+            "type": "integer",
+            "maximum": 9.0,
+            "minimum": 1.0,
+            "title": "Value"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "value"
+        ],
+        "title": "KssRequest"
+      },
+      "KssResponse": {
+        "properties": {
+          "t": {
+            "type": "number",
+            "title": "T"
+          },
+          "value": {
+            "type": "integer",
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "t",
+          "value"
+        ],
+        "title": "KssResponse"
+      },
+      "LevelsConfig": {
+        "properties": {
+          "yellow_from": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Yellow From",
+            "default": 31.0
+          },
+          "red_from": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Red From",
+            "default": 61.0
+          },
+          "hysteresis": {
+            "type": "number",
+            "maximum": 50.0,
+            "minimum": 0.0,
+            "title": "Hysteresis",
+            "default": 4.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "LevelsConfig"
+      },
+      "LiveCommand": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "start",
+              "stop",
+              "calibrate",
+              "overlay",
+              "fusers",
+              "record",
+              "stop_recording"
+            ],
+            "title": "Action"
+          },
+          "camera": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 15.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Camera"
+          },
+          "dataset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset"
+          },
+          "recording": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recording"
+          },
+          "overlay": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "eyes",
+                  "mesh"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overlay"
+          },
+          "fusers": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/FuserConfig"
+                },
+                "type": "array",
+                "maxItems": 8,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fusers"
+          },
+          "participant": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 16
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Participant"
+          },
+          "video": {
+            "type": "boolean",
+            "title": "Video",
+            "default": true
+          },
+          "consent": {
+            "type": "boolean",
+            "title": "Consent",
+            "default": false
+          },
+          "study": {
+            "type": "boolean",
+            "title": "Study",
+            "default": false
+          },
+          "kss_interval_min": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 120.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kss Interval Min"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Note",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "title": "LiveCommand",
+        "description": "What a viewer may send over the WebSocket."
+      },
+      "LiveEventModel": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "t": {
+            "type": "number",
+            "title": "T"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "duration_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Ms"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "t",
+          "kind",
+          "duration_ms",
+          "value"
+        ],
+        "title": "LiveEventModel"
+      },
+      "LiveFuserOutput": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "index": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Index"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "green",
+              "yellow",
+              "red"
+            ],
+            "title": "Level"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "override": {
+            "type": "boolean",
+            "title": "Override"
+          },
+          "contributions": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Contributions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "index",
+          "level",
+          "confidence",
+          "override",
+          "contributions"
+        ],
+        "title": "LiveFuserOutput"
+      },
+      "LiveMessage": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "update",
+            "title": "Type",
+            "default": "update"
+          },
+          "seq": {
+            "type": "integer",
+            "title": "Seq"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "idle",
+              "starting",
+              "running",
+              "ended",
+              "error"
+            ],
+            "title": "State"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "width": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Width"
+          },
+          "height": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Height"
+          },
+          "fps": {
+            "type": "number",
+            "title": "Fps"
+          },
+          "overlay": {
+            "type": "string",
+            "title": "Overlay"
+          },
+          "metrics": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LiveMetrics"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tick": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LiveTick"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/LiveEventModel"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "recording": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LiveRecording"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ErrorDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "seq",
+          "state",
+          "source",
+          "width",
+          "height",
+          "fps",
+          "overlay",
+          "metrics",
+          "tick",
+          "events",
+          "recording",
+          "error"
+        ],
+        "title": "LiveMessage",
+        "description": "Header of every binary WebSocket message (see `live_ws`)."
+      },
+      "LiveMetrics": {
+        "properties": {
+          "face": {
+            "type": "boolean",
+            "title": "Face"
+          },
+          "face_count": {
+            "type": "integer",
+            "title": "Face Count"
+          },
+          "frame_valid": {
+            "type": "boolean",
+            "title": "Frame Valid"
+          },
+          "openness": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Openness"
+          },
+          "ear": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ear"
+          },
+          "mar": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mar"
+          },
+          "pitch": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pitch"
+          },
+          "yaw": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Yaw"
+          },
+          "eye_state": {
+            "type": "string",
+            "title": "Eye State"
+          },
+          "posture": {
+            "type": "string",
+            "title": "Posture"
+          },
+          "perclos": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Perclos"
+          },
+          "perclos_validity": {
+            "type": "number",
+            "title": "Perclos Validity"
+          },
+          "blink_count": {
+            "type": "integer",
+            "title": "Blink Count"
+          },
+          "long_closure_count": {
+            "type": "integer",
+            "title": "Long Closure Count"
+          },
+          "yawn_count": {
+            "type": "integer",
+            "title": "Yawn Count"
+          },
+          "head_drop_count": {
+            "type": "integer",
+            "title": "Head Drop Count"
+          },
+          "blinks_per_minute": {
+            "type": "number",
+            "title": "Blinks Per Minute"
+          },
+          "long_closure_warning": {
+            "type": "boolean",
+            "title": "Long Closure Warning"
+          },
+          "calibrated": {
+            "type": "boolean",
+            "title": "Calibrated"
+          },
+          "calibrating": {
+            "type": "boolean",
+            "title": "Calibrating"
+          },
+          "calibration_phase": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calibration Phase"
+          },
+          "calibration_progress": {
+            "type": "number",
+            "title": "Calibration Progress"
+          },
+          "message_de": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message De"
+          },
+          "message_en": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message En"
+          }
+        },
+        "type": "object",
+        "required": [
+          "face",
+          "face_count",
+          "frame_valid",
+          "openness",
+          "ear",
+          "mar",
+          "pitch",
+          "yaw",
+          "eye_state",
+          "posture",
+          "perclos",
+          "perclos_validity",
+          "blink_count",
+          "long_closure_count",
+          "yawn_count",
+          "head_drop_count",
+          "blinks_per_minute",
+          "long_closure_warning",
+          "calibrated",
+          "calibrating",
+          "calibration_phase",
+          "calibration_progress",
+          "message_de",
+          "message_en"
+        ],
+        "title": "LiveMetrics"
+      },
+      "LiveRecording": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "participant": {
+            "type": "string",
+            "title": "Participant"
+          },
+          "seconds": {
+            "type": "number",
+            "title": "Seconds"
+          },
+          "kss": {
+            "type": "integer",
+            "title": "Kss"
+          },
+          "last_kss_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Kss S"
+          },
+          "video": {
+            "type": "boolean",
+            "title": "Video"
+          },
+          "study": {
+            "type": "boolean",
+            "title": "Study"
+          },
+          "kss_interval_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kss Interval Min"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "participant",
+          "seconds",
+          "kss",
+          "last_kss_s",
+          "video",
+          "study",
+          "kss_interval_min"
+        ],
+        "title": "LiveRecording"
+      },
+      "LiveReply": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "error"
+            ],
+            "title": "Type"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ErrorDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "action"
+        ],
+        "title": "LiveReply",
+        "description": "Text message that answers a command."
+      },
+      "LiveStatus": {
+        "properties": {
+          "message": {
+            "$ref": "#/components/schemas/LiveMessage"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/LiveTick"
+            },
+            "type": "array",
+            "title": "History"
+          },
+          "fusers": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Fusers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message",
+          "history",
+          "fusers"
+        ],
+        "title": "LiveStatus"
+      },
+      "LiveTick": {
+        "properties": {
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "t": {
+            "type": "number",
+            "title": "T"
+          },
+          "values": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Values"
+          },
+          "coverage": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Coverage"
+          },
+          "fusers": {
+            "items": {
+              "$ref": "#/components/schemas/LiveFuserOutput"
+            },
+            "type": "array",
+            "title": "Fusers"
+          },
+          "baseline_index": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Index"
+          },
+          "baseline_level": {
+            "type": "string",
+            "title": "Baseline Level"
+          }
+        },
+        "type": "object",
+        "required": [
+          "number",
+          "t",
+          "values",
+          "coverage",
+          "fusers",
+          "baseline_index",
+          "baseline_level"
+        ],
+        "title": "LiveTick"
+      },
+      "NormaliserConfig": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "anchors",
+              "zscore",
+              "percentile"
+            ],
+            "title": "Kind",
+            "default": "anchors"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "NormaliserConfig"
+      },
+      "ParamInfo": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "number",
+              "choice",
+              "boolean"
+            ],
+            "title": "Type"
+          },
+          "default": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "Default"
+          },
+          "min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min"
+          },
+          "max": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max"
+          },
+          "step": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step"
+          },
+          "choices": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Choices"
+          },
+          "label_de": {
+            "type": "string",
+            "title": "Label De"
+          },
+          "label_en": {
+            "type": "string",
+            "title": "Label En"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "default",
+          "label_de",
+          "label_en"
+        ],
+        "title": "ParamInfo"
+      },
+      "RecordingInfo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "subject": {
+            "type": "string",
+            "title": "Subject"
+          },
+          "scenario": {
+            "type": "string",
+            "title": "Scenario"
+          },
+          "label_kind": {
+            "type": "string",
+            "title": "Label Kind"
+          },
+          "duration_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration S"
+          },
+          "frames": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Frames"
+          },
+          "has_video": {
+            "type": "boolean",
+            "title": "Has Video"
+          },
+          "has_truth": {
+            "type": "boolean",
+            "title": "Has Truth"
+          },
+          "cached": {
+            "type": "boolean",
+            "title": "Cached"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "dataset",
+          "subject",
+          "scenario",
+          "label_kind",
+          "duration_s",
+          "frames",
+          "has_video",
+          "has_truth",
+          "cached"
+        ],
+        "title": "RecordingInfo"
+      },
+      "SeriesResponse": {
+        "properties": {
+          "recording": {
+            "type": "string",
+            "title": "Recording"
+          },
+          "step_s": {
+            "type": "number",
+            "title": "Step S"
+          },
+          "t": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "T"
+          },
+          "fields": {
+            "additionalProperties": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Fields"
+          },
+          "in_segment": {
+            "items": {
+              "type": "boolean"
+            },
+            "type": "array",
+            "title": "In Segment"
+          }
+        },
+        "type": "object",
+        "required": [
+          "recording",
+          "step_s",
+          "t",
+          "fields",
+          "in_segment"
+        ],
+        "title": "SeriesResponse"
+      },
+      "SessionInfo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "participant": {
+            "type": "string",
+            "title": "Participant"
+          },
+          "started_at": {
+            "type": "string",
+            "title": "Started At"
+          },
+          "ended_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended At"
+          },
+          "duration_s": {
+            "type": "number",
+            "title": "Duration S"
+          },
+          "frames": {
+            "type": "integer",
+            "title": "Frames"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "study": {
+            "type": "boolean",
+            "title": "Study"
+          },
+          "video": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Video"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "kss": {
+            "items": {
+              "$ref": "#/components/schemas/KssReport"
+            },
+            "type": "array",
+            "title": "Kss"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "participant",
+          "started_at",
+          "ended_at",
+          "duration_s",
+          "frames",
+          "source",
+          "study",
+          "video",
+          "note",
+          "kss"
+        ],
+        "title": "SessionInfo"
+      },
+      "SmoothingConfig": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "none",
+              "ema",
+              "median"
+            ],
+            "title": "Kind",
+            "default": "none"
+          },
+          "seconds": {
+            "type": "number",
+            "maximum": 120.0,
+            "minimum": 0.0,
+            "title": "Seconds",
+            "default": 0.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SmoothingConfig"
+      },
+      "Table": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Columns"
+          },
+          "rows": {
+            "items": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Rows"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "columns",
+          "rows"
+        ],
+        "title": "Table"
+      },
+      "TruthResponse": {
+        "properties": {
+          "recording": {
+            "type": "string",
+            "title": "Recording"
+          },
+          "annotated": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Annotated",
+            "description": "Event kinds that were annotated at all; others are unknown, not absent."
+          },
+          "blinks": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Blinks"
+          },
+          "intervals": {
+            "items": {
+              "$ref": "#/components/schemas/Interval"
+            },
+            "type": "array",
+            "title": "Intervals"
+          },
+          "detected": {
+            "items": {
+              "$ref": "#/components/schemas/Interval"
+            },
+            "type": "array",
+            "title": "Detected",
+            "description": "Events the baseline detected."
+          },
+          "kss": {
+            "items": {
+              "$ref": "#/components/schemas/KssReport"
+            },
+            "type": "array",
+            "title": "Kss"
+          }
+        },
+        "type": "object",
+        "required": [
+          "recording",
+          "annotated",
+          "blinks",
+          "intervals",
+          "detected",
+          "kss"
+        ],
+        "title": "TruthResponse"
+      },
+      "WindowInfo": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "default": {
+            "type": "number",
+            "title": "Default"
+          },
+          "min": {
+            "type": "number",
+            "title": "Min"
+          },
+          "max": {
+            "type": "number",
+            "title": "Max"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "default",
+          "min",
+          "max"
+        ],
+        "title": "WindowInfo"
+      }
+    }
+  }
+}

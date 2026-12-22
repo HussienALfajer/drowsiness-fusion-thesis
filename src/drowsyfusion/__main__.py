@@ -73,6 +73,38 @@ def _cmd_fuse(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_serve(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    import uvicorn
+
+    from drowsyfusion.api import create_app
+    from drowsyfusion.live import LiveSource
+
+    app = create_app()
+    if args.source is not None:
+        if args.source.isdigit():
+            source = LiveSource("camera", index=int(args.source), label=f"camera:{args.source}")
+        elif Path(args.source).is_file():
+            source = LiveSource("file", path=Path(args.source), label=Path(args.source).stem)
+        else:
+            print(f"--source {args.source!r} is neither a camera number nor a video file", file=sys.stderr)
+            return 1
+        app.state.live.start(source)
+    print(f"http://localhost:{args.port}", flush=True)
+    uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="warning")
+    return 0
+
+
+def _cmd_openapi(args: argparse.Namespace) -> int:
+    import json
+
+    from drowsyfusion.api import create_app
+
+    print(json.dumps(create_app().openapi(), indent=2, ensure_ascii=False))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     enable_utf8_output()
     parser = argparse.ArgumentParser(prog="python -m drowsyfusion")
@@ -94,6 +126,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--recording", required=True)
     p.add_argument("--fuser", default="all", help="'all', one approach, or a JSON file with fuser configs")
     p.set_defaults(func=_cmd_fuse)
+
+    p = sub.add_parser("serve", help="start the local web application")
+    p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--source", help="start measuring at once: camera number or video file")
+    p.set_defaults(func=_cmd_serve)
+
+    p = sub.add_parser("openapi", help="print the API contract (for the generated frontend types)")
+    p.set_defaults(func=_cmd_openapi)
 
     args = parser.parse_args(argv)
     return int(args.func(args))

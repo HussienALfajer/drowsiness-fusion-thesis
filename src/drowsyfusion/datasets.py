@@ -50,6 +50,9 @@ class Recording:
     label_kind: str
     """What `scenario` is: `staged` (acted on cue), `self_report` (KSS) or
     `dataset` (labels shipped with a public dataset)."""
+    cache: Path | None = None
+    """Where the feature cache lies if not under `data/cache/` (own sessions
+    are measured live and bring their cache along)."""
 
     @property
     def key(self) -> str:
@@ -95,18 +98,28 @@ def scenario_of(stem: str) -> str:
 _DATASETS: dict[str, Dataset] = {"baseline": BaselineRecordings()}
 
 
+def _all() -> dict[str, Dataset]:
+    """All datasets. The other modules import this one, so they are loaded on
+    first use."""
+    if "own" not in _DATASETS:
+        from drowsyfusion.sessions import OwnSessions
+        _DATASETS["own"] = OwnSessions()
+    return _DATASETS
+
+
 def get_dataset(name: str) -> Dataset:
     try:
-        return _DATASETS[name]
+        return _all()[name]
     except KeyError:
-        raise KeyError(f"unknown dataset {name!r}; known: {sorted(_DATASETS)}") from None
+        raise KeyError(f"unknown dataset {name!r}; known: {sorted(_all())}") from None
 
 
 def dataset_names() -> list[str]:
-    return sorted(_DATASETS)
+    return sorted(_all())
 
 
 def iter_recordings(dataset: str, only: list[str] | None = None) -> Iterator[Recording]:
     for recording in get_dataset(dataset).recordings():
         if only is None or recording.id in only:
             yield recording
+

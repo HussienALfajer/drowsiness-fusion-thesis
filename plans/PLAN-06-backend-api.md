@@ -32,11 +32,11 @@ live camera stream to the frontend. No science here: it calls
 
 ## Definition of Done
 
-- [ ] OpenAPI contract committed (`frontend/src/api/schema.ts` generated
+- [x] OpenAPI contract committed (`frontend/src/api/schema.ts` generated
       from it — the frontend's single source of types).
-- [ ] Tests with `httpx`/`TestClient`: every endpoint, error cases, the WS
+- [x] Tests with `httpx`/`TestClient`: every endpoint, error cases, the WS
       against a recorded file source (never a camera).
-- [ ] `/api/fuse` for `WeightedLinearFuser` returns the baseline index.
+- [x] `/api/fuse` for `WeightedLinearFuser` returns the baseline index.
 
 ## Verification
 
