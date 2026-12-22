@@ -41,6 +41,38 @@ def _cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_fuse(args: argparse.Namespace) -> int:
+    import json
+
+    from drowsyfusion.datasets import DATA_ROOT, iter_recordings
+    from drowsyfusion.fusion.compare import fuse_recording, plot_comparison, summary
+    from drowsyfusion.fusion.registry import UNSUPERVISED, default_configs
+
+    recording = next(iter_recordings(args.dataset, [args.recording]), None)
+    if recording is None:
+        print(f"no recording {args.recording!r} in dataset {args.dataset!r}", file=sys.stderr)
+        return 1
+    if args.fuser.endswith(".json"):
+        with open(args.fuser, encoding="utf-8") as f:
+            configs = json.load(f)
+        configs = configs if isinstance(configs, list) else [configs]
+    elif args.fuser == "all":
+        configs = default_configs()
+    elif args.fuser in UNSUPERVISED:
+        configs = [{"type": args.fuser}]
+    else:
+        print(f"--fuser must be 'all', a JSON file or one of {', '.join(UNSUPERVISED)} "
+              "(logistic and tree need labelled data)", file=sys.stderr)
+        return 2
+    results = fuse_recording(recording, configs)
+    print(summary(results).to_string(index=False, float_format=lambda x: f"{x:.2f}"))
+    if args.fuser == "all":
+        print("not run: logistic, tree (supervised; they need drowsiness labels, see PLAN-08)")
+    for path in plot_comparison(recording, results, DATA_ROOT / "results" / "fuse"):
+        print(path)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     enable_utf8_output()
     parser = argparse.ArgumentParser(prog="python -m drowsyfusion")
@@ -56,6 +88,12 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("run", help="run an experiment config from experiments/")
     p.add_argument("config", help="path to the experiment JSON")
     p.set_defaults(func=_cmd_run)
+
+    p = sub.add_parser("fuse", help="run fusion approaches on one recording")
+    p.add_argument("--dataset", default="baseline")
+    p.add_argument("--recording", required=True)
+    p.add_argument("--fuser", default="all", help="'all', one approach, or a JSON file with fuser configs")
+    p.set_defaults(func=_cmd_fuse)
 
     args = parser.parse_args(argv)
     return int(args.func(args))
