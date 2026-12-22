@@ -36,8 +36,8 @@ tooling and runs the analysis.
 
 ## Definition of Done (tooling part, without owner data)
 
-- [ ] Adapter tested on a tiny synthetic folder with the dataset's layout.
-- [ ] Study protocol and consent text drafted.
-- [ ] Clear status of which data is present, recorded in the tracker.
+- [x] Adapter tested on a tiny synthetic folder with the dataset's layout.
+- [x] Study protocol and consent text drafted.
+- [x] Clear status of which data is present, recorded in the tracker.
 
 Commit: `PLAN-08: dataset adapters and KSS study tooling`

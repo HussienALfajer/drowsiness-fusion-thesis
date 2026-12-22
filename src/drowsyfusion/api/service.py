@@ -28,6 +28,7 @@ from drowsyfusion.api import models as m
 from drowsyfusion.datasets import DATA_ROOT, REPO_ROOT, Recording, dataset_names, get_dataset, iter_recordings
 from drowsyfusion.evaluation.metrics import ALERT_SCENARIOS
 from drowsyfusion.experiments.engine import effective_fuser, make_run
+from drowsyfusion.external import DatasetError
 from drowsyfusion.extract import cache_path, load_cache, read_meta
 from drowsyfusion.fusion.base import LEVELS, YELLOW, RED, FusionSeries, LevelMap, batch_from_cache, literature_anchors, literature_weights
 from drowsyfusion.fusion.normalise import NORMALISERS
@@ -41,6 +42,7 @@ MAX_ROWS = 2000
 """Tables longer than this are not sent to the browser."""
 
 MESSAGES: dict[str, tuple[str, str]] = {
+    "dataset.config": ("Der Ordner in „config/datasets.json“ passt nicht: {detail}", "The folder in “config/datasets.json” does not fit: {detail}"),
     "dataset.unknown": ("Den Datensatz „{name}“ gibt es nicht.", "There is no dataset “{name}”."),
     "recording.unknown": ("Die Aufnahme „{name}“ gibt es nicht.", "There is no recording “{name}”."),
     "recording.no_cache": ("Für „{name}“ fehlen die Merkmale. Bitte „python -m drowsyfusion extract --dataset {dataset}“ ausführen.",
@@ -120,7 +122,10 @@ def cache_of(recording: Recording) -> pd.DataFrame:
 def datasets() -> list[m.DatasetInfo]:
     out = []
     for name in dataset_names():
-        recs = get_dataset(name).recordings()
+        try:
+            recs = get_dataset(name).recordings()
+        except DatasetError:
+            recs = []  # one wrong folder must not hide the others; `recordings` names the reason
         out.append(m.DatasetInfo(name=name, recordings=len(recs), cached=sum(cache_path(r).is_file() for r in recs),
                                  label_kind=recs[0].label_kind if recs else None))
     return out

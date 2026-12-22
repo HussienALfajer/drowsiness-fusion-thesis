@@ -4,8 +4,9 @@ A `Recording` is the unit every later stage works on: one video, one subject,
 an optional truth file and a scenario label. Labels are *staged* scenario
 labels for the baseline recordings (the person acted alert/drowsy on cue);
 they are never drowsiness ground truth, and every consumer that uses them
-must say so. Datasets with real labels (UTA-RLDD, own KSS study) plug in
-behind the same protocol in PLAN-08.
+must say so. Datasets with real labels plug in behind the same protocol:
+`drowsyfusion.external` (UTA-RLDD, DROZY) and `drowsyfusion.sessions` (own
+KSS study).
 """
 from __future__ import annotations
 
@@ -53,6 +54,14 @@ class Recording:
     cache: Path | None = None
     """Where the feature cache lies if not under `data/cache/` (own sessions
     are measured live and bring their cache along)."""
+    calibration: str = "guided"
+    """`guided`: the person followed the prompts of the baseline. `automatic`:
+    nobody was instructed; `extract.settings_for` learns the open eye from the
+    first minute instead."""
+    kss: int | None = None
+    """One KSS rating for the whole recording (DROZY)."""
+    fold: str | None = None
+    """The fold a public dataset assigns to the participant."""
 
     @property
     def key(self) -> str:
@@ -102,8 +111,9 @@ def _all() -> dict[str, Dataset]:
     """All datasets. The other modules import this one, so they are loaded on
     first use."""
     if "own" not in _DATASETS:
+        from drowsyfusion.external import Drozy, UtaRldd
         from drowsyfusion.sessions import OwnSessions
-        _DATASETS["own"] = OwnSessions()
+        _DATASETS.update({"uta_rldd": UtaRldd(), "drozy": Drozy(), "own": OwnSessions()})
     return _DATASETS
 
 

@@ -28,6 +28,7 @@ from drowsyfusion.api import live_ws, service
 from drowsyfusion.api import models as m
 from drowsyfusion.api.service import ApiError
 from drowsyfusion.datasets import REPO_ROOT
+from drowsyfusion.external import DatasetError
 from drowsyfusion.live import LiveEngine
 
 DIST = REPO_ROOT / "frontend" / "dist"
@@ -81,6 +82,10 @@ def create_app(engine: LiveEngine | None = None, dist: Path | None = None) -> Fa
     @app.exception_handler(ApiError)
     async def api_error(_: Request, e: ApiError) -> JSONResponse:
         return JSONResponse({"detail": e.detail.model_dump()}, status_code=e.status)
+
+    @app.exception_handler(DatasetError)
+    async def dataset_error(_: Request, e: DatasetError) -> JSONResponse:
+        return JSONResponse({"detail": service.message("dataset.config", {"detail": str(e)}).model_dump()}, status_code=409)
 
     @app.exception_handler(RequestValidationError)
     async def invalid(_: Request, e: RequestValidationError) -> JSONResponse:

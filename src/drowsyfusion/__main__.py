@@ -10,11 +10,17 @@ from blinkdetect.console import enable_utf8_output
 
 def _cmd_extract(args: argparse.Namespace) -> int:
     from drowsyfusion.datasets import iter_recordings
+    from drowsyfusion.external import DatasetError
     from drowsyfusion.extract import ExtractResult, extract_all
 
-    recordings = list(iter_recordings(args.dataset, args.only))
+    try:
+        recordings = list(iter_recordings(args.dataset, args.only))
+    except DatasetError as e:
+        print(e, file=sys.stderr)
+        return 1
     if not recordings:
-        print(f"no recordings in dataset {args.dataset!r}", file=sys.stderr)
+        print(f"no recordings in dataset {args.dataset!r}; `python -m drowsyfusion datasets` shows what is present",
+              file=sys.stderr)
         return 1
 
     def report(result: ExtractResult) -> None:
@@ -29,12 +35,48 @@ def _cmd_extract(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_datasets(args: argparse.Namespace) -> int:
+    """What data is present, and how often the automatic calibration failed."""
+    from collections import Counter
+
+    from drowsyfusion.datasets import dataset_names, get_dataset
+    from drowsyfusion.external import DatasetError
+    from drowsyfusion.extract import cache_path, read_meta
+
+    failed = False
+    for name in dataset_names():
+        try:
+            recordings = get_dataset(name).recordings()
+        except DatasetError as e:
+            print(f"{name}: {e}", file=sys.stderr)
+            failed = True
+            continue
+        if not recordings:
+            print(f"{name}: not present ({'no finished session yet' if name == 'own' else 'no folder in config/datasets.json'})")
+            continue
+        metas = [meta for r in recordings if (meta := read_meta(cache_path(r))) is not None]
+        labels = ", ".join(f"{k} {v}" for k, v in sorted(Counter(r.scenario for r in recordings).items()))
+        print(f"{name}: {len(recordings)} recordings, {len({r.subject for r in recordings})} subjects, "
+              f"{len(metas)} extracted; {labels}")
+        automatic = [m["calibration"] for m in metas if m.get("calibration", {}).get("kind") == "automatic"]
+        if automatic:
+            eyes = sum(bool(c["eyes_fallback"]) for c in automatic)
+            pose = sum(bool(c["pose_fallback"]) for c in automatic)
+            print(f"  automatic calibration fell back: eyes {eyes}, head pose {pose} of {len(automatic)}")
+    return int(failed)
+
+
 def _cmd_run(args: argparse.Namespace) -> int:
     from pathlib import Path
 
+    from drowsyfusion.experiments.labelled import MissingData
     from drowsyfusion.runner import run
 
-    summary = run(Path(args.config))
+    try:
+        summary = run(Path(args.config))
+    except MissingData as e:
+        print(e, file=sys.stderr)
+        return 1
     for key, value in summary.items():
         if key not in ("figures", "tables"):
             print(f"{key}: {value}")
@@ -116,6 +158,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--jobs", type=int, default=0, help="parallel processes (0 = half the CPUs)")
     p.add_argument("--force", action="store_true", help="re-extract even when the cache is fresh")
     p.set_defaults(func=_cmd_extract)
+
+    p = sub.add_parser("datasets", help="show which datasets are present, labelled and extracted")
+    p.set_defaults(func=_cmd_datasets)
 
     p = sub.add_parser("run", help="run an experiment config from experiments/")
     p.add_argument("config", help="path to the experiment JSON")
