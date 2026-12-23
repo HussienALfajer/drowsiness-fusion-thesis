@@ -1,0 +1,165 @@
+\chapter{Grundlagen und Stand der Forschung}
+\label{ch:grundlagen}
+
+\section{Müdigkeit und ihre Messung}
+\label{sec:bezug}
+
+Im Alltag bezeichnet Müdigkeit sowohl die Neigung einzuschlafen als auch die
+Erschöpfung nach langer Beanspruchung. Diese Arbeit meint das Erste, die
+Schläfrigkeit, denn nur sie geht mit den beobachteten Veränderungen der Lider
+und der Kopfhaltung einher. Sie lässt sich nicht direkt messen. Jede Bewertung
+eines Müdigkeitsindex braucht deshalb eine Bezugsgröße. Üblich sind drei Arten.
+
+\paragraph{Selbstauskunft.} Bei der \gls{kss} ordnen sich Personen auf neun
+Stufen zwischen sehr wach und sehr schläfrig ein. \textcite{akerstedt1990}
+hielten acht Personen über Nacht wach und verglichen die Angaben mit
+Hirnströmen und Augenbewegungen. Hohe und niedrige Schläfrigkeit unterschieden
+sich deutlich, die körperlichen Zeichen traten aber erst bei starker
+Schläfrigkeit zuverlässig auf. \textcite{kaida2006} fanden einen engen
+Zusammenhang der Skala mit \gls{eeg} und Leistungsmaßen.
+
+\paragraph{Leistung.} Der \gls{pvt} misst die Reaktionszeit auf einfache
+optische Reize über mehrere Minuten; eine tragbare Form stammt von
+\textcite{dinges1985}. Er erfasst die Folge der Müdigkeit, unterbricht aber die
+eigentliche Tätigkeit.
+
+\paragraph{Physiologie.} \gls{eeg} und \gls{eog} zeigen Wellenmuster und
+langsame Augenbewegungen, die den Übergang zum Schlaf begleiten. Sie erfordern
+Elektroden und eine geschulte Auswertung.
+
+\textcite{ingre2006} zeigen, dass sich Personen selbst bei gleicher
+Schläfrigkeit stark unterscheiden: In einem Fahrsimulator stieg die Blinzeldauer
+mit der \gls{kss}, ihr Ausgangsniveau war aber von Person zu Person
+verschieden. Für ein System, das einzelne Menschen beurteilen soll, ist das eine
+wesentliche Einschränkung. Es spricht dafür, Messwerte auf das wache Verhalten
+derselben Person zu beziehen.
+
+\section{Merkmale im Kamerabild}
+\label{sec:merkmale}
+
+\subsection{Augen}
+
+\paragraph{PERCLOS.} Der Kennwert \gls{perclos} ist der Anteil der Zeit, in der
+das Auge weitgehend geschlossen ist. Die Bundesbehörde der Vereinigten Staaten
+beschreibt es als Maß für langsame Lidschlüsse, nicht für Blinzeln, und nennt
+als Kriterium eine Schließung von mindestens \lit{80}~Prozent, bezogen auf eine
+Minute \parencite{dinges1998}. In der dort zusammengefassten Untersuchung war es
+das zuverlässigste der geprüften Maße; das Kriterium geht auf die Arbeiten um
+\textcite{wierwille1994} zurück. \textcite{abe2023} bestätigt PERCLOS als eines
+der am besten abgesicherten Maße, nennt aber auch Fälle, in denen es nicht
+anspricht, zum Beispiel bei mäßiger Schläfrigkeit. Die Übersicht empfiehlt
+ausdrücklich, PERCLOS mit weiteren Verhaltensmaßen zu verbinden.
+
+\paragraph{Blinzeldauer und lange Lidschlüsse.} In den Versuchen von
+\textcite{caffier2003} änderten sich vor allem die Dauer des Lidschlags und die
+Zeit bis zum Wiederöffnen zuverlässig mit der Schläfrigkeit; auch der Anteil
+langer Lidschlüsse war aussagekräftig. \textcite{schleicher2008} fanden bei
+\lit{129}~Personen die Blinzeldauer, die Verzögerung beim Wiederöffnen, den
+Abstand der Lidschläge und die Schließgeschwindigkeit als beste Anzeichen, bei
+erheblichen Unterschieden zwischen den Personen.
+
+\paragraph{Blinzelrate.} \textcite{stern1994} werten die Literatur zur
+Blinzelrate aus. Sie steigt mit der Dauer einer Tätigkeit, hängt aber auch von
+der Schwierigkeit der Aufgabe und weiteren Einflüssen ab. Sie gilt daher als
+schwacher Hinweis.
+
+\paragraph{Messung.} Die Augenöffnung lässt sich aus Punkten auf dem Lidrand
+bestimmen. \textcite{soukupova2016} schlagen dafür die \gls{ear} vor. Aus sechs
+Punkten $p_1,\dots,p_6$ um das Auge folgt
+\begin{equation}
+  \mathrm{EAR} = \frac{\lVert p_2-p_6\rVert + \lVert p_3-p_5\rVert}{2\,\lVert p_1-p_4\rVert}.
+  \label{eq:ear}
+\end{equation}
+Der Wert ist bei offenem Auge annähernd konstant und fällt beim Schließen gegen
+null. Weil er ein Verhältnis ist, hängt er kaum vom Abstand zur Kamera ab. Die
+Punkte liefert in dieser Arbeit das Gesichtsmodell aus MediaPipe
+\parencite{lugaresi2019}, das nach \textcite{kartynnik2019} aus einem einzelnen
+Kamerabild ein Netz aus \lit{468}~Punkten schätzt.
+
+\subsection{Mund und Kopf}
+
+Gähnen gilt im Alltag als sicheres Zeichen von Müdigkeit. Die Forschung ist
+zurückhaltender: \textcite{guggisberg2010} finden in ihrer Übersicht keinen
+Beleg dafür, dass Gähnen wach macht, und betonen seine soziale Funktion. Gähnen
+tritt in Phasen geringer Wachheit auf, ist aber kein eindeutiges Zeichen. Im Bild lässt es sich,
+entsprechend der \gls{ear}, über das Verhältnis von Höhe zu Breite der
+Mundöffnung erkennen, die \gls{mar}. Mit YawDD gibt es einen eigenen Datensatz für
+gähnende, sprechende und singende Fahrende \parencite{abtahi2014}.
+
+Beim Einnicken sinkt der Kopf langsam ab. \textcite{bergasa2006} und
+\textcite{ji2004} nutzen Kopfhaltung und Nicken neben den Augenmaßen. Auch
+dieses Zeichen ist mehrdeutig, denn wer liest oder tippt, senkt den Kopf
+ebenso.
+
+\section{Fusion mehrerer Merkmale}
+\label{sec:fusionslit}
+
+\subsection{Ebenen der Fusion}
+
+Die Literatur zur Sensorfusion unterscheidet, auf welcher Stufe Informationen
+zusammengeführt werden: auf der Ebene der Daten, der Merkmale oder der
+Entscheidungen \parencite{hall1997,dasarathy1997}. In dieser Arbeit liegen
+sechs berechnete Merkmale vor. Jedes wird zuerst in einen Teilwert zwischen
+null und eins übersetzt, der für sich schon eine schwache Aussage über
+Müdigkeit ist. Die Fusion dieser Teilwerte steht zwischen Merkmals- und
+Entscheidungsebene.
+
+\subsection{Verfahren}
+
+\paragraph{Mittelwerte.} Das gewichtete arithmetische Mittel ist die einfachste
+Regel. Sie ist kompensatorisch: Ein niedriger Wert gleicht einen hohen aus.
+\textcite{grabisch2009} ordnen solche Aggregationsfunktionen systematisch ein;
+dazu gehört das Potenzmittel, das zwischen Minimum und Maximum stufenlos
+verstellbar ist. Bemerkenswert ist die Robustheit einfacher Summen:
+\textcite{dawes1979} zeigt, dass lineare Modelle auch mit nicht optimalen und
+sogar mit gleichen Gewichten gute Vorhersagen liefern.
+\textcite{kittler1998} vergleichen Regeln zur Verbindung von Klassifikatoren und
+finden die Summenregel den übrigen überlegen.
+
+\paragraph{Fuzzy-Logik.} Unscharfe Mengen erlauben eine Zugehörigkeit zwischen
+null und eins \parencite{zadeh1965}. \textcite{mamdani1975} formulieren damit
+Regeln der Form \enquote{wenn A hoch und B mittel, dann \dots}. Solche Regeln
+drücken Erfahrungswissen aus und können Merkmale gemeinsam bewerten, was ein
+Mittelwert nicht leistet. \textcite{bergasa2006} verbinden sechs Merkmale,
+darunter PERCLOS, Schließdauer, Blinzel- und Nickhäufigkeit, mit einem
+Fuzzy-Klassifikator.
+
+\paragraph{Wahrscheinlichkeiten.} Der naive Bayes-Klassifikator behandelt die
+Merkmale als bedingt unabhängig. \textcite{domingos1997} zeigen, dass er auch
+bei verletzter Annahme richtig klassifizieren kann, obwohl die berechneten
+Wahrscheinlichkeiten dann nicht mehr stimmen. \textcite{ji2004} setzen ein
+umfassenderes probabilistisches Modell ein und berichten, dass mehrere Merkmale
+zusammen zuverlässiger sind als ein einzelnes.
+
+\paragraph{Evidenztheorie.} Die Theorie von \textcite{dempster1967} und
+\textcite{shafer1976} unterscheidet zwischen Gegenbeweis und Unwissen. Ein
+fehlendes Merkmal spricht dann weder für noch gegen Müdigkeit, sondern erhöht
+die Unsicherheit. Das passt zu Kameradaten, in denen Merkmale zeitweise
+ausfallen.
+
+\paragraph{Maschinelles Lernen.} Neuere Systeme lernen die Verbindung aus Daten
+\parencite{albadawi2022}. \textcite{weng2017} verwenden ein hierarchisches
+zeitliches Netz, \textcite{ghoddoosian2019} ein Modell, das Folgen von
+Lidschlägen auswertet. Solche Verfahren brauchen Aufnahmen vieler Personen mit
+verlässlichen Müdigkeitsangaben.
+
+\section{Öffentliche Datensätze}
+\label{sec:datensaetze}
+
+Zwei Datensätze enthalten echte statt gespielter Schläfrigkeit. UTA-RLDD umfasst
+\lit{60}~Personen und etwa \lit{30}~Stunden Video in den Stufen wach, vermindert
+wachsam und schläfrig \parencite{ghoddoosian2019}. DROZY enthält Aufnahmen im nahen
+Infrarot mit physiologischen Messungen und Angaben auf der \gls{kss}
+\parencite{massoz2016}. Beide werden für Forschungszwecke nach eigenen
+Bedingungen bereitgestellt und lagen für diese Arbeit nicht vor. Das Programm
+kann sie einlesen, sobald sie verfügbar sind (\cref{sec:ausblick}).
+
+\section{Einordnung und Forschungslücke}
+
+Viele Arbeiten stellen ein vollständiges System vor und berichten, wie oft es
+richtig entscheidet \parencite{albadawi2022,sahayadhas2012}. Daraus geht selten
+hervor, welchen Anteil die einzelnen Entwurfsentscheidungen haben. Diese Arbeit
+setzt an dieser Stelle an: Die Messung bleibt fest, und nur die Verarbeitung
+danach ändert sich. So lassen sich Merkmalsauswahl, Gewichte, Fenster und
+Regel getrennt betrachten. Zugleich wird geprüft, was sich ohne echte
+Müdigkeitsdaten sagen lässt und was nicht.

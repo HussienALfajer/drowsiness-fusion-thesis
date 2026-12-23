@@ -1,0 +1,69 @@
+\chapter{Fazit und Ausblick}
+\label{ch:fazit}
+
+\section{Antworten auf die Fragestellungen}
+
+\paragraph{RQ1: Welche Merkmale eignen sich?} In den vorliegenden Aufnahmen
+tragen lange Lidschlüsse und Gähnen am meisten zur Trennung bei und sind fast
+immer verfügbar. Ein guter Teil dieser Wirkung stammt allerdings von
+Lidschlüssen, die das System fälschlich als lang erkennt; ohne sie fällt das
+Merkmal von \Z{ChkOnlyLongClosureAuc} auf \Z{ChkOnlyLongClosureCorrected}. Die
+Blinzeldauer fehlt häufig. PERCLOS ist in der Literatur gut gestützt, trägt hier
+neben den langen Lidschlüssen aber kaum zur Trennung bei. Die
+Blinzelrate ist ungeeignet, solange nur ihre Erhöhung als Müdigkeit gilt. Zum
+Kopfnicken fehlt es an Daten.
+
+\paragraph{RQ2: Wie lassen sie sich kombinieren und gewichten?} Über eine
+gemeinsame Skala von Teilwerten lassen sich Mittelwerte, Fuzzy-Regeln,
+Wahrscheinlichkeiten und Evidenztheorie einheitlich umsetzen. Für die Gewichte
+gibt es keinen eindeutig besten Satz: Literaturgewichte und gleiche Gewichte
+trennen etwa gleich gut (\Z{WeightLiteratureAuc} und \Z{WeightEqualAuc}).
+
+\paragraph{RQ3: Was beeinflusst den Index?} Das hängt davon ab, worauf man
+achtet. Die Höhe des Index im wachen Zustand bestimmt vor allem das Fenster für
+lange Lidschlüsse. Trennung und Abstand zwischen den Zuständen bestimmen vor
+allem die Gewichte, sofern man sie weit verändert; Änderungen um
+\Z{CfgWeightChange}~Prozent wirken kaum. Auch Merkmalsauswahl und Normierung auf
+die Person verändern die Trennung deutlich. Diese Vergleiche stammen von
+denselben Aufnahmen; in der geschachtelten Auswahl bestätigt sich der Gewinn beim
+gewichteten Mittel nicht. Starke Glättung beruhigt den Index, kostet aber
+Trennung.
+
+\paragraph{RQ4: Wie unterscheiden sich die Verfahren?} In der Trennung ist kein
+Verfahren dem Ausgangssystem nachweisbar überlegen, und ein einziges Merkmal
+erreicht denselben Wert wie das beste Verfahren. Unterschiede bestehen im
+Charakter: Die Fuzzy-Regeln trennen Aufnahmen am besten, reagieren aber selten
+auf einzelne Ereignisse. Die Bayes-Regel schlägt im wachen Zustand am seltensten
+an, reagiert aber am stärksten auf den Ausfall eines Merkmals. Das gewichtete
+Mittel und Dempster-Shafer sprechen am häufigsten auf Ereignisse an. In der
+Robustheit unterscheiden sich die Verfahren nicht nachweisbar. Entscheidend ist
+dort die Art der Störung, allen voran falsch erkannte Lidschlüsse.
+
+\section{Was die Arbeit zeigt und was nicht}
+
+Gezeigt ist, wie sich die Bausteine eines Müdigkeitsindex auswirken, wenn die
+Messung gleich bleibt, und dass sich der Index mit einem festen Verfahren
+vollständig nachrechnen lässt. Nicht gezeigt ist, dass der Index Müdigkeit
+erkennt oder dass die Fusion einem einzelnen Merkmal überlegen ist. Diese Fragen bleiben offen und lassen sich nur mit Aufnahmen tatsächlich
+müder Personen beantworten.
+
+\section{Ausblick}
+\label{sec:ausblick}
+
+\paragraph{Studie mit Selbstauskunft.} Der nächste Schritt ist vorbereitet:
+Anhang~\ref{app:protokoll} enthält ein Protokoll, nach dem mehrere Personen
+vormittags, nach dem Mittagessen und spätabends aufgenommen werden und ihre Müdigkeit auf der \gls{kss} angeben.
+Die Oberfläche führt durch den Ablauf, und die Auswertung ist mit künstlich
+erzeugten Daten getestet. Vor Beginn sind Einwilligungen und eine Prüfung durch
+die Hochschule nötig.
+
+\paragraph{Öffentliche Datensätze.} Leseprogramme für UTA-RLDD und DROZY sind
+vorhanden. Nach einer Freigabe durch die Anbieter ließen sich dieselben Versuche
+mit vielen Personen wiederholen. Erst dann können auch die überwachten Verfahren
+bewertet werden, wobei jede Person entweder zum Lernen oder zum Prüfen dient.
+
+\paragraph{Bessere Merkmale.} Zuerst sollte die Erkennung geschlossener Augen
+beim Lachen, Gähnen und Senken des Blicks verbessert werden. Danach kämen
+Merkmale in Frage, die in der Literatur empfohlen werden und bisher fehlen,
+etwa die Zeit bis zum Wiederöffnen des Auges
+\parencite{caffier2003,schleicher2008}.

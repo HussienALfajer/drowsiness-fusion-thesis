@@ -1,0 +1,11 @@
+{
+  "name": "05_checks",
+  "kind": "checks",
+  "description": "Threats to the separation results: recording length as a confounder, long closures without an annotated counterpart, single features against the fusion, and warnings outside the index. Run 05_compare_fusers first.",
+  "dataset": "baseline",
+  "truth": "staged scenario labels; annotated long closures of the v2 files",
+  "output": "thesis/generated/05/checks",
+  "compare": "thesis/generated/05/compare",
+  "step_s": 1.0,
+  "equal_length_s": 10
+}

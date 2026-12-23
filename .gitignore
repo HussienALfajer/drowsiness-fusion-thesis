@@ -30,3 +30,8 @@ thesis/*.out
 thesis/*.run.xml
 thesis/*.toc
 thesis/*.synctex.gz
+thesis/*.glsdefs
+thesis/*.lof
+thesis/*.lot
+thesis/main.pdf
+*.tsbuildinfo

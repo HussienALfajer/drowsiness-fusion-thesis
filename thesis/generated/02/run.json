@@ -35,8 +35,8 @@
     ],
     "lag_horizon_s": 30.0
   },
-  "repository_commit": "f8a13dcde4524e1623e048d6b31dedc9aa7e6527",
-  "source_clean": false,
+  "repository_commit": "d658757218cff6ba62e2160848ad4bdf7819180a",
+  "source_clean": true,
   "baseline_commit": "a6aeaa8",
   "versions": {
     "numpy": "1.26.4",
@@ -51,12 +51,16 @@
     "figures": [
       "corr_spearman.pdf",
       "corr_spearman.png",
+      "corr_core.pdf",
+      "corr_core.png",
       "corr_kendall.pdf",
       "corr_kendall.png",
       "mutual_information.pdf",
       "mutual_information.png",
       "availability.pdf",
       "availability.png",
+      "availability_core.pdf",
+      "availability_core.png",
       "effect_sizes.pdf",
       "effect_sizes.png",
       "distributions_core.pdf",

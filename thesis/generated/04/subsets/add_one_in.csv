@@ -1,0 +1,7 @@
+step,added,subset,recordings,separation_auc,ordering_tau,contrast
+1,long_closure,L,23,0.875,0.573365,52.5298
+2,yawn,LG,23,0.924107,0.569358,43.0272
+3,head_drop,LGK,23,0.924107,0.569358,33.4656
+4,blink_duration,LDGK,23,0.933036,0.547905,26.8257
+5,blink_rate,LDGKR,23,0.90625,0.476983,19.7863
+6,perclos,PLDGKR,23,0.794643,0.40408,20.4859

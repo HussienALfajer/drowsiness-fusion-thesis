@@ -1,0 +1,27 @@
+{
+  "name": "04_sensitivity",
+  "kind": "sensitivity",
+  "description": "RQ3: global sensitivity of the index to weights, windows and smoothing: Morris elementary effects and Sobol indices (Saltelli sampling).",
+  "dataset": "baseline",
+  "truth": "staged scenario labels (P1, acted)",
+  "output": "thesis/generated/04/sensitivity",
+  "step_s": 1.0,
+  "anchor_scaling": "rate",
+  "inputs": {
+    "w_perclos": [15, 45],
+    "w_long_closure": [10, 30],
+    "w_blink_duration": [7.5, 22.5],
+    "w_yawn": [7.5, 22.5],
+    "w_head_drop": [5, 15],
+    "w_blink_rate": [5, 15],
+    "perclos_s": [30, 180],
+    "blink_s": [30, 120],
+    "long_closure_s": [60, 300],
+    "yawn_s": [60, 300],
+    "head_drop_s": [60, 300],
+    "ema_s": [0.5, 30]
+  },
+  "outputs": ["alert_index", "staged_index", "contrast", "separation_auc"],
+  "morris": {"trajectories": 40, "levels": 8, "seed": 20261223},
+  "sobol": {"n": 1024, "bootstrap": 1000, "seed": 20261223}
+}

@@ -1,0 +1,135 @@
+\chapter{Diskussion}
+\label{ch:diskussion}
+
+\section{Einordnung der Ergebnisse}
+
+\paragraph{Die Regel ist nicht der wichtigste Hebel.} Die sechs Regeln beruhen
+auf sehr verschiedenen Ideen und kommen doch zu ähnlicher Trennung. Kein
+Verfahren ist nachweisbar besser als das gewichtete Mittel. Das stimmt mit
+früheren Befunden überein, nach denen einfache Summen schwer zu übertreffen sind
+\parencite{dawes1979,kittler1998}. Für ein einfaches Verfahren spricht außerdem,
+dass sich jeder Beitrag direkt ablesen lässt. Ein aufwendigeres Verfahren muss
+seinen Nutzen erst zeigen, und dafür reichen die vorliegenden Daten nicht.
+
+Ein fehlender Nachweis ist allerdings kein Nachweis der Gleichheit. Mit
+\Z{CmpStagedScored} müden Aufnahmen wäre nur ein sehr großer Unterschied
+aufgefallen, wie die breiten Intervalle zeigen.
+
+\paragraph{Lohnt sich die Fusion?} Auf diesen Aufnahmen ist das nicht belegt. Ein
+einziges Merkmal, lange Lidschlüsse, trennt besser als alle sechs Regeln mit
+Standardparametern. Das spricht allerdings weniger für das Merkmal als gegen die
+Daten: Die Szenarien bestehen aus deutlich gespielten Lidschlüssen, und die
+Erkennung meldet beim Gähnen und schnellen Blinzeln weitere hinzu. Ohne diese
+falschen Meldungen verliert das Merkmal seinen Vorsprung, während der
+zusammengesetzte Index fast unverändert bleibt (\cref{sec:gegenprobe}). Der
+Gedanke hinter der Fusion, Fehler eines Merkmals durch andere aufzufangen, wird
+dadurch gestützt, aber nicht bewiesen. Dazu bräuchte es Aufnahmen, in denen sich
+Müdigkeit verschieden äußert.
+
+\paragraph{Merkmale und Bezug zur Person.} Zwischen der besten und
+der vollständigen Merkmalskombination liegt ein größerer Abstand
+(\Z{SubsetBestAuc} gegenüber \Z{SubsetFullAuc}) als zwischen dem besten und dem
+Ausgangsverfahren im Vergleich. Mit dem z-Wert, also dem Bezug auf das wache
+Verhalten der Person, steigt die \gls{auc} auf \Z{NormZscoreAuc}. Dass zugleich die
+Fehlalarme stark zurückgehen, liegt zum großen Teil an der niedrigeren Skala. Der
+Nutzen eines persönlichen Bezugs passt zu den
+großen Unterschieden zwischen Personen, die \textcite{ingre2006} und
+\textcite{schleicher2008} beschreiben. Beide Beobachtungen stammen aus einem
+Vergleich auf denselben Aufnahmen und fallen daher eher zu günstig aus. In der
+geschachtelten Auswahl verschwindet der Gewinn beim gewichteten Mittel
+(\Z{CmpLinearTunedAuc} gegenüber \Z{CmpLinearAuc}).
+
+\paragraph{PERCLOS.} Dass ausgerechnet das am besten abgesicherte Merkmal hier
+wenig beiträgt, ist kein Argument gegen PERCLOS. Mögliche Gründe sind die
+gestellten Szenarien, die geringe Länge der Aufnahmen und dass es bei dieser
+Person schon wach erhöht ist. \textcite{abe2023} weist darauf hin, dass
+sich die Definitionen von PERCLOS zwischen Systemen unterscheiden. Auch hier
+bestimmen Kalibrierung und Schwelle seinen Wert. Bei echter Schläfrigkeit, die
+sich über viele Minuten entwickelt, kann das Ergebnis anders ausfallen.
+
+\paragraph{Blinzelrate.} Der Index wertet eine erhöhte Rate als Zeichen von
+Müdigkeit. In den Aufnahmen sinkt sie aber, sobald lange Lidschlüsse auftreten.
+Weil sie zudem von der Tätigkeit abhängt \parencite{stern1994}, spricht wenig
+dafür, sie in dieser Form beizubehalten.
+
+\paragraph{Falsche Ereignisse schaden mehr als einzelne Lücken.} Zufällig
+fehlende Bilder und kurze Ausfälle des Gesichts verkraftet der Index gut, eine
+dauerhaft niedrige Bildrate von \lit{10} Bildern je Sekunde dagegen nicht. Einzelne
+falsch erkannte Lidschlüsse verändern ihn am stärksten, weil sie über das ganze
+Fenster wirken und zugleich PERCLOS erhöhen. Dauern sie lang genug, lösen sie
+obendrein die unmittelbare Umschaltung auf Rot aus; die simulierten waren dafür
+zu kurz, in den wachen Aufnahmen kommt es aber vor. Solche Fehler kommen in den Aufnahmen tatsächlich vor,
+besonders beim Gähnen und bei Blickbewegungen (\cref{sec:pruefung}). Der größte
+Fortschritt ist daher vor der Fusion zu erwarten, bei der Unterscheidung
+geschlossener von zugekniffenen oder gesenkten Augen.
+
+\section{Folgerungen für den Entwurf}
+\label{sec:empfehlung}
+
+Aus den Ergebnissen lässt sich eine Konfiguration ableiten, die mit neuen Daten
+geprüft werden sollte. Sie ist eine Hypothese, kein bestätigtes Ergebnis:
+\begin{itemize}
+  \item gewichtetes Mittel als nachvollziehbare Grundregel,
+  \item ohne Blinzelrate, mit PERCLOS trotz seines geringen Beitrags, weil die
+    Literatur es stützt; die Auswahl an diesen Daten ließ es dagegen meist weg,
+  \item Normierung auf das wache Verhalten der Person mit dazu passenden
+    Stufengrenzen,
+  \item höchstens leichte Glättung,
+  \item die unmittelbare Warnung bei langen Lidschlüssen unabhängig vom Index,
+    aber erst nach einer besseren Erkennung: In wachen Aufnahmen löst sie zu oft
+    falsch aus (\cref{sec:gegenprobe}).
+\end{itemize}
+Die Dempster-Shafer-Regel kommt in Frage, wenn das Unwissen selbst angezeigt
+werden soll. Robuster gegen den Ausfall eines Merkmals ist sie hier nicht. Die Fuzzy-Regeln erreichen den höchsten
+Kennwert, reagieren aber selten auf einzelne Ereignisse und sind nicht monoton.
+
+\section{Grenzen der Untersuchung}
+\label{sec:grenzen}
+
+\paragraph{Eine Person.} Alle Aufnahmen zeigen denselben Menschen. Wie stark sich
+die Ergebnisse zwischen Personen unterscheiden, ist nicht messbar. Kein Wert in
+dieser Arbeit lässt sich auf andere Menschen übertragen.
+
+\paragraph{Gespielte Müdigkeit.} Wer Müdigkeit spielt, übertreibt die sichtbaren
+Zeichen und zeigt die unwillkürlichen nicht. Die \gls{auc} beschreibt, wie gut
+der Index \emph{gestellte Szenarien} trennt. Über die Erkennung echter
+Müdigkeit sagt sie nichts aus.
+
+\paragraph{Ungleiche Länge.} Die gestellten Aufnahmen sind länger als die wachen,
+und die Länge allein trennt beide Gruppen besser als jeder Index. Bei gleicher
+Dauer fallen die meisten Kennwerte (\cref{sec:gegenprobe}). Die Werte der
+\gls{auc} in dieser Arbeit sind deshalb eher zu günstig. Künftige Aufnahmen
+sollten in allen Zuständen gleich lang sein.
+
+\paragraph{Annotationen.} Beginn und Ende der Ereignisse stammen von einem
+Werkzeug der künstlichen Intelligenz, das die Messwerte kannte, und wurden nicht unabhängig geprüft
+(\cref{sec:daten}). Das betrifft vor allem R4, die Verzögerungen, die Reaktion auf
+Ereignisse und die Gegenprobe ohne falsche Lidschlüsse. Der Vergleich der Trennung benutzt nur die Bezeichnung des
+Szenarios und ist davon nicht berührt.
+
+\paragraph{Wenige und kurze Aufnahmen.} Die Aufnahmen sind kürzer als das
+Fenster für Gähnen und Kopfnicken. Langsame Verläufe über viele Minuten kommen
+nicht vor. Einen Index gibt es nur in \Z{WarmupThreeZeroShare}~Prozent der
+auswertbaren Zeit. Kopfnicken ist nur \Z{DataEventsHeadDrop}-mal annotiert.
+
+\paragraph{Mehrfache Betrachtung derselben Daten.} Merkmalsanalyse,
+Einflussgrößen und Vergleich verwenden dieselben Aufnahmen. Die geschachtelte
+Auswahl schützt den Vergleich der Parameter. Welche Verfahren und Kandidaten
+überhaupt untersucht wurden, war aber von der vorherigen Analyse beeinflusst.
+
+\paragraph{Vorgaben des Ausgangssystems.} Erkennung, Schwellen und Kalibrierung
+blieben unverändert. Ihre Fehler gehen in alle Verfahren gleich ein. Die
+simulierten Störungen setzen eine gelungene Kalibrierung voraus und bilden
+echte Störungen nur vereinfacht ab.
+
+\paragraph{Laufende Messung.} Die Oberfläche wurde mit abgespielten Aufnahmen
+geprüft. Ein Versuch mit Personen vor einer Kamera hat nicht stattgefunden.
+
+\section{Datenschutz und verantwortlicher Einsatz}
+
+Gesichtsaufnahmen sind personenbezogene Daten. Das System verarbeitet Bilder nur
+auf dem eigenen Computer und speichert sie nur, wenn eine Aufzeichnung ausdrücklich gestartet wird. Aus dem
+Verlauf des Index lassen sich dennoch Rückschlüsse auf das Befinden ziehen. Ein
+Einsatz zur Überwachung von Beschäftigten wäre deshalb auch bei besserer
+Datenlage kritisch. Beim jetzigen Stand darf der Index keine Entscheidung
+begründen, von der die Sicherheit von Menschen abhängt.

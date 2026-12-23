@@ -1,0 +1,120 @@
+% Build: python -m drowsyfusion thesis-assets && latexmk -pdf main.tex
+\documentclass[
+  a4paper, 11pt, twoside=false, BCOR=8mm, DIV=12, headings=normal,
+  parskip=half, listof=totoc, bibliography=totoc, numbers=noenddot
+]{scrreprt}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[babel, german=quotes]{csquotes}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs, tabularx, longtable, array}
+\usepackage{pdflscape}
+\usepackage[locale=DE]{siunitx}
+\usepackage[labelfont=bf, font=small, format=plain]{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[backend=biber, style=authoryear, maxcitenames=2, maxbibnames=20, giveninits=true, uniquename=false]{biblatex}
+\usepackage[hidelinks, pdfusetitle]{hyperref}
+\usepackage[ngerman]{cleveref}
+\usepackage[acronym, nomain, nopostdot, nonumberlist, toc]{glossaries}
+
+\addbibresource{references.bib}
+\graphicspath{{generated/}}
+\captionsetup[table]{position=above, skip=6pt}
+\setlength{\LTcapwidth}{\linewidth}
+\RedeclareSectionCommand[beforeskip=0.6\baselineskip plus 2pt, afterskip=-1em]{paragraph}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setlist{itemsep=0.2em, topsep=0.3em}
+\emergencystretch=1.5em
+
+% ---------------------------------------------------------------- numbers
+% \Z{Name}: a result or setting from thesis/generated (never typed by hand).
+% \lit{x}: a number from a cited source or a definition.
+\makeatletter
+\newcommand{\Z}[1]{\@ifundefined{Z@#1}{\PackageError{thesis}{Unknown number #1}{}}{\csname Z@#1\endcsname}}
+\makeatother
+\newcommand{\lit}[1]{#1}
+\newcommand{\KI}[2]{[\Z{#1};\,\Z{#2}]}
+\newcommand{\decimalpoint}{\mathcode`\,="002E }
+\newcommand{\tighttable}{\footnotesize\setlength{\tabcolsep}{4pt}}
+\newcommand{\code}[1]{\texttt{#1}}
+\input{generated/09/numbers}
+
+\lstset{basicstyle=\ttfamily\scriptsize, breaklines=true, columns=fullflexible, frame=single, rulecolor=\color{black!25},
+  showstringspaces=false, keepspaces=true}
+
+\title{Entwicklung und Evaluation eines kamerabasierten Müdigkeitsindex durch Fusion visueller Merkmale}
+\author{Hussien ALfajer}
+\date{Dezember 2026}
+
+\makenoidxglossaries
+\newacronym[description={Fläche unter der ROC-Kurve (\emph{area under the curve})}]{auc}{AUC}{Fläche unter der ROC-Kurve}
+\newacronym[description={\emph{Eye Aspect Ratio}, Verhältnis von Höhe zu Breite des Auges}]{ear}{EAR}{\emph{Eye Aspect Ratio}}
+\newacronym[description={Elektroenzephalografie}]{eeg}{EEG}{Elektroenzephalografie}
+\newacronym[description={exponentiell gewichteter gleitender Mittelwert}]{ema}{EMA}{exponentiell gewichtete gleitende Mittelwert}
+\newacronym[description={Elektrookulografie}]{eog}{EOG}{Elektrookulografie}
+\newacronym[description={kritische Differenz}]{cd}{KD}{kritische Differenz}
+\newacronym[description={Konfidenzintervall}]{ki}{KI}{Konfidenzintervall}
+\newacronym[description={Karolinska-Schläfrigkeitsskala}]{kss}{KSS}{Karolinska-Schläfrigkeitsskala}
+\newacronym[description={mittlere absolute Abweichung}]{mae}{MAE}{mittlere absolute Abweichung}
+\newacronym[description={\emph{Mouth Aspect Ratio}, Verhältnis von Höhe zu Breite des Mundes}]{mar}{MAR}{\emph{Mouth Aspect Ratio}}
+\newacronym[description={\emph{percentage of eyelid closure}, Zeitanteil mit geschlossenem Auge}]{perclos}{PERCLOS}{\emph{percentage of eyelid closure}}
+\newacronym[description={psychomotorischer Vigilanztest}]{pvt}{PVT}{psychomotorische Vigilanztest}
+\newacronym[description={\emph{Receiver Operating Characteristic}}]{roc}{ROC}{\emph{Receiver Operating Characteristic}}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  {\large [Hochschule]\par [Fakultät, Studiengang]\par}
+  \vspace{3.5cm}
+  {\Large Abschlussarbeit\par}
+  \vspace{1.2cm}
+  {\LARGE\bfseries Entwicklung und Evaluation eines kamerabasierten Müdigkeitsindex durch Fusion visueller Merkmale\par}
+  \vspace{2.5cm}
+  {\large vorgelegt von\par\medskip Hussien ALfajer\par}
+  \vfill
+  \begin{tabular}{@{}ll@{}}
+    Matrikelnummer: & [Nummer] \\
+    Erstprüfung: & [Name] \\
+    Zweitprüfung: & [Name] \\
+    Abgabe: & [Datum] \\
+  \end{tabular}
+\end{titlepage}
+
+\pagenumbering{roman}
+\input{chapters/00-kurzfassung}
+\tableofcontents
+\printnoidxglossary[type=acronym, sort=letter, title={Abkürzungen}]
+\glsaddall
+\cleardoubleoddemptypage
+\pagenumbering{arabic}
+
+\input{chapters/01-einleitung}
+\input{chapters/02-grundlagen}
+\input{chapters/03-merkmale}
+\input{chapters/04-fusion}
+\input{chapters/05-methodik}
+\input{chapters/06-ergebnisse}
+\input{chapters/07-diskussion}
+\input{chapters/08-fazit}
+
+\printbibliography[title={Literatur}]
+\listoffigures
+\listoftables
+
+\appendix
+\input{chapters/09-anhang}
+
+\end{document}

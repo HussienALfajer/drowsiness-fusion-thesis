@@ -1,0 +1,14 @@
+{
+  "name": "08_drozy",
+  "kind": "labelled",
+  "description": "Labelled evaluation on DROZY: every approach including the supervised ones, leave-one-subject-out.",
+  "dataset": "drozy",
+  "truth": "KSS self-report before each test (DROZY)",
+  "output": "thesis/generated/08/drozy",
+  "step_s": 1.0,
+  "kss_window_s": 300,
+  "bootstrap": {
+    "n": 2000,
+    "seed": 20261223
+  }
+}

@@ -7,6 +7,7 @@ written into heatmap cells.
 """
 from __future__ import annotations
 
+import re
 import textwrap
 from pathlib import Path
 
@@ -17,6 +18,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
+from matplotlib.text import Text  # noqa: E402
+from matplotlib.ticker import ScalarFormatter  # noqa: E402
 
 BLUE, BLUE_DARK, RED, GREY_MID = "#2a78d6", "#184f95", "#e34948", "#f0efec"
 INK, INK_2, MUTED, GRID = "#0b0b0b", "#52514e", "#898781", "#e1e0d9"
@@ -50,8 +53,26 @@ def apply_style() -> None:
     })
 
 
+class _CommaFormatter(ScalarFormatter):
+    """Axis numbers with the German decimal comma, independent of the locale."""
+
+    def __call__(self, x: float, pos: int | None = None) -> str:
+        return super().__call__(x, pos).replace(".", ",")
+
+
+def german_numbers(fig: plt.Figure) -> None:
+    """Decimal commas on all axes and in all written values."""
+    for ax in fig.axes:
+        for axis in (ax.xaxis, ax.yaxis):
+            if type(axis.get_major_formatter()) is ScalarFormatter:
+                axis.set_major_formatter(_CommaFormatter())
+    for text in fig.findobj(Text):
+        text.set_text(re.sub(r"(?<=\d)\.(?=\d)", ",", text.get_text()))
+
+
 def save(fig: plt.Figure, out: Path, stem: str) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
+    german_numbers(fig)
     paths = [out / f"{stem}.pdf", out / f"{stem}.png"]
     fig.savefig(paths[0], bbox_inches="tight", metadata={"CreationDate": None, "ModDate": None})
     fig.savefig(paths[1], bbox_inches="tight", metadata={"Software": None})
@@ -67,6 +88,7 @@ def heatmap(matrix: pd.DataFrame, out: Path, stem: str, title: str, vmin: float,
             cmap=DIVERGING, fmt: str = "{:.2f}", cbar_label: str = "") -> list[Path]:
     apply_style()
     n_rows, n_cols = matrix.shape
+    size = 6 if n_rows > 8 else 8
     fig, ax = plt.subplots(figsize=(TEXT_WIDTH_IN, min(0.34 * n_rows + 1.8, 8.0)))
     data = matrix.to_numpy(float)
     masked = np.ma.masked_invalid(data)
@@ -85,10 +107,10 @@ def heatmap(matrix: pd.DataFrame, out: Path, stem: str, title: str, vmin: float,
             if np.isfinite(v):
                 frac = (v - vmin) / span
                 dark = frac < 0.2 or frac > 0.8 if cmap is DIVERGING else frac > 0.6
-                ax.text(j, i, fmt.format(v), ha="center", va="center", fontsize=6,
+                ax.text(j, i, fmt.format(v), ha="center", va="center", fontsize=size,
                         color="#ffffff" if dark else INK)
             else:
-                ax.text(j, i, "–", ha="center", va="center", fontsize=6, color=MUTED)
+                ax.text(j, i, "–", ha="center", va="center", fontsize=size, color=MUTED)
     cbar = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02)
     cbar.outline.set_visible(False)
     cbar.ax.tick_params(labelsize=7, length=0)

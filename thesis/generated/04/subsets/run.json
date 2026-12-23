@@ -1,0 +1,37 @@
+{
+  "config_path": "experiments/04_subsets.json",
+  "config_sha256": "83badf3cfa8dd58cd5f820be0bb1b25e06f5e05e25410f72b0fbcd8a4201355c",
+  "config": {
+    "name": "04_subsets",
+    "kind": "subsets",
+    "description": "RQ3: all 63 non-empty subsets of the six core features, for each unsupervised fusion rule; leave-one-out and add-one-in paths of the baseline rule.",
+    "dataset": "baseline",
+    "truth": "staged scenario labels (P1, acted)",
+    "output": "thesis/generated/04/subsets",
+    "step_s": 1.0,
+    "rules": [
+      "linear",
+      "power",
+      "decorrelated",
+      "fuzzy",
+      "bayes",
+      "evidential"
+    ],
+    "top": 15
+  },
+  "repository_commit": "d658757218cff6ba62e2160848ad4bdf7819180a",
+  "source_clean": true,
+  "baseline_commit": "a6aeaa8",
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.9"
+  },
+  "summary": {
+    "runs": 378,
+    "best_linear_subset": "LDGK",
+    "full_rank": 17
+  }
+}

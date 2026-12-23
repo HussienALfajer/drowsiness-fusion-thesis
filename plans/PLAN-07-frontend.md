@@ -42,8 +42,8 @@ Accessible (WCAG AA contrast, keyboard navigation).
 
 ## Definition of Done
 
-- [ ] `npm run build`, `npm run lint`, `npm test` pass.
-- [ ] Checked in the browser pane against `serve --source <clip>`: every
+- [x] `npm run build`, `npm run lint`, `npm test` pass.
+- [x] Checked in the browser pane against `serve --source <clip>`: every
       page loads, live view streams, Fusion Lab updates < 300 ms, both
       languages, both themes, 1366×768 and 1920×1080. Screenshots in
       `thesis/generated/ui/`.

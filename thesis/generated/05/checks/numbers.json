@@ -1,0 +1,270 @@
+{
+  "ChkAucScored": {
+    "text": "0.91",
+    "value": 0.9107142857142857
+  },
+  "ChkAucSegment": {
+    "text": "0.94",
+    "value": 0.9444444444444444
+  },
+  "ChkBayesAuc": {
+    "text": "0.79",
+    "value": 0.7946428571428571
+  },
+  "ChkBayesCorrected": {
+    "text": "0.77",
+    "value": 0.7678571428571429
+  },
+  "ChkBayesHead": {
+    "text": "0.71",
+    "value": 0.7053571428571429
+  },
+  "ChkBayesTunedAuc": {
+    "text": "0.68",
+    "value": 0.6785714285714286
+  },
+  "ChkBayesTunedCorrected": {
+    "text": "0.82",
+    "value": 0.8214285714285714
+  },
+  "ChkBayesTunedHead": {
+    "text": "0.64",
+    "value": 0.6428571428571429
+  },
+  "ChkDecorrelatedAuc": {
+    "text": "0.71",
+    "value": 0.7142857142857143
+  },
+  "ChkDecorrelatedCorrected": {
+    "text": "0.71",
+    "value": 0.7053571428571429
+  },
+  "ChkDecorrelatedHead": {
+    "text": "0.67",
+    "value": 0.6696428571428571
+  },
+  "ChkDecorrelatedTunedAuc": {
+    "text": "0.81",
+    "value": 0.8125
+  },
+  "ChkDecorrelatedTunedCorrected": {
+    "text": "0.71",
+    "value": 0.7142857142857143
+  },
+  "ChkDecorrelatedTunedHead": {
+    "text": "0.74",
+    "value": 0.7410714285714286
+  },
+  "ChkEvidentialAuc": {
+    "text": "0.78",
+    "value": 0.7767857142857143
+  },
+  "ChkEvidentialCorrected": {
+    "text": "0.78",
+    "value": 0.7767857142857143
+  },
+  "ChkEvidentialHead": {
+    "text": "0.72",
+    "value": 0.7232142857142857
+  },
+  "ChkEvidentialTunedAuc": {
+    "text": "0.74",
+    "value": 0.7366071428571429
+  },
+  "ChkEvidentialTunedCorrected": {
+    "text": "0.80",
+    "value": 0.8035714285714286
+  },
+  "ChkEvidentialTunedHead": {
+    "text": "0.74",
+    "value": 0.7366071428571429
+  },
+  "ChkFuzzyAuc": {
+    "text": "0.76",
+    "value": 0.7589285714285714
+  },
+  "ChkFuzzyCorrected": {
+    "text": "0.77",
+    "value": 0.7723214285714286
+  },
+  "ChkFuzzyHead": {
+    "text": "0.73",
+    "value": 0.7276785714285714
+  },
+  "ChkFuzzyTunedAuc": {
+    "text": "0.88",
+    "value": 0.8794642857142857
+  },
+  "ChkFuzzyTunedCorrected": {
+    "text": "0.84",
+    "value": 0.8392857142857143
+  },
+  "ChkFuzzyTunedHead": {
+    "text": "0.85",
+    "value": 0.8526785714285714
+  },
+  "ChkHead": {
+    "text": "10",
+    "value": 10.0
+  },
+  "ChkLinearAuc": {
+    "text": "0.79",
+    "value": 0.7946428571428571
+  },
+  "ChkLinearCorrected": {
+    "text": "0.79",
+    "value": 0.7857142857142857
+  },
+  "ChkLinearHead": {
+    "text": "0.72",
+    "value": 0.7232142857142857
+  },
+  "ChkLinearTunedAuc": {
+    "text": "0.76",
+    "value": 0.7633928571428571
+  },
+  "ChkLinearTunedCorrected": {
+    "text": "0.84",
+    "value": 0.8392857142857143
+  },
+  "ChkLinearTunedHead": {
+    "text": "0.73",
+    "value": 0.7276785714285714
+  },
+  "ChkOnlyBlinkDurationAuc": {
+    "text": "0.59",
+    "value": 0.5888888888888889
+  },
+  "ChkOnlyBlinkDurationCorrected": {
+    "text": "0.59",
+    "value": 0.5888888888888889
+  },
+  "ChkOnlyBlinkDurationHead": {
+    "text": "0.70",
+    "value": 0.7
+  },
+  "ChkOnlyBlinkRateAuc": {
+    "text": "0.32",
+    "value": 0.31666666666666665
+  },
+  "ChkOnlyBlinkRateCorrected": {
+    "text": "0.32",
+    "value": 0.31666666666666665
+  },
+  "ChkOnlyBlinkRateHead": {
+    "text": "0.32",
+    "value": 0.31666666666666665
+  },
+  "ChkOnlyHeadDropAuc": {
+    "text": "0.50",
+    "value": 0.5
+  },
+  "ChkOnlyHeadDropCorrected": {
+    "text": "0.50",
+    "value": 0.5
+  },
+  "ChkOnlyHeadDropHead": {
+    "text": "0.50",
+    "value": 0.5
+  },
+  "ChkOnlyLongClosureAuc": {
+    "text": "0.88",
+    "value": 0.875
+  },
+  "ChkOnlyLongClosureCorrected": {
+    "text": "0.74",
+    "value": 0.7410714285714286
+  },
+  "ChkOnlyLongClosureHead": {
+    "text": "0.88",
+    "value": 0.875
+  },
+  "ChkOnlyPerclosAuc": {
+    "text": "0.63",
+    "value": 0.6339285714285714
+  },
+  "ChkOnlyPerclosCorrected": {
+    "text": "0.63",
+    "value": 0.6339285714285714
+  },
+  "ChkOnlyPerclosHead": {
+    "text": "0.59",
+    "value": 0.59375
+  },
+  "ChkOnlyYawnAuc": {
+    "text": "0.75",
+    "value": 0.75
+  },
+  "ChkOnlyYawnCorrected": {
+    "text": "0.75",
+    "value": 0.75
+  },
+  "ChkOnlyYawnHead": {
+    "text": "0.70",
+    "value": 0.6964285714285714
+  },
+  "ChkOverrideEpisodes": {
+    "text": "27",
+    "value": 27.0
+  },
+  "ChkOverrideKnownEpisodes": {
+    "text": "23",
+    "value": 23.0
+  },
+  "ChkOverrideRecordings": {
+    "text": "12",
+    "value": 12.0
+  },
+  "ChkOverrideShare": {
+    "text": "11",
+    "value": 10.756321249862525
+  },
+  "ChkPowerAuc": {
+    "text": "0.79",
+    "value": 0.7857142857142857
+  },
+  "ChkPowerCorrected": {
+    "text": "0.78",
+    "value": 0.7767857142857143
+  },
+  "ChkPowerHead": {
+    "text": "0.73",
+    "value": 0.7321428571428571
+  },
+  "ChkPowerTunedAuc": {
+    "text": "0.74",
+    "value": 0.7410714285714286
+  },
+  "ChkPowerTunedCorrected": {
+    "text": "0.75",
+    "value": 0.75
+  },
+  "ChkPowerTunedHead": {
+    "text": "0.77",
+    "value": 0.7678571428571429
+  },
+  "ChkRemovedAlert": {
+    "text": "23",
+    "value": 23.0
+  },
+  "ChkRemovedStaged": {
+    "text": "30",
+    "value": 30.0
+  },
+  "ChkScoredAlert": {
+    "text": "11",
+    "value": 11.09
+  },
+  "ChkScoredMin": {
+    "text": "3",
+    "value": 3.02115
+  },
+  "ChkScoredStaged": {
+    "text": "42",
+    "value": 42.3487
+  },
+  "ChkStagedOnlyFalse": {
+    "text": "3",
+    "value": 3.0
+  }
+}

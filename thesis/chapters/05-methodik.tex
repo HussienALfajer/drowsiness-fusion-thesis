@@ -1,0 +1,184 @@
+\chapter{Versuchsdesign und Methodik}
+\label{ch:methodik}
+
+\section{Daten}
+\label{sec:daten}
+
+Zur Verfügung stehen \Z{DataRecordings} Aufnahmen \emph{einer} Person (P1) von
+\Z{DataDurationLo} bis \Z{DataDurationHi}~s Länge, zusammen etwa
+\Z{DataMinutes}~Minuten. \Z{DataAlert} davon sind im wachen Zustand entstanden,
+darunter viele unter erschwerten Bedingungen: schwaches oder seitliches Licht,
+verschiedene Abstände, Kopfbewegung, Brille, verdecktes Gesicht, Sprechen und
+Lachen. In \Z{DataStaged} Aufnahmen hat die Person auf Anweisung Zeichen von
+Müdigkeit gespielt. Alle Videos haben \lit{640} mal \lit{480} Bildpunkte und rund
+\Z{DataFps}~Bilder je Sekunde. \Cref{tab:aufnahmen} im Anhang führt sie auf.
+\textit{[Verhältnis von P1 zum Verfasser und Einwilligung angeben.]}
+
+Die gestellten Aufnahmen sind länger als die wachen. Im Median liegt der Index
+wach über \Z{ChkScoredAlert}~s vor und gestellt müde über \Z{ChkScoredStaged}~s, in
+einer Aufnahme nur über \Z{ChkScoredMin}~s. Weil sich Ereignisse über Minuten
+aufsummieren, kann allein die Länge den Index erhöhen. \Cref{sec:gegenprobe}
+prüft das.
+
+\paragraph{Annotation.} Zu jeder Aufnahme sind die Zeitpunkte der Lidschläge
+vermerkt, in \Z{DataIntervalFiles} Aufnahmen zusätzlich Beginn und Ende langer
+Lidschlüsse, von Gähnen und Kopfnicken. Diese Annotationen gehören zum
+Ausgangssystem. Laut ihren Begleitangaben entstanden sie mit einem Werkzeug der
+künstlichen Intelligenz, das Bildfolgen des Augenbereichs durchsah. In den Aufnahmen mit
+Ereignissen ging es dabei von Stellen aus, die aus den Messwerten stammten, und
+kannte das Drehbuch; es war also nicht verblindet. Eine zweite,
+unabhängige Annotation gibt es nicht. In der Aufnahme mit Brille waren die Lider
+wegen Spiegelungen nicht sichtbar, und die Zeitpunkte wurden aus der
+\gls{ear} selbst abgeleitet.
+
+\paragraph{Was als Bezug dient.} Als Bezugsgröße dient das \emph{gestellte
+Szenario}, nicht Müdigkeit. Wo diese Arbeit von \enquote{müden} Aufnahmen
+spricht, sind immer gestellte gemeint. Erwartet wird eine Rangfolge: wach,
+häufiges Blinzeln, Gähnen, lange Lidschlüsse, alle Zeichen zusammen. Langsames
+Blinzeln steht auf derselben Stufe wie lange Lidschlüsse, weil beides die Zeit
+mit geschlossenem Auge verlängert.
+
+Der Index ist nicht in allen Aufnahmen berechenbar. In zweien reicht die gültige
+Messzeit nicht aus, sodass sich die Vergleiche auf \Z{CfgScoredRecordings}
+Aufnahmen stützen.
+
+\section{Bewertungsmaße}
+\label{sec:masse}
+
+Jede Aufnahme geht mit \emph{einem} Wert ein, dem Median ihres Index. Die
+Messpunkte innerhalb einer Aufnahme hängen stark zusammen; würde man sie einzeln
+zählen, erschiene die Datenmenge weit größer, als sie ist.
+
+\paragraph{Trennung.} Die \gls{auc} ist die Wahrscheinlichkeit, dass eine zufällig
+gewählte gestellt müde Aufnahme einen höheren Index hat als eine wache
+\parencite{hanley1982}. Zufall ergibt \lit{0,5}. Kendalls $\tau$
+\parencite{kendall1938} misst die Übereinstimmung mit der erwarteten Rangfolge,
+Cliffs $\delta$ \parencite{cliff1993} den Abstand der Verteilungen.
+
+\paragraph{Ruhe im wachen Zustand.} Berichtet werden der mittlere Index wacher
+Aufnahmen und der Zeitanteil, in dem er Gelb oder Rot anzeigt. Das entspricht
+einem Fehlalarm \emph{des Index}. Die unmittelbare Umschaltung auf Rot bei einem
+andauernden Lidschluss ist darin nicht enthalten, weil sie für alle Verfahren
+gleich ist; sie wird in \cref{sec:gegenprobe} getrennt ausgewiesen.
+
+\paragraph{Stabilität.} Gezählt werden Stufenwechsel je Minute und die Variation,
+also die Summe der Änderungen des Index je Minute. Beim Vergleich der Verfahren
+wird die Variation durch die Spanne geteilt, die das Verfahren tatsächlich nutzt
+(Abstand zwischen dem \lit{5}. und \lit{95}.~Perzentil). Sonst erschiene ein
+Index als stabil, der sich kaum bewegt.
+
+\paragraph{Empfindlichkeit.} Zu jedem annotierten Ereignis wird bestimmt, ob und
+wann der Index binnen \Z{CfgHorizon}~s um \Z{CfgRise}~Punkte steigt. Zusätzlich
+werden Ereignisse künstlich in wache Aufnahmen eingefügt. Ein Index darf dadurch
+nicht sinken; jede Senkung zählt als Verletzung der Monotonie.
+
+\section{Untersuchung der Einflussgrößen (RQ3)}
+
+\paragraph{Merkmalskombinationen.} Geprüft werden alle \Z{CfgSubsets}
+nichtleeren Kombinationen der sechs Merkmale für jede der sechs Regeln, zusammen
+\Z{CfgSubsetConfigs} Konfigurationen. Der Beitrag eines Merkmals wird als
+Shapley-Wert \parencite{shapley1953} angegeben, dem mittleren Zugewinn über alle
+Reihenfolgen, in denen man die Merkmale hinzunehmen kann.
+
+\paragraph{Gewichte.} Den Literaturgewichten werden gleiche, datenbasierte und
+\Z{CfgDirichlet} zufällige Gewichtungen gegenübergestellt. Außerdem wird jedes
+Gewicht einzeln um \Z{CfgWeightChange}~Prozent verändert.
+
+\paragraph{Zeitfenster.} Variiert werden die Fenster für PERCLOS
+(\Z{CfgPerclosWindowLo} bis \Z{CfgPerclosWindowHi}~s), Blinzelmerkmale
+(\Z{CfgBlinkWindowLo} bis \Z{CfgBlinkWindowHi}~s) und Ereignisse
+(\Z{CfgEventWindowLo} bis \Z{CfgEventWindowHi}~s). Bei gezählten Ereignissen gibt
+es zwei Varianten: feste Anker oder Anker, die mit der Fensterlänge skaliert
+werden, sodass sie dieselbe Rate bedeuten.
+
+\paragraph{Globale Sensitivität.} Einzelvariationen übersehen Wechselwirkungen.
+Deshalb werden \Z{SobolInputs} Größen gleichzeitig verändert, zunächst mit dem
+Verfahren von \textcite{morris1991} zur Vorauswahl, dann mit Sobol-Indizes
+\parencite{sobol2001,saltelli2010}. Der Gesamteffekt gibt an, welcher Anteil der
+Streuung des Ergebnisses verschwindet, wenn man eine Größe festhält,
+Wechselwirkungen eingeschlossen. Dafür sind \Z{SobolRuns} Auswertungen nötig.
+
+Diese Untersuchungen vergleichen Konfigurationen auf \emph{denselben}
+Aufnahmen. Sie zeigen, was den Index beeinflusst. Die jeweils beste
+Konfiguration ist auf diese Daten zugeschnitten und ihr Wert zu günstig.
+
+\section{Vergleich der Verfahren (RQ4)}
+\label{sec:vergleich}
+
+Jede Regel tritt zweimal an: mit \emph{Standardparametern} und mit
+\emph{ausgewählten} Parametern (in Tabellen mit $^{*}$, in Abbildungen als
+\enquote{gewählt} bezeichnet). Zur Auswahl stehen insgesamt \Z{CmpCandidates}
+Kandidaten aus Regelparametern (\cref{tab:parameter}), Normierung und
+Merkmalskombination. Als Kombinationen sind nur der vollständige Satz und die
+sechs Sätze zugelassen, in denen ein Merkmal fehlt. Die beste Kombination aus RQ3
+gehört nicht dazu, denn sie wurde an denselben Aufnahmen gefunden.
+
+Würde man die Parameter auf denselben Aufnahmen wählen, auf denen man
+anschließend bewertet, fiele das Ergebnis zu gut aus \parencite{varma2006}. Die
+Auswahl ist deshalb geschachtelt (\emph{nested leave-one-recording-out}): Für
+jede Aufnahme werden die Parameter ohne sie bestimmt, auch die Statistik des
+wachen Zustands und die Korrelationen. Erst dann wird sie bewertet. Da alle
+Aufnahmen von einer Person stammen, bleibt diese Person trotzdem bekannt. Das
+Vorgehen schützt vor Überanpassung an einzelne Aufnahmen, sagt aber nichts über
+andere Menschen. Es hat außerdem einen Preis: Verschiedene Aufnahmen können
+verschieden normiert und bewertet werden. Ihre Mediane gehen dann mit
+unterschiedlichen Skalen in dieselbe \gls{auc} ein, was den Wert der
+ausgewählten Verfahren senken kann.
+
+\section{Gegenproben}
+\label{sec:gegenproben-methode}
+
+Drei Gegenproben prüfen, ob die Trennung an etwas anderem hängt als an den
+gestellten Zeichen. Sie kamen nach dem Vergleich hinzu und verändern ihn nicht.
+Erstens zählt von jeder Aufnahme nur der Median der ersten \Z{ChkHead}~Sekunden mit
+Index. Zweitens entfallen alle gemeldeten langen Lidschlüsse, denen keine
+Annotation entspricht; das ist nur in den \Z{DataIntervalFiles} Aufnahmen mit
+annotierten Intervallen möglich, und in PERCLOS bleiben die Bilder enthalten.
+Drittens tritt jedes Merkmal allein an.
+
+\section{Robustheit}
+\label{sec:robustheit}
+
+Die Störungen verändern die gespeicherten Messwerte \emph{vor} der
+Merkmalsberechnung. Danach durchlaufen sie den unveränderten Programmcode des
+Ausgangssystems, einschließlich Filter, Ereigniserkennung und PERCLOS.
+Simuliert werden
+\begin{itemize}
+  \item Messrauschen auf Augen-, Mund- und Kopfwerten,
+  \item zufällig ausfallende Bilder,
+  \item niedrigere Bildraten,
+  \item kurzer Verlust des Gesichts,
+  \item fälschlich als geschlossen gemessene Augen von \lit{0,8}~s Dauer.
+\end{itemize}
+Störungen mit Zufallsanteil werden mit \Z{CfgSeeds} Zufallsfolgen wiederholt;
+insgesamt entstehen \Z{RobRuns} gestörte Aufnahmen. Verglichen wird mit dem
+ungestörten Verlauf desselben Verfahrens: \gls{mae} in Punkten, bezogen auf die
+genutzte Spanne, und die Übereinstimmung der Stufen als Cohens $\kappa$
+\parencite{cohen1960}. Zusätzlich fällt jeweils ein Merkmal ganz aus. Die
+Störungen beginnen erst nach der Kalibrierung; eine gestörte Kalibrierung ist
+nicht untersucht.
+
+\section{Statistik}
+\label{sec:statistik}
+
+\paragraph{Konfidenzintervalle.} Alle Intervalle haben ein Niveau von
+\lit{95}~Prozent und stammen aus dem Bootstrap \parencite{efron1993}. Bei Maßen,
+die eine Zahl je Aufnahme verwenden, werden ganze Aufnahmen gezogen, getrennt
+nach wach und müde. Wo Messpunkte eingehen, werden zusammenhängende Blöcke
+gezogen, um die zeitliche Abhängigkeit zu erhalten \parencite{kunsch1989}. Es
+gibt \Z{CfgBootstrap}~Wiederholungen.
+
+\paragraph{Vergleich mehrerer Verfahren.} Nach \textcite{demsar2006} werden die
+Verfahren je Aufnahme in eine Rangfolge gebracht und mit dem Friedman-Test
+\parencite{friedman1937} verglichen. Der Nemenyi-Test liefert eine \gls{cd}: Nur
+Verfahren, deren mittlere Ränge weiter auseinanderliegen, unterscheiden sich
+nachweisbar. Paarweise kommt der Wilcoxon-Vorzeichen-Rang-Test hinzu
+\parencite{wilcoxon1945}, korrigiert für mehrfaches Testen nach
+\textcite{holm1979}. Verglichen werden drei Maße je Aufnahme: ihre Einordnung
+gegenüber der anderen Gruppe (Trennung), der Zeitanteil auf der richtigen Seite
+der Gelbgrenze (Stufengenauigkeit) und die bezogene Variation (Stabilität).
+
+\paragraph{Mehrere Ziele.} Trennung, Stabilität und Robustheit werden nicht zu
+einer Note verrechnet. Stattdessen wird angegeben, welche Verfahren
+\emph{Pareto-optimal} sind, also von keinem anderen in allen drei Zielen
+erreicht und in mindestens einem übertroffen werden.

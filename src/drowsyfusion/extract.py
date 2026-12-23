@@ -23,7 +23,7 @@ import json
 import math
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Callable
 
@@ -53,8 +53,26 @@ def settings_hash(settings: Settings) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
+AUTOMATIC_CALIBRATION_S = 60.0
+
+
+def settings_for(recording: Recording, settings: Settings) -> Settings:
+    """The baseline's settings, adapted to how the recording was calibrated.
+
+    Without prompts the eyes calibrate over the first minute, long enough for
+    several spontaneous blinks. The mouth phases of the guided calibration
+    still elapse, but whatever the mouth does then was not asked for, so its
+    result is refused and the baseline's fixed yawn threshold stays in force.
+    """
+    if recording.calibration == "guided":
+        return settings
+    return replace(settings,
+                   signal=replace(settings.signal, calibration_seconds=AUTOMATIC_CALIBRATION_S),
+                   calibration=replace(settings.calibration, min_mouth_separation=1e6))
+
+
 def cache_path(recording: Recording, root: Path = CACHE_ROOT) -> Path:
-    return root / recording.dataset / f"{recording.id}.parquet"
+    return recording.cache or root / recording.dataset / f"{recording.id}.parquet"
 
 
 def source_signature(video: Path) -> dict[str, int]:
@@ -85,7 +103,10 @@ def is_fresh(recording: Recording, settings: Settings, root: Path = CACHE_ROOT) 
     meta = read_meta(cache_path(recording, root))
     if meta is None:
         return False
-    return {k: meta.get(k) for k in expected_key(recording, settings)} == expected_key(recording, settings)
+    if meta.get("live"):  # measured live; there is nothing to extract again
+        return True
+    expected = expected_key(recording, settings_for(recording, settings))
+    return {k: meta.get(k) for k in expected} == expected
 
 
 class _Tap:
@@ -200,9 +221,11 @@ def extract(recording: Recording, settings: Settings | None = None, root: Path =
     """Extract one recording into its Parquet cache (no-op when fresh)."""
     cfg = settings if settings is not None else Settings.load()
     path = cache_path(recording, root)
-    if not force and is_fresh(recording, cfg, root):
+    # A live measurement is the original; a video of it could only make it worse.
+    if (read_meta(path) or {}).get("live") or (not force and is_fresh(recording, cfg, root)):
         frames = pq.read_metadata(path).num_rows
         return ExtractResult(recording.key, path, frames, 0.0, True)
+    cfg = settings_for(recording, cfg)
     started = time.perf_counter()
     rows = []
     with VideoFileSource.open(recording.video) as source, BlinkPipeline(cfg) as pipeline:
@@ -215,7 +238,9 @@ def extract(recording: Recording, settings: Settings | None = None, root: Path =
             rows.append(metrics_row(m, tap.take()))
         thresholds = pipeline.thresholds
         calibration = {"ear_open": thresholds.ear_open, "ear_closed": thresholds.ear_closed,
-                       "calibrated": thresholds.calibrated}
+                       "calibrated": thresholds.calibrated, "kind": recording.calibration,
+                       "eyes_fallback": pipeline.personal.eyes_fallback,
+                       "pose_fallback": pipeline.personal.neutral.fallback}
     frame = pd.DataFrame(rows)
     meta = expected_key(recording, cfg) | {
         "recording": recording.id, "dataset": recording.dataset, "subject": recording.subject,

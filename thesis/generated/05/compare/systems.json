@@ -1,0 +1,5508 @@
+{
+ "systems": [
+  {
+   "name": "linear",
+   "rule": "linear",
+   "tuned": false,
+   "configs": {
+    "closures": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dark": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dim": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_100": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_150": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_40": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_down": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_lr": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_ud": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_off": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_on": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove_strong": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "laughing": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "occlusion": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "reference_normal": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_A_alert": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_B_frequent_blinks": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_C_long_closures": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_D_yawns": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_E_combined": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "sidelight": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "slow_blink": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "talking": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "yawning": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    }
+   }
+  },
+  {
+   "name": "linear_tuned",
+   "rule": "linear",
+   "tuned": true,
+   "configs": {
+    "closures": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dark": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dim": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_100": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_150": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_40": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_down": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 0.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_lr": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_ud": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_off": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_on": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove_strong": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "laughing": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "occlusion": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "reference_normal": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_A_alert": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_B_frequent_blinks": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_C_long_closures": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_D_yawns": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_E_combined": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "sidelight": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "slow_blink": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "talking": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "yawning": {
+     "type": "linear",
+     "name": "linear",
+     "params": {},
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    }
+   }
+  },
+  {
+   "name": "power",
+   "rule": "power",
+   "tuned": false,
+   "configs": {
+    "closures": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dark": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dim": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_100": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_150": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_40": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_down": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_lr": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_ud": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_off": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_on": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove_strong": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "laughing": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "occlusion": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "reference_normal": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_A_alert": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_B_frequent_blinks": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_C_long_closures": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_D_yawns": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_E_combined": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "sidelight": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "slow_blink": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "talking": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "yawning": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    }
+   }
+  },
+  {
+   "name": "power_tuned",
+   "rule": "power",
+   "tuned": true,
+   "configs": {
+    "closures": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dark": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dim": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_100": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": "inf"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 0.0
+     }
+    },
+    "distance_150": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_40": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": "inf"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 0.0
+     }
+    },
+    "gaze_down": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 0.5
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 0.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_lr": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": "inf"
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 0.0
+     }
+    },
+    "gaze_ud": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 4
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_off": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_on": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 0.5
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove_strong": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 0.5
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "laughing": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": "inf"
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 0.0
+     }
+    },
+    "occlusion": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "reference_normal": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": "inf"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 0.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_A_alert": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_B_frequent_blinks": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": "inf"
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 0.0
+     }
+    },
+    "seq_C_long_closures": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_D_yawns": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_E_combined": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "sidelight": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 0.5
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "slow_blink": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "talking": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 4
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "yawning": {
+     "type": "power",
+     "name": "power",
+     "params": {
+      "p": 2
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    }
+   }
+  },
+  {
+   "name": "decorrelated",
+   "rule": "decorrelated",
+   "tuned": false,
+   "configs": {
+    "closures": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dark": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dim": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_100": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_150": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_40": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_down": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_lr": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_ud": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_off": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_on": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove_strong": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "laughing": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "occlusion": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "reference_normal": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_A_alert": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_B_frequent_blinks": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_C_long_closures": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_D_yawns": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_E_combined": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "sidelight": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "slow_blink": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "talking": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "yawning": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    }
+   }
+  },
+  {
+   "name": "decorrelated_tuned",
+   "rule": "decorrelated",
+   "tuned": true,
+   "configs": {
+    "closures": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dark": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dim": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_100": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_150": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_40": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_down": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 0.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_lr": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "pca"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 0.0
+     }
+    },
+    "gaze_ud": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_off": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_on": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "pca"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 0.0
+     }
+    },
+    "headmove_strong": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "laughing": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "occlusion": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "reference_normal": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_A_alert": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "pca"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 0.0
+     }
+    },
+    "seq_B_frequent_blinks": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_C_long_closures": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "pca"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_D_yawns": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "pca"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 0.0
+     }
+    },
+    "seq_E_combined": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "sidelight": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "inverse"
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "slow_blink": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "pca"
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "talking": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "pca"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 0.0
+     }
+    },
+    "yawning": {
+     "type": "decorrelated",
+     "name": "decorrelated",
+     "params": {
+      "mode": "pca"
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    }
+   }
+  },
+  {
+   "name": "fuzzy",
+   "rule": "fuzzy",
+   "tuned": false,
+   "configs": {
+    "closures": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dark": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dim": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_100": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_150": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_40": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_down": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_lr": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_ud": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_off": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_on": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove_strong": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "laughing": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "occlusion": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "reference_normal": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_A_alert": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_B_frequent_blinks": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_C_long_closures": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_D_yawns": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_E_combined": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "sidelight": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "slow_blink": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "talking": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "yawning": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    }
+   }
+  },
+  {
+   "name": "fuzzy_tuned",
+   "rule": "fuzzy",
+   "tuned": true,
+   "configs": {
+    "closures": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dark": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dim": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_100": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_150": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_40": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_down": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.0
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_lr": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_ud": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_off": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_on": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove_strong": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "laughing": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "occlusion": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "reference_normal": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_A_alert": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.0
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_B_frequent_blinks": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_C_long_closures": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_D_yawns": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_E_combined": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.0
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "sidelight": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.0
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "slow_blink": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "talking": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "yawning": {
+     "type": "fuzzy",
+     "name": "fuzzy",
+     "params": {
+      "low_until": 0.2
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    }
+   }
+  },
+  {
+   "name": "bayes",
+   "rule": "bayes",
+   "tuned": false,
+   "configs": {
+    "closures": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dark": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dim": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_100": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_150": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_40": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_down": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_lr": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_ud": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_off": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_on": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove_strong": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "laughing": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "occlusion": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "reference_normal": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_A_alert": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_B_frequent_blinks": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_C_long_closures": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_D_yawns": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_E_combined": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "sidelight": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "slow_blink": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "talking": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "yawning": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.5
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    }
+   }
+  },
+  {
+   "name": "bayes_tuned",
+   "rule": "bayes",
+   "tuned": true,
+   "configs": {
+    "closures": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 1.0
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 0.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dark": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 1.0
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 0.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dim": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.75,
+      "weighted": true
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_100": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.75,
+      "weighted": true
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_150": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 1.0
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 0.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_40": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.75,
+      "weighted": true
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_down": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.75,
+      "weighted": true
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 0.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_lr": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.75,
+      "weighted": true
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_ud": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.75,
+      "weighted": true
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_off": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 1.0
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 0.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_on": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 1.0
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 0.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.75
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 0.0
+     }
+    },
+    "headmove_strong": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.75,
+      "weighted": true
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "laughing": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.75,
+      "weighted": true
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "occlusion": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.75,
+      "weighted": true
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "reference_normal": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 1.0
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 0.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_A_alert": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.75,
+      "weighted": true
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_B_frequent_blinks": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 1.0
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 0.0
+     }
+    },
+    "seq_C_long_closures": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.75,
+      "weighted": true
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_D_yawns": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 1.0
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 0.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_E_combined": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 1.0
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 0.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "sidelight": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 1.0
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 0.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "slow_blink": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 1.0
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 0.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "talking": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 0.75,
+      "weighted": true
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "yawning": {
+     "type": "bayes",
+     "name": "bayes",
+     "params": {
+      "sd": 1.0
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 0.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    }
+   }
+  },
+  {
+   "name": "evidential",
+   "rule": "evidential",
+   "tuned": false,
+   "configs": {
+    "closures": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dark": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dim": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_100": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_150": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_40": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_down": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_lr": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_ud": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_off": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_on": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove_strong": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "laughing": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "occlusion": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "reference_normal": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_A_alert": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_B_frequent_blinks": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_C_long_closures": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_D_yawns": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_E_combined": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "sidelight": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "slow_blink": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "talking": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "yawning": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 30.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    }
+   }
+  },
+  {
+   "name": "evidential_tuned",
+   "rule": "evidential",
+   "tuned": true,
+   "configs": {
+    "closures": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dark": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "dim": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_100": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_150": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "distance_40": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_down": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_lr": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "gaze_ud": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_off": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "glasses_on": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "headmove_strong": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "laughing": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "occlusion": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "reference_normal": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_A_alert": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_B_frequent_blinks": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_C_long_closures": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.6
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_D_yawns": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "seq_E_combined": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "sidelight": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "zscore"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "slow_blink": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "talking": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "percentile"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    },
+    "yawning": {
+     "type": "evidential",
+     "name": "evidential",
+     "params": {
+      "max_reliability": 0.8
+     },
+     "normaliser": {
+      "kind": "anchors"
+     },
+     "weights": {
+      "perclos": 0.0,
+      "long_closure": 20.0,
+      "blink_duration": 15.0,
+      "yawn": 15.0,
+      "head_drop": 10.0,
+      "blink_rate": 10.0
+     }
+    }
+   }
+  }
+ ],
+ "chosen_on_all": {
+  "linear": {
+   "type": "linear",
+   "name": "linear",
+   "params": {},
+   "normaliser": {
+    "kind": "zscore"
+   },
+   "weights": {
+    "perclos": 0.0,
+    "long_closure": 20.0,
+    "blink_duration": 15.0,
+    "yawn": 15.0,
+    "head_drop": 10.0,
+    "blink_rate": 10.0
+   }
+  },
+  "power": {
+   "type": "power",
+   "name": "power",
+   "params": {
+    "p": 2
+   },
+   "normaliser": {
+    "kind": "percentile"
+   },
+   "weights": {
+    "perclos": 0.0,
+    "long_closure": 20.0,
+    "blink_duration": 15.0,
+    "yawn": 15.0,
+    "head_drop": 10.0,
+    "blink_rate": 10.0
+   }
+  },
+  "decorrelated": {
+   "type": "decorrelated",
+   "name": "decorrelated",
+   "params": {
+    "mode": "inverse"
+   },
+   "normaliser": {
+    "kind": "zscore"
+   },
+   "weights": {
+    "perclos": 0.0,
+    "long_closure": 20.0,
+    "blink_duration": 15.0,
+    "yawn": 15.0,
+    "head_drop": 10.0,
+    "blink_rate": 10.0
+   }
+  },
+  "fuzzy": {
+   "type": "fuzzy",
+   "name": "fuzzy",
+   "params": {
+    "low_until": 0.2
+   },
+   "normaliser": {
+    "kind": "zscore"
+   },
+   "weights": {
+    "perclos": 0.0,
+    "long_closure": 20.0,
+    "blink_duration": 15.0,
+    "yawn": 15.0,
+    "head_drop": 10.0,
+    "blink_rate": 10.0
+   }
+  },
+  "bayes": {
+   "type": "bayes",
+   "name": "bayes",
+   "params": {
+    "sd": 1.0
+   },
+   "normaliser": {
+    "kind": "zscore"
+   },
+   "weights": {
+    "perclos": 30.0,
+    "long_closure": 20.0,
+    "blink_duration": 0.0,
+    "yawn": 15.0,
+    "head_drop": 10.0,
+    "blink_rate": 10.0
+   }
+  },
+  "evidential": {
+   "type": "evidential",
+   "name": "evidential",
+   "params": {
+    "max_reliability": 0.8
+   },
+   "normaliser": {
+    "kind": "anchors"
+   },
+   "weights": {
+    "perclos": 0.0,
+    "long_closure": 20.0,
+    "blink_duration": 15.0,
+    "yawn": 15.0,
+    "head_drop": 10.0,
+    "blink_rate": 10.0
+   }
+  }
+ }
+}

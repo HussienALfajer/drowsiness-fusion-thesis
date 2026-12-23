@@ -57,12 +57,12 @@ personal z-score against the first N alert minutes; percentile rank),
 
 ## Definition of Done
 
-- [ ] All seven implemented behind the interface, configurable from JSON.
-- [ ] Control test: `WeightedLinearFuser` == baseline on all recordings.
-- [ ] Property tests for every fuser: output in [0,100] or None; monotone
+- [x] All seven implemented behind the interface, configurable from JSON.
+- [x] Control test: `WeightedLinearFuser` == baseline on all recordings.
+- [x] Property tests for every fuser: output in [0,100] or None; monotone
       non-decreasing when any single sub-score increases (where the method
       claims monotonicity); contributions sum to the index; determinism.
-- [ ] `python -m drowsyfusion fuse --recording seq_E_combined --fuser all`
+- [x] `python -m drowsyfusion fuse --recording seq_E_combined --fuser all`
       prints a per-fuser summary and writes a comparison plot.
 
 ## Verification

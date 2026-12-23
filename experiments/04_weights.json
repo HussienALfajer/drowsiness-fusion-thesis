@@ -1,0 +1,11 @@
+{
+  "name": "04_weights",
+  "kind": "weights",
+  "description": "RQ3: literature, equal, one-at-a-time, random (Dirichlet) and data-driven weights of the baseline rule.",
+  "dataset": "baseline",
+  "truth": "staged scenario labels (P1, acted)",
+  "output": "thesis/generated/04/weights",
+  "step_s": 1.0,
+  "one_at_a_time": 0.5,
+  "dirichlet": {"n": 2000, "alpha": 1.0, "seed": 20261223}
+}

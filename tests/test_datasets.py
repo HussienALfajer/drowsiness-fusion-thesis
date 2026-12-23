@@ -5,6 +5,7 @@ import pytest
 from drowsyfusion.datasets import SCENARIOS, dataset_names, get_dataset, iter_recordings, scenario_of
 
 
+@pytest.mark.videos
 def test_baseline_dataset_has_25_recordings_with_truth() -> None:
     recordings = get_dataset("baseline").recordings()
     assert len(recordings) == 25
@@ -27,5 +28,6 @@ def test_unknown_dataset_is_an_error() -> None:
         get_dataset("nope")
 
 
+@pytest.mark.videos
 def test_only_filter() -> None:
     assert [r.id for r in iter_recordings("baseline", ["dim"])] == ["dim"]

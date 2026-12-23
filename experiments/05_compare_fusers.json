@@ -1,0 +1,23 @@
+{
+  "name": "05_compare_fusers",
+  "kind": "compare_fusers",
+  "description": "RQ4: all unsupervised fusion rules with default and with nested leave-one-recording-out selected parameters; plausibility, stability, sensitivity, confidence intervals and statistical tests.",
+  "dataset": "baseline",
+  "truth": "staged scenario labels and v2 event annotations (P1, acted)",
+  "output": "thesis/generated/05/compare",
+  "step_s": 1.0,
+  "rules": ["linear", "power", "decorrelated", "fuzzy", "bayes", "evidential"],
+  "candidates": {
+    "params": {
+      "power": [{"p": 2}, {"p": 0.5}, {"p": 4}, {"p": "inf"}],
+      "decorrelated": [{"mode": "inverse"}, {"mode": "pca"}],
+      "fuzzy": [{"low_until": 0.2}, {"low_until": 0.0}, {"low_until": 0.4}],
+      "bayes": [{"sd": 0.5}, {"sd": 0.75}, {"sd": 1.0}, {"sd": 0.75, "weighted": true}],
+      "evidential": [{"max_reliability": 0.6}, {"max_reliability": 0.4}, {"max_reliability": 0.8}]
+    },
+    "normalisers": ["anchors", "zscore", "percentile"],
+    "feature_sets": ["PLDGKR", "LDGKR", "PDGKR", "PLGKR", "PLDKR", "PLDGR", "PLDGK"]
+  },
+  "bootstrap": {"n": 2000, "block_s": 60, "seed": 20261223},
+  "response": {"rise": 5.0, "horizon_s": 30.0, "step_s": 0.1}
+}

@@ -1,0 +1,29 @@
+{
+  "config_path": "experiments/05_checks.json",
+  "config_sha256": "9e004f25e2de80c327e2e22a7a4a1979855cfa39bc451970166c3e4abc41869c",
+  "config": {
+    "name": "05_checks",
+    "kind": "checks",
+    "description": "Threats to the separation results: recording length as a confounder, long closures without an annotated counterpart, single features against the fusion, and warnings outside the index. Run 05_compare_fusers first.",
+    "dataset": "baseline",
+    "truth": "staged scenario labels; annotated long closures of the v2 files",
+    "output": "thesis/generated/05/checks",
+    "compare": "thesis/generated/05/compare",
+    "step_s": 1.0,
+    "equal_length_s": 10
+  },
+  "repository_commit": "d658757218cff6ba62e2160848ad4bdf7819180a",
+  "source_clean": true,
+  "baseline_commit": "a6aeaa8",
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.9"
+  },
+  "summary": {
+    "systems": 18,
+    "removed_closures": 53
+  }
+}

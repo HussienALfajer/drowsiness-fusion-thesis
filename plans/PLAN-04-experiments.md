@@ -29,10 +29,10 @@ the cache and stores tidy results.
 
 ## Definition of Done
 
-- [ ] A full sweep of the four configs runs from cache in under 30 min.
-- [ ] Re-running a finished experiment is a no-op; changing the config
+- [x] A full sweep of the four configs runs from cache in under 30 min.
+- [x] Re-running a finished experiment is a no-op; changing the config
       invalidates only affected runs.
-- [ ] Tests: generator counts (63 subsets, Dirichlet sums to 1, seeding),
+- [x] Tests: generator counts (63 subsets, Dirichlet sums to 1, seeding),
       Sobol on an analytic function (Ishigami) within tolerance.
 
 ## Verification

@@ -1,0 +1,82 @@
+\chapter{Einleitung}
+\label{ch:einleitung}
+
+\section{Motivation}
+
+Wer müde ist, reagiert langsamer und übersieht mehr. Im Straßenverkehr hat das
+schwere Folgen: \textcite{tefft2012} untersucht für die Vereinigten Staaten,
+welcher Anteil der Verkehrsunfälle auf schläfrige Fahrende zurückgeht, und
+\textcite{sahayadhas2012} nennen Schläfrigkeit am Steuer eine wesentliche
+Ursache von Unfällen mit Verletzten und Toten. Dasselbe Problem stellt sich
+überall, wo Menschen lange und gleichförmig aufmerksam sein müssen, etwa bei
+der Überwachung von Anlagen.
+
+Müdigkeit lässt sich im Labor mit Hirnstrommessung oder Reaktionstests
+erfassen. Im Alltag sind solche Verfahren zu aufwendig. Eine Kamera misst
+dagegen berührungslos und ist in vielen Geräten schon vorhanden. Sie sieht
+allerdings nicht die Müdigkeit selbst, sondern nur Zeichen, die sie begleiten:
+längere Lidschlüsse, Gähnen, einen sinkenden Kopf. Jedes dieser Zeichen hat
+auch andere Ursachen. Wer lacht, kneift die Augen zusammen; wer liest, senkt den
+Kopf; trockene Luft lässt häufiger blinzeln.
+
+Naheliegend ist deshalb, mehrere Zeichen gemeinsam auszuwerten. Offen ist, wie
+das am besten geschieht: Welche Merkmale tragen etwas bei? Wie viel Gewicht
+bekommt jedes? Über welche Zeit wird gemessen? Und nach welcher Regel wird aus
+sechs Werten eine einzige Zahl? Diese Entscheidungen fallen in der Praxis oft
+nach Erfahrung. Diese Arbeit untersucht ihre Folgen systematisch.
+
+\section{Ausgangslage und Fragestellungen}
+
+Grundlage ist ein vorhandener Prototyp. Er erkennt das Gesicht im Kamerabild,
+misst daraus sechs Merkmale und bildet als einziges Verfahren ein gewichtetes
+Mittel, dessen Gewichte und Grenzwerte aus der Literatur und aus
+Entwurfsentscheidungen stammen. Die Bildverarbeitung ist nicht Gegenstand dieser
+Arbeit und bleibt unverändert. Untersucht wird, was nach der Messung geschieht.
+Dazu dienen vier Forschungsfragen (\emph{research questions}, RQ):
+
+\begin{description}[style=nextline, leftmargin=1.2cm]
+  \item[RQ1] Welche kamerabasierten Merkmale eignen sich für einen gemeinsamen
+    Index?
+  \item[RQ2] Wie lassen sich diese Merkmale kombinieren und gewichten?
+  \item[RQ3] Wie wirken sich Merkmalskombination, Gewichtung und zeitliche
+    Analysefenster auf das Verhalten des Index aus?
+  \item[RQ4] Wie unterscheiden sich die Fusionsansätze in Stabilität,
+    Empfindlichkeit und Robustheit?
+\end{description}
+
+\section{Beitrag und Abgrenzung}
+
+Die Arbeit liefert
+\begin{itemize}
+  \item eine gemessene Überprüfung der Merkmale und Berechnungen des
+    Ausgangssystems,
+  \item sechs Fusionsverfahren hinter einer gemeinsamen Schnittstelle, die bei
+    der Auswertung gespeicherter Aufnahmen und in der laufenden Messung
+    denselben Programmcode verwenden,
+  \item eine Untersuchung aller Merkmalskombinationen sowie der Gewichte,
+    Fenster und Glättungen, einschließlich einer globalen
+    Sensitivitätsanalyse,
+  \item einen statistischen Vergleich der Verfahren mit einer
+    Störungssimulation,
+  \item ein Programm mit Weboberfläche und ein Studienprotokoll für die
+    Prüfung mit echten Müdigkeitsangaben.
+\end{itemize}
+
+Nicht Gegenstand ist der Nachweis, dass der Index Müdigkeit erkennt. Dafür
+fehlen die Daten: Alle Aufnahmen zeigen dieselbe Person, und sie hat die
+Müdigkeit gespielt. Aus den Ergebnissen folgt deshalb, wie sich die Verfahren
+unter bekannten Bedingungen verhalten, nicht wie gut sie bei müden Menschen
+arbeiten. Der Index ist kein Medizinprodukt und erlaubt keine Aussage über
+Gesundheit oder Fahrtüchtigkeit.
+
+\section{Aufbau der Arbeit}
+
+\Cref{ch:grundlagen} stellt die physiologischen Grundlagen, die Merkmale und
+die Fusionsmethoden vor. \Cref{ch:merkmale} beschreibt das Ausgangssystem und
+prüft seine Merkmale (RQ1). \Cref{ch:fusion} entwickelt die Fusionsverfahren
+(RQ2). \Cref{ch:methodik} legt Daten, Maße und Tests fest,
+\cref{ch:ergebnisse} berichtet die Ergebnisse zu RQ3 und RQ4.
+\Cref{ch:diskussion} ordnet sie ein und nennt die Grenzen, \cref{ch:fazit}
+beantwortet die Fragestellungen und gibt einen Ausblick. Der Anhang enthält die
+vollständigen Tabellen, die Konfigurationen der Versuche, Ansichten der
+Oberfläche und das Studienprotokoll.
