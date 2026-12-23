@@ -88,6 +88,7 @@ def heatmap(matrix: pd.DataFrame, out: Path, stem: str, title: str, vmin: float,
             cmap=DIVERGING, fmt: str = "{:.2f}", cbar_label: str = "") -> list[Path]:
     apply_style()
     n_rows, n_cols = matrix.shape
+    size = 6 if n_rows > 8 else 8
     fig, ax = plt.subplots(figsize=(TEXT_WIDTH_IN, min(0.34 * n_rows + 1.8, 8.0)))
     data = matrix.to_numpy(float)
     masked = np.ma.masked_invalid(data)
@@ -106,10 +107,10 @@ def heatmap(matrix: pd.DataFrame, out: Path, stem: str, title: str, vmin: float,
             if np.isfinite(v):
                 frac = (v - vmin) / span
                 dark = frac < 0.2 or frac > 0.8 if cmap is DIVERGING else frac > 0.6
-                ax.text(j, i, fmt.format(v), ha="center", va="center", fontsize=6,
+                ax.text(j, i, fmt.format(v), ha="center", va="center", fontsize=size,
                         color="#ffffff" if dark else INK)
             else:
-                ax.text(j, i, "–", ha="center", va="center", fontsize=6, color=MUTED)
+                ax.text(j, i, "–", ha="center", va="center", fontsize=size, color=MUTED)
     cbar = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02)
     cbar.outline.set_visible(False)
     cbar.ax.tick_params(labelsize=7, length=0)

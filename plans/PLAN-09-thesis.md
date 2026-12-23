@@ -48,9 +48,9 @@ et al. (UTA-RLDD, 2019), Massoz et al. (DROZY, 2016) — confirm each.
 
 ## Definition of Done
 
-- [ ] `latexmk` builds without errors or undefined references.
-- [ ] Every number in the text is from `thesis/generated/` (no hand-typed
+- [x] `latexmk` builds without errors or undefined references.
+- [x] Every number in the text is from `thesis/generated/` (no hand-typed
       results); a check script greps for digits in prose outside macros.
-- [ ] Every bib entry verified.
+- [x] Every bib entry verified.
 
 Commit: `PLAN-09: thesis text, figures and verified bibliography`

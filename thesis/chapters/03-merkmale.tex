@@ -1,0 +1,241 @@
+\chapter{Ausgangssystem und Merkmalsanalyse}
+\label{ch:merkmale}
+
+Dieses Kapitel beschreibt, was der vorhandene Prototyp misst, und prüft seine
+Merkmale und Berechnungen an den Aufnahmen. Die Daten selbst stellt
+\cref{sec:daten} vor.
+
+\section{Verarbeitungskette}
+
+\Cref{fig:kette} zeigt den Weg vom Bild zum Index. Der Prototyp verarbeitet jedes
+Bild einzeln und führt die Zeit anhand von Zeitstempeln, nicht anhand der
+Bildnummer. Er lag zu Beginn dieser Arbeit in Version~\lit{2.0} vor und entstand
+als Machbarkeitsstudie im Rahmen der Ausbildung \textit{[Urheberschaft des
+Prototyps angeben]}. Übernommen sind Bildverarbeitung, Ereigniserkennung,
+Kalibrierung und der ursprüngliche Index. Eigener Beitrag dieser Arbeit sind die
+Merkmale über beliebige Fenster, alle Fusionsverfahren, die Versuche und die
+Weboberfläche.
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[font=\small, >=Latex, node distance=6mm,
+    box/.style={draw=black!55, rounded corners=2pt, align=center, minimum height=12mm, inner sep=5pt},
+    new/.style={box, very thick, draw=black}]
+    \node[box] (bild) {Kamerabild};
+    \node[box, right=of bild] (punkte) {Gesichts-\\punkte};
+    \node[box, right=of punkte] (signal) {EAR, MAR,\\Kopfwinkel};
+    \node[box, right=of signal] (ereignis) {Ereignisse,\\Augenzustand};
+    \node[new, below=10mm of ereignis] (merkmal) {Merkmale\\in Fenstern};
+    \node[new, left=of merkmal] (fusion) {Fusion};
+    \node[new, left=of fusion] (index) {Index\\$0$ bis $100$};
+    \node[new, left=of index] (stufe) {Stufe};
+    \draw[->] (bild) -- (punkte); \draw[->] (punkte) -- (signal); \draw[->] (signal) -- (ereignis);
+    \draw[->] (ereignis) -- (merkmal); \draw[->] (merkmal) -- (fusion); \draw[->] (fusion) -- (index);
+    \draw[->] (index) -- (stufe);
+  \end{tikzpicture}
+  \caption[Verarbeitungskette vom Kamerabild zum Index]{Verarbeitungskette. Dünn umrandet: unverändert übernommene
+  Bildverarbeitung. Dick umrandet: Gegenstand dieser Arbeit.}
+  \label{fig:kette}
+\end{figure}
+
+\paragraph{Kalibrierung.} Jede Messung beginnt mit einer geführten
+Kalibrierung. Die Person blickt zunächst auf den Bildschirm und blinzelt normal,
+schließt dann entspannt den Mund und öffnet ihn anschließend weit. Daraus
+bestimmt der Prototyp die Schwellen für geschlossene Augen und für Gähnen sowie
+die neutrale Kopfhaltung. Schlägt ein Teil fehl, gelten feste Vorgabewerte.
+
+\paragraph{Ereignisse.} Unterschreitet die \gls{ear} die persönliche Schwelle,
+gilt das Auge als geschlossen. Eine Schließung bis \lit{500}~ms zählt als
+Blinzeln, eine längere als langer Lidschluss. Dauert sie bereits
+\lit{1000}~ms an, schaltet das System sofort auf die höchste Stufe, unabhängig
+vom Index. Ein Gähnen ist eine weite Mundöffnung von mindestens
+\lit{1,2}~s, ein Kopfnicken eine Absenkung um mehr als \lit{15}~Grad für
+mindestens \lit{2}~s. Alle Dauern sind Vorgaben des Prototyps.
+
+\section{Merkmale und Index des Ausgangssystems}
+\label{sec:ausgangsindex}
+
+Aus den Ereignissen entstehen sechs Merkmale, jedes über ein eigenes gleitendes
+Zeitfenster (\cref{tab:merkmale}).
+
+\begin{table}[htb]
+  \centering
+  \caption[Merkmale, Fenster, Anker und Gewichte des Ausgangssystems]{Merkmale des Ausgangssystems. Beim ersten Anker ist der
+  Teilwert null (unauffällig), beim zweiten eins (stark auffällig). Das Kürzel bezeichnet das Merkmal in späteren Tabellen.}
+  \label{tab:merkmale}
+  \input{generated/09/features}
+\end{table}
+
+Ein Merkmalswert $x_i$ wird zwischen zwei Ankern $a_i$ und $b_i$ linear in einen
+Teilwert übersetzt und begrenzt:
+\begin{equation}
+  s_i = \min\!\left(1,\ \max\!\left(0,\ \frac{x_i-a_i}{b_i-a_i}\right)\right).
+  \label{eq:teilwert}
+\end{equation}
+Der Index ist das gewichtete Mittel über die Menge $V$ der gerade verfügbaren
+Merkmale:
+\begin{equation}
+  I = 100\cdot\frac{\sum_{i\in V} w_i s_i}{\sum_{i\in V} w_i}.
+  \label{eq:linear}
+\end{equation}
+
+Ein Merkmal ist nur verfügbar, wenn mindestens \Z{SetCoverage}~Prozent seines
+bisher beobachteten Fensters gültige Messungen enthalten. Blinzeldauer und
+Blinzelrate setzen zusätzlich \Z{SetMinBlinks}~Lidschläge voraus. Einen Index
+gibt es erst nach \Z{SetWarmup}~s gültiger Messung und nur, wenn mindestens
+\Z{SetWeightShare}~Prozent des Gesamtgewichts verfügbar sind.
+
+Ab \Z{SetYellow}~Punkten zeigt das System Gelb (\enquote{leicht müde}), ab
+\Z{SetRed} Rot (\enquote{deutlich müde}). Damit die Anzeige nicht flackert,
+sinkt die Stufe erst, wenn der Index \Z{SetHysteresis}~Punkte unter der Grenze
+liegt. Die Gewichte und Anker sind Setzungen des Prototyps und wurden nicht an
+Daten angepasst. Aus der Literatur stammt der obere Anker von PERCLOS; der
+untere ist seine Hälfte. Die Anker der Blinzeldauer orientieren sich an
+\textcite{schleicher2008}. Die übrigen Anker und alle Gewichte sind
+Entwurfsentscheidungen: Zählbare Ereignisse beginnen bei null, und PERCLOS wiegt
+am meisten, weil es am besten untersucht ist.
+
+\section{Analyse der Merkmale}
+
+Untersucht werden die sechs Merkmale und zehn Ergänzungen wie der Median der
+Blinzeldauer oder die Streuung der Kopfwinkel. Grundlage sind \Z{DataSamples}
+Messpunkte im Abstand einer Sekunde. Weil benachbarte Punkte stark
+zusammenhängen, stammen alle Intervalle aus einem Block-Bootstrap
+(\cref{sec:statistik}).
+
+\subsection{Verfügbarkeit}
+
+PERCLOS, lange Lidschlüsse, Gähnen und Kopfnicken stehen in
+\Z{AvailPerclos}~Prozent der Zeit zur Verfügung, Blinzeldauer und Blinzelrate
+nur in \Z{AvailBlinkDuration}~Prozent (\cref{fig:verfuegbarkeit}). Diese beiden
+fehlen vor allem dort, wo selten oder sehr langsam geblinzelt wird. In der
+Aufnahme mit langsamen Lidschlägen sind sie nie verfügbar, denn das
+Ausgangssystem zählt fast alle diese Lidschläge als lange Lidschlüsse. Ausgerechnet
+bei starker Verlangsamung fällt das Merkmal Blinzeldauer also aus.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.78\linewidth]{02/availability_core}
+  \caption{Anteil der Zeit, in der die Merkmale verfügbar sind, je Szenario.}
+  \label{fig:verfuegbarkeit}
+\end{figure}
+
+\subsection{Redundanz}
+
+Drei der sechs Merkmale stammen aus der Augenöffnung und tragen zusammen
+\Z{WeightEyes}~Prozent des Gewichts. Die Befürchtung liegt nahe, dass sie
+dasselbe dreifach zählen. Die Daten bestätigen das nur zum Teil
+(\cref{fig:korrelation}). PERCLOS hängt mittelstark mit den langen Lidschlüssen
+zusammen ($\rho=$~\Z{RhoPerclosLongClosure}
+\KI{RhoPerclosLongClosureLo}{RhoPerclosLongClosureHi}), aber kaum mit der
+Blinzeldauer (\Z{RhoPerclosBlinkDuration}
+\KI{RhoPerclosBlinkDurationLo}{RhoPerclosBlinkDurationHi}). Aus den
+Korrelationen ergeben sich rechnerisch \Z{RevFiveEffectiveFeatures} statt drei
+unabhängige Merkmale. Eine geringe Rangkorrelation schließt aber nicht aus, dass
+zwei Merkmale dieselbe Zeit zählen: PERCLOS misst einen Anteil, das andere
+Merkmal eine Anzahl. Die gemeinsam gezählte Zeit wird deshalb in R3 gesondert
+geprüft (\cref{sec:pruefung}).
+
+Am stärksten ist der Zusammenhang zwischen langen Lidschlüssen und Blinzelrate.
+Er ist negativ (\Z{RhoLongClosureBlinkRate}
+\KI{RhoLongClosureBlinkRateLo}{RhoLongClosureBlinkRateHi}): Wer die Augen lange
+geschlossen hält, blinzelt in dieser Zeit nicht. Der Index wertet aber eine
+\emph{hohe} Blinzelrate als Zeichen von Müdigkeit. In den vorliegenden Aufnahmen
+arbeiten die beiden Merkmale damit gegeneinander. Lange Lidschlüsse und Gähnen
+treten häufig gemeinsam auf (\Z{RhoLongClosureYawn}
+\KI{RhoLongClosureYawnLo}{RhoLongClosureYawnHi}), auch weil beim Gähnen die
+Augen zugekniffen werden.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.85\linewidth]{02/corr_core}
+  \caption{Rangkorrelation nach Spearman zwischen den sechs Merkmalen.}
+  \label{fig:korrelation}
+\end{figure}
+
+\subsection{Unterscheidung der Szenarien}
+
+\Cref{fig:effekte} zeigt, wie stark sich die Merkmale in den gestellten
+Szenarien von den wachen Aufnahmen unterscheiden. Die Effektstärke ist Cliffs
+$\delta$, das von $-1$ bis $1$ reicht und bei gleicher Verteilung null ist. In
+der Aufnahme mit allen Müdigkeitszeichen liegen lange Lidschlüsse
+(\Z{DeltaCombinedLongClosure}
+\KI{DeltaCombinedLongClosureLo}{DeltaCombinedLongClosureHi}) und Gähnen
+(\Z{DeltaCombinedYawn} \KI{DeltaCombinedYawnLo}{DeltaCombinedYawnHi}) deutlich
+höher als im wachen Zustand. Die Blinzelrate liegt dagegen niedriger
+(\Z{DeltaCombinedBlinkRate}
+\KI{DeltaCombinedBlinkRateLo}{DeltaCombinedBlinkRateHi}). Nur in der Aufnahme
+mit absichtlich häufigem Blinzeln ist sie erhöht.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.85\linewidth]{02/effect_sizes}
+  \caption[Effektstärken der Merkmale je Szenario]{Effektstärken (Cliffs $\delta$ mit Konfidenzintervall) gegenüber den wachen Aufnahmen. Es handelt sich um
+  gestellte Szenarien einer Person.}
+  \label{fig:effekte}
+\end{figure}
+
+\subsection{Verzögerung}
+
+Bei \Z{LagPerclosAbove} von \Z{LagPerclosEvents} annotierten langen Lidschlüssen
+lag PERCLOS schon vorher über seinem unteren Anker. In den übrigen
+\Z{LagPerclosCrossed} Fällen überschreitet es ihn im Median nach
+\Z{LagPerclos}~s. Gähnen wird erst gezählt, wenn der Mund
+wieder geschlossen ist, daher vergehen hier \Z{LagYawn}~s ab Beginn, beim
+Kopfnicken \Z{LagHeadDrop}~s. Diese beiden Werte beruhen auf nur
+\Z{LagYawnCrossed} und \Z{LagHeadDropCrossed} auswertbaren Ereignissen. Alle drei
+sind deshalb bloße Anhaltspunkte.
+
+\section{Überprüfung der Berechnungen}
+\label{sec:pruefung}
+
+Vor der Fusion wurden sechs mögliche Schwächen der Berechnung geprüft. Die
+Entscheidungsregel stand jeweils vorher fest.
+
+\begin{description}[style=nextline, leftmargin=1.2cm]
+  \item[R1 Schätzung der Blinzelrate: unbedeutend.] Der Prototyp rechnet die Rate
+    auf eine Minute hoch, solange noch keine volle Minute vorliegt. Der Teilwert
+    weicht dadurch um höchstens \Z{RevRateSubScoreMax} ab.
+  \item[R2 Fenster länger als die Aufnahme: bestätigt.] Gähnen und Kopfnicken
+    werden über \Z{SpanYawn}~s gezählt, die auswertbaren Abschnitte dauern aber
+    nur \Z{RevSegmentLo} bis \Z{RevSegmentHi}~s. Im Mittel sind
+    \Z{RevYawnObserved}~Prozent des Fensters beobachtet. Der Anker bezieht sich
+    auf das volle Fenster, sodass die Merkmale zu Beginn einer Messung zu
+    niedrig ausfallen.
+  \item[R3 Doppelte Zählung geschlossener Zeit: bestätigt.] In den
+    \Z{RevSharedRecordings} Aufnahmen mit langen Lidschlüssen liegen
+    \Z{RevSharedClosed}~Prozent der von PERCLOS gezählten geschlossenen Zeit
+    innerhalb dieser Lidschlüsse. Dieselbe Zeit geht also in zwei Merkmale ein.
+  \item[R4 Falsche lange Lidschlüsse: bestätigt.] In \Z{RevFourRecordingsWithFalse}
+    von \Z{RevFourRecordingsVTwo} Aufnahmen mit Ereignisannotation meldet das
+    System insgesamt \Z{RevFourFalseLongClosuresTotal} lange Lidschlüsse, denen
+    keine Annotation entspricht, vor allem beim Gähnen und bei Blickbewegungen. In der
+    Gähnsequenz sind es allein \Z{RevFourFocusFalse}.
+  \item[R5 Redundanz der Augenmerkmale: nicht bestätigt.] Die mittlere
+    Korrelation der drei Augenmerkmale ist mit \Z{RevFiveMeanRho} gering.
+  \item[R6 Anker passen nicht zur Person: bestätigt.] Schon in den wachen
+    Aufnahmen liegen fünf der sechs Merkmale oft über dem unteren Anker, die
+    Blinzelrate in \Z{RevSixBlinkRateShareAboveNormal}~Prozent der Messpunkte,
+    PERCLOS in \Z{RevSixPerclosShareAboveNormal}~Prozent. PERCLOS erreicht sogar in
+    \Z{RevSixPerclosShareAtSevere}~Prozent der wachen Zeit den oberen Anker.
+\end{description}
+
+\section{Antwort auf RQ1}
+\label{sec:rq1}
+
+Lange Lidschlüsse und Gähnen heben sich in den vorliegenden Aufnahmen am
+deutlichsten ab und sind fast immer verfügbar. Bei den langen Lidschlüssen ist
+das nur zum Teil ein Verdienst des Merkmals: In \Z{ChkStagedOnlyFalse} der
+\Z{DataStaged} gestellten Aufnahmen ist kein einziger langer Lidschluss
+annotiert, und trotzdem meldet das System welche. Das Merkmal schlägt dort also
+auf Gähnen und schnelles Blinzeln an. \Cref{sec:gegenprobe} zeigt, was ohne diese
+Fehler übrig bleibt. PERCLOS ist in der Literatur am besten abgesichert, trägt hier neben den langen
+Lidschlüssen aber wenig Neues bei und ist bei dieser Person schon im wachen
+Zustand erhöht. Die Blinzeldauer ergänzt die anderen Merkmale, fehlt aber oft.
+Zum Kopfnicken lässt sich wegen nur \Z{DataEventsHeadDrop} annotierter
+Ereignisse kaum etwas sagen. Die Blinzelrate ist das schwächste Merkmal, weil
+sie bei langen Lidschlüssen sinkt statt steigt.
+
+Für die Fusion folgen daraus drei Anforderungen: Sie soll mit fehlenden
+Merkmalen umgehen, gemeinsame Information nicht doppelt zählen und sich auf das
+wache Verhalten der Person beziehen können.

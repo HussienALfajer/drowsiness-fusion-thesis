@@ -1,0 +1,383 @@
+\chapter{Ergebnisse}
+\label{ch:ergebnisse}
+
+Alle Werte beziehen sich auf gestellte Müdigkeit einer Person. Die Abschnitte
+\ref{sec:kombinationen} bis \ref{sec:sensitivitaet} vergleichen Einstellungen auf
+denselben Aufnahmen und beantworten RQ3. Ab \cref{sec:trennung} folgt der
+Vergleich der Verfahren mit geschachtelter Auswahl zu RQ4. Wie weit die Werte
+von der Länge der Aufnahmen und von Erkennungsfehlern abhängen, zeigt
+\cref{sec:gegenprobe}.
+
+\section{Merkmalskombinationen}
+\label{sec:kombinationen}
+
+Mit allen sechs Merkmalen erreicht das gewichtete Mittel eine \gls{auc} von
+\Z{SubsetFullAuc}. Damit steht es unter \Z{SubsetComparable} vergleichbaren
+Kombinationen auf Rang \Z{SubsetFullRank}. Vergleichbar heißt, dass die
+Kombination für ebenso viele Aufnahmen einen Index liefert. Die beste besteht
+aus vier Merkmalen (\Z{SubsetBestFeatures}) und erreicht \Z{SubsetBestAuc}
+(\cref{fig:kombinationen}, \cref{tab:kombinationen}). Mehr Merkmale führen also
+nicht zwangsläufig zu einem besseren Index. \Cref{fig:verteilung} im Anhang zeigt
+die Verteilung der Merkmale je Szenario.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=\linewidth]{04/subsets/subset_ranking}
+  \caption[Merkmalskombinationen]{Merkmalskombinationen des gewichteten Mittels. Dunkler Punkt: Merkmal enthalten; rot: alle sechs Merkmale.}
+  \label{fig:kombinationen}
+\end{figure}
+
+\Cref{tab:beitrag} zeigt, woran das liegt. Den größten Beitrag leisten lange
+Lidschlüsse (\Z{ShapleyLongClosure}) und Gähnen (\Z{ShapleyYawn}). Die
+Blinzelrate verschlechtert die Trennung (\Z{ShapleyBlinkRate}), wie es ihr
+negativer Zusammenhang mit langen Lidschlüssen in \cref{ch:merkmale} erwarten
+lässt. PERCLOS trägt im Mittel über alle Kombinationen fast nichts bei. Lässt
+man es aus dem vollständigen Satz weg, steigt die \gls{auc} sogar um
+\Z{LooPerclosAuc}. Lange Lidschlüsse erreichen allein bereits \Z{PathOne}, mehr als
+alle sechs Merkmale zusammen; mit Gähnen sind es \Z{PathTwo}.
+
+\begin{table}[htb]
+  \centering
+  \caption[Beitrag der Merkmale zur Trennung]{Beitrag der Merkmale zur Trennung (gewichtetes Mittel): Shapley-Wert der AUC, Änderung beim
+  Weglassen aus dem vollständigen Satz und Rangkorrelation zwischen Gewicht und AUC über zufällige Gewichtungen.}
+  \label{tab:beitrag}
+  \input{generated/09/contribution}
+\end{table}
+
+Der geringe Beitrag von PERCLOS widerspricht nicht der Literatur. Drei mögliche
+Gründe liegen in diesen Daten; einzeln geprüft wurden sie nicht: Ein großer Teil
+der von PERCLOS gezählten Zeit liegt in langen Lidschlüssen, PERCLOS liegt bei
+dieser Person schon wach häufig über dem Anker, und die gestellten Szenarien
+bestehen gerade aus deutlich gespielten langen Lidschlüssen.
+
+Die Rangfolge der Kombinationen hängt wenig von der Regel ab. Zwischen je zwei
+Regeln liegt die Rangkorrelation bei \Z{SubsetConsistencyLo} bis
+\Z{SubsetConsistencyHi}. Was eine gute Merkmalsauswahl ist, gilt also für alle
+Regeln weitgehend gemeinsam.
+
+\section{Gewichtung}
+
+Verändert man ein einzelnes Gewicht um \Z{CfgWeightChange}~Prozent, bewegt sich
+die \gls{auc} um höchstens \Z{WeightOatAucMax} und der Index wacher Aufnahmen um
+höchstens \Z{WeightOatAlertMax}~Punkte. Auf solche Änderungen reagiert der
+Index also wenig. Zufällige Gewichtungen
+dagegen erreichen zwischen \Z{WeightRandomAucLo} und \Z{WeightRandomAucHi}
+(mittlere \lit{95}~Prozent, \cref{fig:gewichte}) und weichen im Median um
+\Z{WeightRandomMae}~Punkte vom Index des Ausgangssystems ab.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=\linewidth]{04/weights/weight_distribution}
+  \caption[Verteilung der Kennwerte über zufällige Gewichtungen]{Kennwerte von \Z{WeightRandomN} zufälligen Gewichtungen und Lage der festen Gewichtungen.}
+  \label{fig:gewichte}
+\end{figure}
+
+Die Literaturgewichte sind besser als \Z{WeightLiteraturePercentile}~Prozent der
+zufälligen, gleiche Gewichte als \Z{WeightEqualPercentile}~Prozent. Zwischen
+beiden besteht praktisch kein Unterschied (\cref{tab:gewichte}). Die sorgfältig
+begründeten Gewichte des Ausgangssystems bringen für die Trennung also keinen
+Vorteil. Das passt zur Beobachtung von \textcite{dawes1979}, dass gleiche
+Gewichte oft genügen. Am besten schneiden die Gewichte aus der ersten
+Hauptkomponente ab (\Z{WeightPcaAuc}). Sie wurden hier allerdings an denselben
+Aufnahmen bestimmt, auf denen sie bewertet werden.
+
+\begin{table}[htb]
+  \centering
+  \caption[Feste und datenbasierte Gewichtungen]{Feste und datenbasierte Gewichtungen des gewichteten Mittels. Wechsel und Variation je Minute.}
+  \label{tab:gewichte}
+  \footnotesize
+  \input{generated/09/weights}
+\end{table}
+
+\section{Zeitfenster, Glättung und Normierung}
+
+\paragraph{Fenster.} Über \Z{WindowGridN} Kombinationen von Fensterlängen liegt
+die \gls{auc} zwischen \Z{WindowGridAucLo} und \Z{WindowGridAucHi}
+(\cref{fig:fenster}). Am besten sind kurze Fenster für PERCLOS und Blinzeln
+(\Z{WindowBestPerclos}~s) zusammen mit langen für Ereignisse
+(\Z{WindowBestEvent}~s) und \Z{WindowBestScaling} Ankern. Kürzere Fenster machen
+den Index zugleich unruhiger (\cref{tab:fenster}, \cref{fig:verlauf}). Die langen Ereignisfenster
+sind in keiner Aufnahme vollständig gefüllt. Ihr Vorteil besteht darin, dass sie
+kein Ereignis vergessen.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=\linewidth]{04/windows/window_heatmaps}
+  \caption{Trennung in Abhängigkeit von den Fensterlängen.}
+  \label{fig:fenster}
+\end{figure}
+
+\paragraph{Glättung.} Ein \gls{ema} mit $T=5$~s senkt die Variation von
+\Z{WindowBaseVariation} auf \Z{WindowEmaFiveVariation}~Punkte je Minute, und die
+\gls{auc} fällt kaum (\Z{WindowEmaFiveAuc}). Bei $T=30$~s sinkt sie auf
+\Z{WindowEmaThreeZeroAuc}. Weil die Merkmale selbst schon über Fenster gemittelt
+sind, bringt starke Glättung nur zusätzliche Trägheit.
+
+\paragraph{Hysterese.} Ohne Hysterese wechselt die Stufe
+\Z{WindowHysteresisZeroFlips}-mal je Minute, mit der Vorgabe von
+\Z{SetHysteresis}~Punkten \Z{WindowBaseFlips}-mal. Eine größere Hysterese bringt
+wenig zusätzliche Ruhe, verlängert aber die Zeit in Gelb.
+
+\paragraph{Normierung.} Der Bezug auf das wache Verhalten der Person wirkt
+deutlich. Mit z-Werten steigt die \gls{auc} auf \Z{NormZscoreAuc}, und der Anteil
+wacher Zeit in Gelb oder Rot fällt von \Z{NormAnchorsYellow} auf
+\Z{NormZscoreYellow}~Prozent. Gleichzeitig sinkt der Index insgesamt: Müde
+Aufnahmen liegen im Mittel nur noch bei \Z{NormZscoreStaged}~Punkten, also unter
+der Gelbgrenze. Der Rückgang der Fehlalarme ist deshalb zum großen Teil eine
+Verschiebung der Skala und kein Beleg für bessere Erkennung. Dafür spricht nur
+der Anstieg der \gls{auc}. Die Grenzen müssten zu dieser Normierung neu bestimmt
+werden.
+
+\paragraph{Aufwärmzeit.} Mit der Vorgabe von \Z{SetWarmup}~s hat das System nur
+in \Z{WarmupThreeZeroShare}~Prozent der Zeit einen Index. Bei zehn Sekunden sind
+es \Z{WarmupOneZeroShare}~Prozent, bei etwas geringerer Trennung
+(\Z{WarmupOneZeroAuc} statt \Z{WarmupThreeZeroAuc}).
+
+\begin{table}[htb]
+  \centering
+  \caption[Zeitfenster, Glättung, Hysterese, Normierung und Aufwärmzeit]{Zeitfenster, Glättung, Hysterese, Normierung und Aufwärmzeit für das gewichtete Mittel. Spalten
+  \emph{wach} und \emph{müde}: mittlerer Index; Wechsel und Variation je Minute.}
+  \label{tab:fenster}
+  \footnotesize
+  \input{generated/09/windows}
+\end{table}
+
+\section{Globale Sensitivität}
+\label{sec:sensitivitaet}
+
+Verändert man alle \Z{SobolInputs} Größen gleichzeitig, schwankt die \gls{auc}
+zwischen \Z{SobolSeparationAucRangeLo} und \Z{SobolSeparationAucRangeHi}. Welche
+Größe am wichtigsten ist, hängt vom betrachteten Ergebnis ab (\cref{fig:sobol},
+\cref{tab:sobol}; Vorauswahl in \cref{fig:morris}):
+
+\begin{itemize}
+  \item Die Höhe des Index \emph{wacher} Aufnahmen bestimmt vor allem das Fenster
+    für lange Lidschlüsse (Gesamteffekt \Z{SobolAlertIndexFirstTotal}). Fenster
+    und Glättung erklären dort \Z{SobolAlertIndexTimeMain} der Streuung, die
+    Gewichte \Z{SobolAlertIndexWeightsMain}.
+  \item Den \emph{Abstand} zwischen müde und wach bestimmt vor allem das Gewicht
+    der langen Lidschlüsse (\Z{SobolContrastFirstTotal}).
+  \item Für die \emph{Trennung} zählen das Gewicht von PERCLOS
+    (\Z{SobolSeparationAucFirstTotal}) und das der langen Lidschlüsse
+    (\Z{SobolSeparationAucSecondTotal}) am meisten. Die Gewichte erklären hier
+    \Z{SobolSeparationAucWeightsMain} der Streuung, Fenster und Glättung
+    \Z{SobolSeparationAucTimeMain}.
+\end{itemize}
+
+Die Haupteffekte erklären zusammen \Z{SobolSeparationAucSumMain} bis
+\Z{SobolContrastSumMain} der Streuung. Wechselwirkungen spielen also eine
+geringe Rolle, und man kann Fenster und Gewichte weitgehend unabhängig
+voneinander einstellen. Dass die Gewichte hier so viel erklären, eine Änderung um
+\Z{CfgWeightChange}~Prozent aber wenig bewirkt, ist kein Widerspruch: Die
+Sensitivitätsanalyse verändert sie über einen viel weiteren Bereich.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=\linewidth]{04/sensitivity/sobol}
+  \caption[Sobol-Indizes]{Sobol-Indizes: Haupteffekt und Gesamteffekt mit Konfidenzintervall.}
+  \label{fig:sobol}
+\end{figure}
+
+\section{Trennung der Verfahren}
+\label{sec:trennung}
+
+\Cref{tab:vergleich} stellt die Verfahren gegenüber. Mit Standardparametern
+liegen alle dicht beieinander: Die \gls{auc} reicht von
+\Z{CmpDecorrelatedAuc} (redundanzbereinigt) bis \Z{CmpLinearAuc} (gewichtetes
+Mittel und Bayes). Die Intervalle sind breit und überlappen stark
+(\cref{fig:vergleich}).
+
+\begin{table}[htb]
+  \centering
+  \caption[Trennung und Ruhe der Verfahren]{Trennung und Ruhe der Verfahren. \emph{Wach} und \emph{müde}: mittlerer Index; \emph{ab Gelb}: Anteil wacher Zeit in Gelb
+  oder Rot. $^{*}$: Parameter in geschachtelter Auswahl bestimmt.}
+  \label{tab:vergleich}
+  \footnotesize
+  \input{generated/05/compare/comparison}
+\end{table}
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=\linewidth]{05/compare/comparison_forest}
+  \caption[Kennwerte der Verfahren mit Konfidenzintervallen]{Kennwerte der Verfahren mit Konfidenzintervall. Leere Punkte: Standardparameter, gefüllte: ausgewählte. Gestrichelt: Zufall.}
+  \label{fig:vergleich}
+\end{figure}
+
+Durch Auswahl der Parameter verbessern sich zwei Verfahren und verschlechtern
+sich vier. Den höchsten Wert erreichen die Fuzzy-Regeln mit
+\Z{CmpFuzzyTunedAuc} \KI{CmpFuzzyTunedAucLo}{CmpFuzzyTunedAucHi}. Ihr Vorsprung
+vor dem Ausgangssystem beträgt \Z{CmpFuzzyTunedDiff}, das Intervall
+\KI{CmpFuzzyTunedDiffLo}{CmpFuzzyTunedDiffHi} schließt null aber ein. Bei keinem
+anderen Verfahren ist ein Unterschied zum Ausgangssystem nachweisbar. Der Rückgang
+bei vier Verfahren kann daran liegen, dass sich Parameter, die auf wenigen
+Aufnahmen gut aussehen, nicht verlässlich auf eine weitere übertragen. Er kann
+aber auch daher kommen, dass verschieden normierte Aufnahmen in eine gemeinsame
+Rangfolge eingehen (\cref{sec:vergleich}). Bei fünf der sechs Regeln wurde überwiegend die Kombination
+ohne PERCLOS gewählt, bei Bayes je etwa zur Hälfte eine ohne Blinzeldauer und
+eine ohne PERCLOS (\cref{tab:auswahl}).
+
+Der Friedman-Test bestätigt das Bild (\cref{tab:friedman}). Bei
+Standardparametern unterscheidet er die Verfahren in keinem Maß auf dem Niveau
+von \lit{5}~Prozent (Trennung: $p=$~\Z{FriedmanDefaultPlacementP}). Damit ist auch
+der einzige auffällige Paarvergleich nur ein Hinweis: Im Wilcoxon-Test liegt die
+Bayes-Regel vor dem redundanzbereinigten Mittel
+($p=$~\Z{WilcoxonBayesDecorrelatedP} nach Korrektur), der Nemenyi-Test findet
+dagegen kein Paar. Bei ausgewählten Parametern gibt es für die Trennung einen
+Unterschied ($p=$~\Z{FriedmanTunedPlacementP}). Nach dem Nemenyi-Test liegen die
+Fuzzy-Regeln vor Bayes und Dempster-Shafer (\cref{fig:cd}), der Wilcoxon-Test
+bestätigt nur den zweiten Abstand. In diesem Test ist auch das Ausgangssystem
+enthalten; von ihm unterscheidet sich keines der ausgewählten Verfahren.
+
+\begin{table}[htb]
+  \centering
+  \caption[Friedman-Tests]{Friedman-Tests über die Aufnahmen. KD: kritische Differenz der mittleren Ränge. Zu den Verfahren mit gewählten
+  Parametern kommt jeweils das Ausgangssystem hinzu.}
+  \label{tab:friedman}
+  \input{generated/09/friedman}
+\end{table}
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=\linewidth]{05/compare/critical_difference}
+  \caption[Mittlere Ränge und kritische Differenz]{Mittlere Ränge der Verfahren. Verbundene Verfahren unterscheiden sich nicht nachweisbar.}
+  \label{fig:cd}
+\end{figure}
+
+\paragraph{Ruhe.} Deutlicher sind die Unterschiede in der Höhe des Index. Das
+Potenzmittel zeigt in \Z{CmpPowerAlertYellow}~Prozent der wachen Zeit Gelb oder
+Rot, die Bayes-Regel in \Z{CmpBayesAlertYellow}~Prozent. Das liegt nicht an
+besserer Erkennung, sondern an der Skala: Bei Bayes liegen auch müde Aufnahmen
+im Mittel nur bei \Z{CmpBayesStagedIndex}~Punkten. Gleiche Stufengrenzen sind
+demnach nicht für jede Regel sinnvoll.
+
+\section{Gegenproben zur Trennung}
+\label{sec:gegenprobe}
+
+\begin{table}[htb]
+  \centering
+  \caption[Gegenproben zur Trennung]{Gegenproben: AUC mit allen Messpunkten, nur mit den ersten \Z{ChkHead}~Sekunden, in denen ein Index vorliegt, und ohne lange
+  Lidschlüsse, denen keine Annotation entspricht. Unten: gewichtetes Mittel mit einem einzigen Merkmal. $^{*}$: ausgewählte Parameter.}
+  \label{tab:gegenprobe}
+  \small
+  \input{generated/05/checks/checks}
+\end{table}
+
+\paragraph{Länge der Aufnahmen.} Die Dauer des auswertbaren Abschnitts trennt
+gestellte von wachen Aufnahmen mit einer \gls{auc} von \Z{ChkAucSegment}, besser als
+jedes Fusionsverfahren. Das ist eine Eigenschaft der Aufnahmen, nicht der Person.
+Zählt von jeder Aufnahme nur der Anfang, sinkt das Ausgangssystem von
+\Z{ChkLinearAuc} auf \Z{ChkLinearHead}, und auch die meisten anderen Verfahren
+verlieren (\cref{tab:gegenprobe}). Ein Teil der Trennung geht also auf die Länge
+zurück. Lange Lidschlüsse allein bleiben bei \Z{ChkOnlyLongClosureHead}.
+
+\paragraph{Falsche lange Lidschlüsse.} Entfernt man die Meldungen ohne
+annotierte Entsprechung (\Z{ChkRemovedStaged} in gestellten, \Z{ChkRemovedAlert} in
+wachen Aufnahmen), fällt das Merkmal \enquote{lange Lidschlüsse} von
+\Z{ChkOnlyLongClosureAuc} auf \Z{ChkOnlyLongClosureCorrected}. Sein Vorsprung vor den
+übrigen Merkmalen beruht demnach zum guten Teil auf Erkennungsfehlern, die beim
+Gähnen und schnellen Blinzeln entstehen. Das gewichtete Mittel ändert sich kaum
+(\Z{ChkLinearCorrected}), weil andere Merkmale den Verlust ausgleichen.
+
+\paragraph{Ein Merkmal statt sechs.} Mit \Z{ChkOnlyLongClosureAuc} liegt das
+gewichtete Mittel aus langen Lidschlüssen allein vor allen Verfahren mit
+Standardparametern und gleichauf mit dem besten ausgewählten. Ohne die falschen
+Meldungen kehrt sich das Verhältnis zum vollständigen Index um. Ein Vorteil der
+Fusion ist damit auf diesen Aufnahmen nicht belegt. Sichtbar wird höchstens, dass
+sie von Fehlern eines einzelnen Merkmals weniger abhängt.
+
+\paragraph{Warnungen neben dem Index.} Die unmittelbare Umschaltung auf Rot löst
+in \Z{ChkOverrideRecordings} der \Z{DataAlert} wachen Aufnahmen aus, insgesamt
+\Z{ChkOverrideEpisodes}-mal und in \Z{ChkOverrideShare}~Prozent der auswertbaren
+Zeit. In keiner dieser Aufnahmen ist ein langer Lidschluss annotiert, soweit
+Intervalle vorliegen. Dazu kommt es vor allem beim Blick nach unten, bei
+Kopfbewegungen und beim Lachen. Die Spalte \emph{ab Gelb} in \cref{tab:vergleich}
+enthält diese Fehlalarme nicht.
+
+\section{Stabilität und Empfindlichkeit}
+\label{sec:dynamik}
+
+\begin{table}[htb]
+  \centering
+  \caption[Stabilität und Empfindlichkeit der Verfahren]{Stabilität und Empfindlichkeit. Wechsel: Stufenwechsel je Minute; Variation: je Minute, bezogen auf die genutzte Spanne;
+  Hälften: Unterschied zwischen erster und zweiter Hälfte einer Aufnahme in Punkten; Reaktion: Anteil der Ereignisse mit Anstieg in Prozent; Latenz: Median in
+  Sekunden; Verletzungen der Monotonie in Prozent. $^{*}$: ausgewählte Parameter.}
+  \label{tab:dynamik}
+  \small
+  \input{generated/05/compare/dynamics}
+\end{table}
+
+Von \Z{CmpEventsAll} annotierten Ereignissen liegen \Z{CmpEventsScored} in einem
+Abschnitt, in dem der Index bereits berechnet wird. Auf diese reagieren das
+gewichtete Mittel und die Dempster-Shafer-Regel am häufigsten, in jeweils
+\Z{RespLinear} Fällen (\cref{tab:dynamik}). Nach einer Auswahl der Parameter sinkt
+die Reaktion meist, bei den Fuzzy-Regeln auf \Z{RespFuzzyTuned} Fälle. Das
+Verfahren mit der besten Trennung reagiert damit am seltensten. Es unterscheidet,
+ob eine \emph{Aufnahme} auffällig ist, zeigt aber selten an, dass gerade etwas
+geschieht. Bei so wenigen Ereignissen sind das Anhaltspunkte. Außerdem gilt für
+alle Verfahren dieselbe Schwelle von \Z{CfgRise}~Punkten, obwohl sie die Skala
+verschieden weit nutzen. Den Alarm bei einem langen
+Lidschluss übernimmt bei allen Verfahren ohnehin die unmittelbare Umschaltung.
+
+Alle Verfahren außer den Fuzzy-Regeln sind monoton. Bei ihnen sinkt der Index in
+\Z{CmpFuzzyViolations}~Prozent der Fälle, nachdem ein Müdigkeitszeichen
+eingefügt wurde (\cref{fig:einfuegen}). Für eine Anzeige, die nachvollziehbar sein soll, ist das ein
+Nachteil.
+
+\section{Robustheit}
+
+\Cref{tab:robustheit} fasst die Störungen zusammen. Die mittlere Abweichung liegt
+für die Standardparameter zwischen \Z{RobFuzzyMae} und \Z{RobBayesMae}~Punkten.
+Bezogen auf die genutzte Spanne unterscheiden sich die Verfahren nicht
+nachweisbar ($p=$~\Z{RobFriedmanDefaultP}, mit ausgewählten Parametern
+$p=$~\Z{RobFriedmanTunedP}).
+
+\begin{table}[htb]
+  \centering
+  \caption[Robustheit der Verfahren]{Robustheit. MAE: Abweichung vom ungestörten Index in Punkten und bezogen auf die genutzte Spanne; $\kappa$: Übereinstimmung der
+  Stufen; min.\ AUC: niedrigster Wert unter einer Störung; Ausfall: MAE bei Ausfall eines Merkmals; Pareto: siehe \cref{sec:pareto}. $^{*}$: ausgewählte Parameter.}
+  \label{tab:robustheit}
+  \small
+  \input{generated/05/robustness/robustness}
+\end{table}
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=\linewidth]{05/robustness/degradation}
+  \caption{Abweichung des Index unter zunehmender Störung.}
+  \label{fig:stoerung}
+\end{figure}
+
+Viel größer sind die Unterschiede zwischen den \emph{Störungen}
+(\cref{fig:stoerung}, \cref{tab:stoerungen}). Der Ausfall von \lit{40}~Prozent
+der Bilder verändert den Index des gewichteten Mittels um
+\Z{DistDropZeroFourMae}~Punkte, zwölf Gesichtsverluste je Minute um
+\Z{DistFaceLossOneTwoMae}. Drei fälschlich erkannte Lidschlüsse je Minute bewirken
+dagegen \Z{DistFalseClosureThreeMae}~Punkte und senken die \gls{auc} auf
+\Z{DistFalseClosureThreeAuc}, sechs bewirken \Z{DistFalseClosureSixMae}~Punkte.
+Auch eine Bildrate von \lit{10} Bildern je Sekunde stört deutlich
+(\Z{DistFpsOneZeroMae}~Punkte), weil kurze Lidschläge dann ungenau gemessen
+werden.
+
+Der Ausfall eines ganzen Merkmals trifft die Bayes-Regel am stärksten
+(\Z{RobBayesDropout}~Punkte) und die Fuzzy-Regeln am wenigsten
+(\Z{RobFuzzyDropout}, \cref{fig:ausfall}). Die Dempster-Shafer-Regel weicht mit
+\Z{RobEvidentialDropout}~Punkten am zweitstärksten ab, obwohl sie Unwissen eigens
+ausweist.
+
+\section{Mehrere Kriterien zugleich}
+\label{sec:pareto}
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=\linewidth]{05/robustness/criteria}
+  \caption[Verfahren in sechs Kriterien]{Verfahren in sechs Kriterien. Jede Achse reicht vom schlechtesten zum besten Verfahren; Abstände zwischen Achsen sind nicht
+  vergleichbar.}
+  \label{fig:kriterien}
+\end{figure}
+
+Kein Verfahren ist in allen Kriterien das beste (\cref{fig:kriterien}). Pareto-optimal in
+Trennung, Stabilität und Robustheit (\cref{fig:pareto}) sind alle Verfahren mit ausgewählten Parametern und
+zusätzlich die Dempster-Shafer-Regel in der Grundform. Das Ausgangssystem gehört
+nicht dazu: Mindestens ein anderes Verfahren ist in allen drei Zielen nicht
+schlechter und in einem besser. Die Abstände sind allerdings so klein, dass sich
+diese Einteilung mit anderen Aufnahmen ändern kann.

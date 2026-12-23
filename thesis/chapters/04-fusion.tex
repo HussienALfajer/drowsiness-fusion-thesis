@@ -1,0 +1,247 @@
+\chapter{Fusionsansätze}
+\label{ch:fusion}
+
+Dieses Kapitel beschreibt die Verfahren, die aus den Merkmalen einen Index
+bilden (RQ2). Alle verwenden denselben Aufbau, sodass sich Unterschiede in den
+Ergebnissen einer bestimmten Stufe zuordnen lassen.
+
+\section{Gemeinsamer Aufbau}
+
+Jedes Verfahren besteht aus vier austauschbaren Stufen (\cref{fig:stufen}):
+
+\begin{enumerate}
+  \item Die \emph{Normierung} übersetzt Merkmalswerte in Teilwerte
+    $s_i\in[0,1]$.
+  \item Die \emph{Regel} verbindet Teilwerte und Gewichte $w_i$ zum Index
+    $I\in[0,100]$.
+  \item Die \emph{Glättung} dämpft kurzfristige Schwankungen.
+  \item Die \emph{Stufenbildung} ordnet dem Index Grün, Gelb oder Rot zu.
+\end{enumerate}
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[font=\small, >=Latex, node distance=7mm,
+    box/.style={draw=black!70, rounded corners=2pt, align=center, minimum height=16mm, minimum width=26mm, inner sep=4pt}]
+    \node (x) {$x_i$};
+    \node[box, right=of x] (n) {Normierung\\[2pt]\footnotesize Anker, z-Wert,\\[-1pt]\footnotesize Perzentil};
+    \node[box, right=of n] (r) {Regel\\[2pt]\footnotesize sechs\\[-1pt]\footnotesize Verfahren};
+    \node[box, right=of r] (g) {Glättung\\[2pt]\footnotesize keine, EMA,\\[-1pt]\footnotesize Median};
+    \node[box, right=of g] (s) {Stufen\\[2pt]\footnotesize Grenzen,\\[-1pt]\footnotesize Hysterese};
+    \draw[->] (x) -- (n); \draw[->] (n) -- node[above] {$s_i$} (r); \draw[->] (r) -- node[above] {$I$} (g); \draw[->] (g) -- (s);
+  \end{tikzpicture}
+  \caption{Austauschbare Stufen eines Fusionsverfahrens.}
+  \label{fig:stufen}
+\end{figure}
+
+Neben dem Index gibt jedes Verfahren an, welchen Beitrag die einzelnen Merkmale
+leisten, und zwar so, dass die Beiträge zusammen den Index ergeben. Dazu kommt
+ein Maß für die Datenlage. Es ist bei den gewichteten Verfahren der Anteil des
+Gesamtgewichts, der durch gültige Messungen gedeckt ist.
+
+Die Bedingungen für einen gültigen Index aus \cref{sec:ausgangsindex} gelten für
+alle Verfahren, mit einer Ausnahme: Bei der Dempster-Shafer-Regel ersetzt eine
+Grenze für das Unwissen die Bedingung zum Gewichtsanteil. Ebenso gilt für alle die
+sofortige Umschaltung auf Rot, sobald ein Lidschluss \lit{1000}~ms andauert. Für das gewichtete Mittel stimmen Index und Stufen mit dem
+Ausgangssystem auf allen Aufnahmen überein; ein automatischer Test prüft das. In
+der laufenden Messung wird derselbe Programmcode Schritt für Schritt
+ausgeführt, der gespeicherte Aufnahmen auswertet.
+
+\section{Normierung}
+\label{sec:normierung}
+
+\paragraph{Literaturanker.} Die Vorgabe ist \cref{eq:teilwert} mit den Ankern aus
+\cref{tab:merkmale}. Sie sind für alle Menschen gleich.
+
+\paragraph{z-Wert.} Hier wird gemessen, wie weit ein Wert vom wachen Verhalten
+\emph{derselben} Person abweicht. Mit Mittelwert $\mu_i$ und Standardabweichung
+$\sigma_i$ aus wachen Aufnahmen gilt
+\begin{equation}
+  z_i=\frac{x_i-\mu_i}{\sigma_i},\qquad
+  s_i=\min\!\left(1,\max\!\left(0,\frac{z_i-1}{3-1}\right)\right).
+\end{equation}
+Eine Abweichung bis zu einer Standardabweichung bleibt also unauffällig, ab
+dreien ist der Teilwert eins. Für Merkmale, die im wachen Zustand kaum
+schwanken, wird $\sigma_i$ nach unten begrenzt (\cref{tab:parameter}).
+
+\paragraph{Perzentil.} Der Teilwert folgt aus dem Rang des Werts in der wachen
+Stichprobe. Bis zum Median ist er null, beim größten wachen Wert eins. Das ist
+unempfindlich gegen schiefe Verteilungen, unterscheidet aber jenseits des
+Maximums nicht mehr.
+
+Die beiden persönlichen Normierungen brauchen eine wache Vergleichsaufnahme. In
+allen Versuchen stammt sie aus \emph{anderen} Aufnahmen als der ausgewerteten.
+
+\section{Regeln}
+
+Im Folgenden ist $V$ die Menge der verfügbaren Merkmale und
+$\tilde w_i=w_i/\sum_{j\in V}w_j$ das auf sie umgerechnete Gewicht.
+
+\subsection{Gewichtetes Mittel}
+
+Die Regel des Ausgangssystems ist $I=100\sum_{i\in V}\tilde w_i s_i$. Sie ist
+leicht verständlich, und jeder Beitrag lässt sich direkt ablesen. Sie gleicht
+Merkmale vollständig aus: Ein einzelnes starkes Zeichen wird durch unauffällige
+verdünnt.
+
+\subsection{Potenzmittel}
+
+\begin{equation}
+  I=100\left(\sum_{i\in V}\tilde w_i\,s_i^{\,p}\right)^{1/p}
+\end{equation}
+Der Parameter $p$ stellt ein, wie sehr sich Merkmale ausgleichen. Für $p=1$
+entsteht das gewichtete Mittel, für wachsendes $p$ nähert sich die Regel dem
+größten Teilwert. Vorgabe ist $p=2$, wodurch einzelne starke Zeichen mehr
+zählen. Weil die Regel homogen ist, lassen sich die Beiträge exakt aus den
+partiellen Ableitungen bestimmen.
+
+\subsection{Redundanzbereinigtes Mittel}
+
+Hier werden die Gewichte so korrigiert, dass gemeinsame Information nicht
+mehrfach zählt. Mit der Korrelationsmatrix $C$ der Teilwerte ist
+\begin{equation}
+  w'=\max\!\left(0,\ C_\lambda^{-1}w\right),\qquad C_\lambda=(1-\lambda)\,C+\lambda E,
+\end{equation}
+wobei $E$ die Einheitsmatrix ist und $\lambda$ die Schätzung stabilisiert. Zwei
+völlig gleiche Merkmale teilen sich so das Gewicht eines einzigen. Als
+Alternative dient die erste Hauptkomponente, die die Literaturgewichte durch
+die gemeinsame Schwankungsrichtung der Daten ersetzt. $C$ wird ohne die
+ausgewertete Aufnahme geschätzt.
+
+\subsection{Fuzzy-Regeln nach Mamdani}
+
+Jeder Teilwert gehört zu den unscharfen Mengen \emph{niedrig}, \emph{mittel}
+und \emph{hoch}, deren Zugehörigkeiten sich zu eins ergänzen. Für jedes Merkmal
+gibt es drei Regeln der Form \enquote{wenn PERCLOS hoch, dann Müdigkeit hoch}.
+Der Parameter $l$ legt fest, bis zu welchem Teilwert ein Merkmal
+uneingeschränkt als niedrig gilt; \emph{hoch} beginnt spiegelbildlich bei $1-l$.
+Die Stärke einer Regel ist das Gewicht des Merkmals, bezogen auf das größte. Dazu kommen
+vier Regeln für Kombinationen, die stärker zählen als ihre Teile:
+\begin{itemize}
+  \item PERCLOS hoch und lange Lidschlüsse hoch: Müdigkeit hoch,
+  \item PERCLOS mittel und Blinzeldauer hoch: Müdigkeit hoch,
+  \item PERCLOS mittel und Kopfnicken hoch: Müdigkeit hoch,
+  \item Gähnen hoch und Blinzeldauer mittel: Müdigkeit mittel.
+\end{itemize}
+Das Und ist das Minimum, die Regeln werden mit dem Maximum zusammengeführt, und
+der Index ist der auf den Bereich von $0$ bis $100$ gestreckte Schwerpunkt der
+Ergebnismenge. Anders als die übrigen Regeln ist diese nicht monoton: Steigt
+ein Teilwert, kann der Schwerpunkt in Sonderfällen sinken. Wie oft das
+vorkommt, wird gemessen (\cref{sec:dynamik}).
+
+\subsection{Naiver Bayes}
+
+Der Index ist die Wahrscheinlichkeit für Müdigkeit, wenn die Merkmale als
+unabhängig gelten:
+\begin{equation}
+  I=\frac{100}{1+e^{-L}},\qquad
+  L=\ln\frac{\pi}{1-\pi}+\sum_{i\in V}\frac{1}{\sigma^2}\left(s_i-\frac12\right).
+\end{equation}
+Jeder Teilwert folgt dabei in beiden Zuständen einer Normalverteilung mit
+Mittelwert null (wach) oder eins (müde) und gleicher Streuung $\sigma$. Die
+Vorgaben sind $\pi=\frac12$ und $\sigma=\frac12$. Unauffällige Merkmale sprechen
+hier aktiv \emph{gegen} Müdigkeit, und die Aussagen summieren sich. Dadurch
+nimmt der Index oft Werte nahe den Enden der Skala an. Die Gewichte schalten
+Merkmale in der Grundform nur ein oder aus; eine Variante verwendet sie als
+Exponenten.
+
+\subsection{Dempster-Shafer-Regel}
+
+Ein Merkmal verteilt seine Überzeugung auf \enquote{müde} ($r_i s_i$),
+\enquote{wach} ($r_i(1-s_i)$) und Unwissen ($1-r_i$). Die Zuverlässigkeit
+\begin{equation}
+  r_i=r_{\max}\cdot\frac{w_i}{\max_j w_j}\cdot q_i
+\end{equation}
+wächst mit dem Gewicht und mit dem gültig beobachteten Anteil $q_i$ des Fensters.
+Für zwei Hypothesen hat die Verknüpfung eine geschlossene Form. Mit
+\begin{equation}
+  D=\prod_i\bigl(1-r_i(1-s_i)\bigr),\quad A=\prod_i(1-r_i s_i),\quad T=\prod_i(1-r_i)
+\end{equation}
+und $N=D+A-T$ sind die Massen für müde, wach und Unwissen $(D-T)/N$, $(A-T)/N$
+und $T/N$. Der Index ist die Masse für müde zuzüglich der Hälfte des Unwissens.
+Ist das Unwissen größer als die Hälfte, gibt das Verfahren keinen Index aus. Ein
+fehlendes Merkmal wird so nicht herausgerechnet, sondern erhöht die
+Unsicherheit.
+
+\subsection{Überwachte Verfahren}
+
+Logistische Regression und Entscheidungsbäume mit Gradientenverstärkung sind
+umgesetzt, aber in dieser Arbeit \emph{nicht} bewertet. Sie müssten aus
+Müdigkeitsangaben lernen, die hier fehlen; aus den Namen gestellter Szenarien
+würden sie nur das Schauspiel lernen. Das Programm verweigert deshalb ein
+Training mit solchen Bezeichnungen. Ebenso verhindert es, dass ein Modell eine
+Person bewertet, mit deren Daten es trainiert wurde.
+
+\section{Eigenschaften im Überblick}
+
+\begin{table}[htb]
+  \centering
+  \caption[Eigenschaften der Fusionsregeln]{Eigenschaften der sechs untersuchten Regeln.}
+  \label{tab:eigenschaften}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xcc@{}}
+    \toprule
+    Regel & Umgang mit fehlenden Merkmalen & freie Parameter & monoton & aus Daten \\
+    \midrule
+    Gewichtetes Mittel & Gewichte umrechnen & keine & ja & nein \\
+    Potenzmittel & Gewichte umrechnen & Exponent $p$ & ja & nein \\
+    Redundanzbereinigt & Gewichte umrechnen & Art der Korrektur & ja & Korrelation \\
+    Fuzzy (Mamdani) & Regel entfällt & Form der Mengen & nein & nein \\
+    Naiver Bayes & Summand entfällt & Streuung $\sigma$ & ja & nein \\
+    Dempster-Shafer & mehr Unwissen & Zuverlässigkeit & ja & nein \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\Cref{tab:eigenschaften} fasst zusammen, worin sich die Regeln unterscheiden.
+\enquote{Aus Daten} meint, ob die Regel in ihrer Grundform eine Größe aus
+Aufnahmen schätzt. \Cref{tab:parameter} nennt alle Parameter mit ihren Vorgaben und
+den Werten, die später zur Auswahl stehen.
+
+\begin{table}[htb]
+  \centering
+  \caption[Parameter der Verfahren]{Parameter der Verfahren: Vorgabe und weitere Werte, unter denen der Vergleich in
+  \cref{sec:vergleich} auswählen darf.}
+  \label{tab:parameter}
+  \footnotesize
+  \input{generated/09/parameters}
+\end{table}
+
+\section{Glättung und Stufen}
+
+Zur Wahl stehen der \gls{ema} mit Zeitkonstante $T$ und ein gleitender Median.
+Beide verwenden nur vergangene Werte und sind damit in der laufenden Messung
+einsetzbar. Das Ausgangssystem glättet den Index nicht; die Trägheit entsteht
+allein durch die Zeitfenster der Merkmale. Stufengrenzen und Hysterese sind für
+alle Verfahren gleich.
+
+Gleiche Grenzen für verschiedene Regeln sind eine bewusste Vereinfachung. Ein
+Index von $50$ bedeutet beim gewichteten Mittel etwas anderes als bei Bayes.
+Maße, die auf Stufen beruhen, werden deshalb getrennt von solchen berichtet, die
+nur die Reihenfolge der Werte verwenden.
+
+\section{Umsetzung und Oberfläche}
+
+Die Verfahren sind in Python umgesetzt und über einen lokalen Server mit einer
+Weboberfläche verbunden. Sie zeigt eine laufende Messung mit allen sechs
+Verfahren nebeneinander (\cref{fig:live}), spielt Aufnahmen mit ihrem zeitlichen
+Verlauf ab und enthält ein Fusionslabor, in dem sich Gewichte, Normierung, Regel
+und Glättung verändern lassen (\cref{fig:labor}). Bilder verlassen den Computer
+nicht. Jeder Versuch dieser Arbeit wird durch eine Konfigurationsdatei
+beschrieben und lässt sich mit einem Befehl wiederholen.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.98\linewidth]{ui/live}
+  \caption[Oberfläche: laufende Messung]{Laufende Messung in der Oberfläche, hier mit einer Aufnahme als
+  Bildquelle. Wegen eines langen Lidschlusses zeigen alle Verfahren sofort Rot, unabhängig vom Index. Die Person ist unkenntlich gemacht.}
+  \label{fig:live}
+\end{figure}
+
+\section{Antwort auf RQ2}
+
+Merkmale unterschiedlicher Art lassen sich über Teilwerte auf eine gemeinsame
+Skala bringen und dann mit sehr verschiedenen Regeln verbinden. Die Regeln
+unterscheiden sich in drei Punkten: ob sich Merkmale ausgleichen, wie sie mit
+fehlenden Werten umgehen und ob sie Merkmale gemeinsam bewerten können. Ob diese
+Unterschiede den Index in der Praxis verändern, untersucht
+\cref{ch:ergebnisse}.

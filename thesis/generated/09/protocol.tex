@@ -1,0 +1,176 @@
+% generated from study/protocol.md, do not edit
+
+\textbf{Stand:} Entwurf, Version 1. \textbf{Es wurden noch keine Daten erhoben.}
+
+\begin{quote}
+Dieser Entwurf ersetzt keine Prüfung. Vor der ersten Sitzung klärt die
+verantwortliche Person mit der Betreuung und der zuständigen Stelle der
+Hochschule, ob ein Ethikvotum und eine Abstimmung mit dem Datenschutz nötig
+sind. Angaben in eckigen Klammern sind vorher auszufüllen.
+\end{quote}
+
+\subsection*{1 Zweck}
+
+Die vorhandenen 25 Aufnahmen zeigen eine Person, die Müdigkeit überwiegend
+\textbf{spielt}. Die Studie erhebt erstmals Aufnahmen mit einer Selbstauskunft zur
+Schläfrigkeit. Sie soll zeigen,
+
+\begin{enumerate}
+  \item ob der Müdigkeitsindex mit der Karolinska-Schläfrigkeitsskala (KSS) steigt,
+  \item ob sich die Fusionsansätze darin unterscheiden,
+  \item ob das bei Personen gilt, deren Daten nicht zur Anpassung dienten.
+\end{enumerate}
+
+Die Studie ist explorativ. Mit wenigen Personen lässt sich ein starker
+Zusammenhang erkennen, aber kein Verfahren als allgemein überlegen belegen.
+
+\subsection*{2 Teilnahme}
+
+\medskip\noindent
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Punkt & Festlegung \\
+\midrule
+Umfang & angestrebt 10 bis 12 Personen, mindestens 5; je 3 Sitzungen \\
+Einschluss & volljährig, einwilligungsfähig, Sehhilfe erlaubt (wird notiert) \\
+Ausschluss & bekannte Schlafstörung, Epilepsie, akute Erkrankung, Medikamente oder Alkohol, die müde machen \\
+Freiwilligkeit & Abbruch jederzeit, ohne Grund und ohne Nachteil \\
+Aufwandsentschädigung & [Angabe] \\
+\bottomrule
+\end{tabularx}
+\medskip
+
+
+\textbf{Kein Schlafentzug.} Niemand wird gebeten, weniger zu schlafen. Die
+Schläfrigkeit soll allein durch die Tageszeit schwanken.
+
+\textbf{Sicherheit.} Die Aufnahme findet am Schreibtisch statt, nie beim Fahren oder
+Bedienen von Maschinen. Wer nach einer Sitzung schläfrig ist (KSS 7 oder höher),
+fährt nicht selbst nach Hause. Der Index ist keine Diagnose und wird der Person
+nicht als Befund mitgeteilt.
+
+\subsection*{3 Ablauf}
+
+Drei Sitzungen zu je 20 Minuten an verschiedenen Tagen oder mit mindestens drei
+Stunden Abstand:
+
+\medskip\noindent
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Sitzung & Zeit & Erwartung \\
+\midrule
+1 & Vormittag, etwa 10 Uhr & eher wach \\
+2 & nach dem Mittagessen, etwa 14 Uhr & mittel \\
+3 & später Abend, etwa 22 Uhr & eher schläfrig \\
+\bottomrule
+\end{tabularx}
+\medskip
+
+
+Die Erwartung ist keine Bezugsgröße. Es zählt nur die KSS-Angabe. Die
+Reihenfolge wechselt zwischen den Personen, damit Tageszeit und Gewöhnung nicht
+zusammenfallen.
+
+Eine Sitzung:
+
+\begin{enumerate}
+  \item \textbf{Aufklärung und Einwilligung} (nur beim ersten Mal, Abschnitt 5).
+  \item \textbf{Aufbau:} Kamera auf Augenhöhe, 50 bis 80 cm Abstand, Licht von vorn, kein Fenster im Rücken. Alle Sitzungen am selben Platz mit derselben Kamera.
+  \item \textbf{Notieren:} Kürzel, Sitzung, Uhrzeit, Schlafdauer der letzten Nacht, Koffein in den letzten 4 Stunden, Brille.
+  \item \textbf{Start:} \texttt{python -m drowsyfusion serve}, Seite \glqq{}Live\grqq{}, Kamera wählen, Messung starten, Kalibrierung nach Anweisung durchführen.
+  \item \textbf{Aufzeichnen:} Kürzel eingeben, \glqq{}Studienmodus\grqq{} mit 5 Minuten Abstand, Einwilligung bestätigen. Index und Merkmale sind im Studienmodus ausgeblendet, damit sie die Selbstauskunft nicht beeinflussen.
+  \item \textbf{Aufgabe:} 20 Minuten einen ruhigen, gleichförmigen Text am Bildschirm lesen. Kein Telefon, kein Gespräch.
+  \item \textbf{KSS:} Das Programm fragt zu Beginn und danach alle 5 Minuten. Eine Angabe beschreibt die \textbf{vorangegangenen} 5 Minuten.
+  \item \textbf{Ende:} Aufzeichnung beenden, Sitzung unter \glqq{}Aufnahmen\grqq{} prüfen.
+\end{enumerate}
+
+\textbf{Abbruch} bei Unwohlsein, auf Wunsch oder wenn die Person einschläft. Eine
+abgebrochene Sitzung bleibt mit Vermerk erhalten, wenn die Person zustimmt.
+
+\subsection*{4 Auswertung (vorab festgelegt)}
+
+Die Auswertung steht in \texttt{experiments/\allowbreak{}labelled/\allowbreak{}own.\allowbreak{}json} und läuft mit
+\texttt{python -m drowsyfusion run experiments/\allowbreak{}labelled/\allowbreak{}own.\allowbreak{}json}.
+
+\begin{itemize}
+  \item \textbf{Einheit} ist der Abschnitt vor einer KSS-Angabe, nicht das Einzelbild.
+  \item \textbf{Klassen:} KSS 1 bis 3 wach, 6 bis 7 wenig wach, 8 bis 9 schläfrig. KSS 4 und 5 bleiben ohne Klasse und gehen nur in die Rangkorrelation ein.
+  \item \textbf{Hauptmaß:} Rangkorrelation (Spearman) zwischen Index und KSS sowie AUC wach gegen schläfrig, mit Bootstrap über Personen.
+  \item \textbf{Anpassung} überwachter Verfahren nur ohne die ausgewertete Person (Leave-one-subject-out). Ergebnisse je Person werden immer mit angegeben.
+  \item \textbf{Ausschluss} nur nach Regeln, die vor der Auswertung feststehen: kein gültiger Index im Abschnitt oder fehlgeschlagene Kalibrierung. Jeder Ausschluss wird berichtet.
+\end{itemize}
+
+\textbf{Bekannte Schwächen:} Die KSS ist eine Selbstauskunft. Lesen verändert
+Blickrichtung und Lidschlag. Die Abfrage selbst macht wacher. Die Versuchsleitung
+kennt die Tageszeit.
+
+\subsection*{5 Information und Einwilligung (Vorlage)}
+
+\textbf{Titel:} Kamerabasierte Schätzung von Müdigkeit\\
+\textbf{Verantwortlich:} [Name, Hochschule, Kontakt]\\
+\textbf{Betreuung:} [Name, Kontakt]\\
+\textbf{Datenschutzbeauftragte Stelle der Hochschule:} [Kontakt]\\
+
+\begin{quote}
+Sie nehmen an drei Sitzungen von je etwa 30 Minuten teil. Dabei lesen Sie am
+Bildschirm, während eine Kamera Ihr Gesicht filmt. Alle 5 Minuten geben Sie an,
+wie schläfrig Sie sich fühlen.
+
+\textbf{Welche Daten entstehen?} Ein Video Ihres Gesichts ohne Ton, daraus berechnete
+Messwerte (zum Beispiel Augenöffnung), Ihre Angaben zur Schläfrigkeit und die
+Notizen aus dem Vorgespräch.
+
+\textbf{Wo liegen die Daten?} Nur auf dem Computer der verantwortlichen Person. Sie
+werden nicht ins Internet übertragen und nicht im Quelltextverzeichnis der
+Arbeit veröffentlicht. Statt Ihres Namens steht ein Kürzel. Die Liste, die
+Kürzel und Namen verbindet, wird getrennt und verschlossen aufbewahrt.
+
+\textbf{Was wird veröffentlicht?} Zusammengefasste Zahlen und Kurven unter dem
+Kürzel. Bilder von Ihnen nur, wenn Sie dem unten gesondert zustimmen.
+
+\textbf{Wie lange?} Videos bis zum Abschluss des Prüfungsverfahrens, längstens bis
+[Datum]. Danach werden sie gelöscht. Messwerte ohne Bild und ohne Namen bleiben
+so lange erhalten, wie es die Hochschule für den Nachweis verlangt.
+
+\textbf{Ihre Rechte.} Die Teilnahme ist freiwillig. Sie können jederzeit abbrechen
+und die Einwilligung ohne Angabe von Gründen widerrufen. Sie haben das Recht auf
+Auskunft, Berichtigung, Löschung und Beschwerde bei einer
+Datenschutzaufsichtsbehörde. Nach Vernichtung der Namensliste lassen sich
+einzelne Messwerte nicht mehr zuordnen und deshalb nicht mehr löschen.
+
+\textbf{Risiken.} Sie können müde werden. Fahren Sie in diesem Fall nicht selbst.
+Das Ergebnis ist keine medizinische Aussage.
+\end{quote}
+
+$\square$ Ich habe die Information gelesen, konnte Fragen stellen und bin volljährig.\\
+$\square$ Ich willige in die Teilnahme und die Videoaufnahme meines Gesichts ein.\\
+$\square$ \emph{Freiwillig:} Einzelbilder dürfen in der Abschlussarbeit gezeigt werden.\\
+
+Kürzel: \rule{3cm}{0.4pt}  Ort, Datum: \rule{3cm}{0.4pt}  Unterschrift: \rule{3cm}{0.4pt}
+
+\subsection*{6 Datenschutz in der Praxis}
+
+\medskip\noindent
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Regel & Umsetzung \\
+\midrule
+Keine Namen & Das Programm nimmt nur ein Kürzel aus höchstens 16 Zeichen an \\
+Nur lokal & Der Server ist nur auf diesem Computer erreichbar; Sitzungen liegen in \texttt{data/\allowbreak{}sessions/\allowbreak{}} \\
+Nicht versioniert & \texttt{data/\allowbreak{}} ist von Git ausgeschlossen; vor jedem Hochladen \texttt{git status} prüfen \\
+Verschlüsselung & Laufwerk verschlüsseln (zum Beispiel BitLocker) \\
+Löschen auf Wunsch & Seite \glqq{}Aufnahmen\grqq{}, Datensatz \glqq{}Eigene Sitzungen\grqq{}, Sitzung löschen (entfernt Video, Messwerte und KSS-Angaben); danach Sicherungskopien löschen und die Auswertung neu ausführen \\
+\bottomrule
+\end{tabularx}
+\medskip
+
+
+\subsection*{7 Checkliste vor der ersten Sitzung}
+
+\begin{itemize}
+  \item[$\square$] Freigabe der Betreuung, Ethik und Datenschutz geklärt
+  \item[$\square$] Platzhalter in Abschnitt 5 ausgefüllt, Vordrucke ausgedruckt
+  \item[$\square$] Laufwerk verschlüsselt, Platz für Videos vorhanden
+  \item[$\square$] Probesitzung mit der verantwortlichen Person selbst, vollständig bis zur Auswertung
+  \item[$\square$] Reihenfolge der Tageszeiten je Kürzel festgelegt
+\end{itemize}

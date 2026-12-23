@@ -98,6 +98,8 @@ def run_feature_analysis(config: dict[str, Any], out: Path, progress=print) -> d
     figures = []
     figures += plots.heatmap(as_matrix(rho), out, "corr_spearman", "Spearman-ρ (gepoolt, 1-s-Reihen)", -1, 1,
                              cbar_label="ρ")
+    core = list(CORE_FEATURES)
+    figures += plots.heatmap(as_matrix(rho).loc[core, core], out, "corr_core", "Spearman-ρ (gepoolt, 1-s-Reihen)", -1, 1, cbar_label="ρ")
     figures += plots.heatmap(as_matrix(tau), out, "corr_kendall", "Kendall-τ (gepoolt, 1-s-Reihen)", -1, 1,
                              cbar_label="τ")
     mi_mat = as_matrix(mi.rename(columns={"mi": "r"}))
@@ -108,6 +110,8 @@ def run_feature_analysis(config: dict[str, Any], out: Path, progress=print) -> d
     av = avail.pivot(index="feature", columns="scenario", values="available_share").reindex(
         index=list(ALL_FEATURES), columns=[*scen_order, "all"])
     figures += plots.heatmap(av, out, "availability", "Verfügbarkeit je Szenario (Anteil der Segmentzeit)",
+                             0, 1, cmap=plots.SEQUENTIAL, cbar_label="Anteil")
+    figures += plots.heatmap(av.loc[core], out, "availability_core", "Verfügbarkeit je Szenario (Anteil der Segmentzeit)",
                              0, 1, cmap=plots.SEQUENTIAL, cbar_label="Anteil")
     figures += plots.forest(eff, out, "effect_sizes", ALL_FEATURES)
     figures += plots.distributions(table, out, "distributions_core", CORE_FEATURES, scen_order, UNITS)

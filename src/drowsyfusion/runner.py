@@ -22,13 +22,15 @@ Runner = Callable[[dict[str, Any], Path], dict[str, Any]]
 
 def _kinds() -> dict[str, Runner]:
     from drowsyfusion.analysis.report import run_feature_analysis
+    from drowsyfusion.experiments.checks import run_checks
     from drowsyfusion.experiments.compare_fusers import run_compare_fusers
     from drowsyfusion.experiments.labelled import run_labelled
     from drowsyfusion.experiments.report import run_sensitivity, run_subsets, run_weights, run_windows
     from drowsyfusion.experiments.robustness import run_robustness
     return {"feature_analysis": run_feature_analysis, "subsets": run_subsets, "weights": run_weights,
             "windows": run_windows, "sensitivity": run_sensitivity,
-            "compare_fusers": run_compare_fusers, "robustness": run_robustness, "labelled": run_labelled}
+            "compare_fusers": run_compare_fusers, "robustness": run_robustness, "checks": run_checks,
+            "labelled": run_labelled}
 
 
 def load_config(path: Path) -> dict[str, Any]:

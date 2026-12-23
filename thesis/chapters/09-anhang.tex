@@ -1,0 +1,143 @@
+\chapter{Aufnahmen}
+\label{app:aufnahmen}
+
+{\tighttable
+\input{generated/09/recordings}
+}
+
+\chapter{Weitere Ergebnisse}
+\label{app:ergebnisse}
+
+\begin{table}[htb]
+  \centering
+  \caption[Beste Merkmalskombinationen]{Die besten Merkmalskombinationen des gewichteten Mittels und der vollständige Satz, bewertet auf denselben Aufnahmen.}
+  \label{tab:kombinationen}
+  \small
+  \input{generated/09/subsets}
+\end{table}
+
+\begin{table}[htb]
+  \centering
+  \caption[Gesamteffekte nach Sobol]{Gesamteffekt aller Einflussgrößen auf vier Ergebnisse, mit Konfidenzintervall.}
+  \label{tab:sobol}
+  \tighttable
+  \input{generated/09/sobol}
+\end{table}
+
+\begin{table}[htb]
+  \centering
+  \caption[Störungen des gewichteten Mittels]{Wirkung der einzelnen Störungen auf das gewichtete Mittel mit Standardparametern.}
+  \label{tab:stoerungen}
+  \small
+  \input{generated/09/disturbances}
+\end{table}
+
+{\footnotesize
+\input{generated/09/selection}
+}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth]{02/distributions_core}
+  \caption{Verteilung der sechs Merkmale je Szenario.}
+  \label{fig:verteilung}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth]{04/windows/trajectories}
+  \caption{Verlauf des Index mit verschiedenen Glättungen und Fenstern.}
+  \label{fig:verlauf}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth]{04/sensitivity/morris}
+  \caption{Vorauswahl der Einflussgrößen nach Morris.}
+  \label{fig:morris}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth]{05/compare/injection_response}
+  \caption{Änderung des Index nach künstlich eingefügten Ereignissen.}
+  \label{fig:einfuegen}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth]{05/robustness/dropout}
+  \caption{Abweichung des Index beim Ausfall je eines Merkmals.}
+  \label{fig:ausfall}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth]{05/robustness/pareto}
+  \caption{Verfahren nach Trennung, Stabilität und Robustheit.}
+  \label{fig:pareto}
+\end{figure}
+
+\chapter{Weboberfläche}
+\label{app:oberflaeche}
+
+Die folgenden Ansichten zeigen das Fusionslabor (\cref{fig:labor}), eine einzelne
+Aufnahme (\cref{fig:aufnahmeansicht}) und die Auswertung
+(\cref{fig:auswertung}). Sie dienen der Übersicht; die gezeigten Zahlen stehen in
+den Tabellen dieser Arbeit.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.92\linewidth]{ui/lab}
+  \caption{Fusionslabor: Wirkung geänderter Einstellungen auf eine Aufnahme.}
+  \label{fig:labor}
+\end{figure}
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.92\linewidth]{ui/recording}
+  \caption{Einzelne Aufnahme mit Index, Merkmalen und annotierten Ereignissen.}
+  \label{fig:aufnahmeansicht}
+\end{figure}
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.92\linewidth]{ui/evaluation}
+  \caption{Auswertung der Verfahren.}
+  \label{fig:auswertung}
+\end{figure}
+
+\chapter{Konfiguration der Versuche}
+\label{app:konfiguration}
+
+Jeder Versuch wird durch eine Datei vollständig beschrieben und mit
+\code{python -m drowsyfusion run <Datei>} ausgeführt. Alle Ergebnisse dieser
+Arbeit erzeugt \code{python -m drowsyfusion reproduce} neu.
+
+\lstinputlisting[title={Merkmalsanalyse}]{../experiments/02_feature_analysis.json}
+\lstinputlisting[title={Merkmalskombinationen}]{../experiments/04_subsets.json}
+\lstinputlisting[title={Gewichte}]{../experiments/04_weights.json}
+\lstinputlisting[title={Zeitfenster}]{../experiments/04_windows.json}
+\lstinputlisting[title={Globale Sensitivität}]{../experiments/04_sensitivity.json}
+\lstinputlisting[title={Vergleich der Verfahren}]{../experiments/05_compare_fusers.json}
+\lstinputlisting[title={Robustheit}]{../experiments/05_robustness.json}
+\lstinputlisting[title={Gegenproben}]{../experiments/05_checks.json}
+
+\chapter{Studienprotokoll}
+\label{app:protokoll}
+
+\input{generated/09/protocol}
+
+\chapter{Erklärung}
+
+\textit{[Eigenständigkeitserklärung nach den Vorgaben der Hochschule einfügen,
+einschließlich der Angabe verwendeter Werkzeuge der künstlichen Intelligenz.]}
+
+Bei Programmierung, Auswertung und Formulierung dieser Arbeit wurde ein Assistent
+der künstlichen Intelligenz eingesetzt.
+
+\vspace{2cm}
+\noindent\begin{tabularx}{\linewidth}{@{}XX@{}}
+  \hrulefill\qquad\mbox{} & \hrulefill \\
+  Ort, Datum & Unterschrift \\
+\end{tabularx}

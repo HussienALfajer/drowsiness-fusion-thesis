@@ -30,7 +30,7 @@ from drowsyfusion.fusion.registry import info
 from drowsyfusion.numbers import camel
 from drowsyfusion.windows import CORE_FEATURES
 
-LABELS = {"noise": "Rauschen (Anteil EAR-Hub)", "drop": "Verlorene Bilder (Anteil)", "fps": "Bildrate in 1/s",
+LABELS = {"noise": "Rauschen (Anteil EAR-Abstand)", "drop": "Verlorene Bilder (Anteil)", "fps": "Bildrate in 1/s",
           "face_loss": "Gesichtsverluste je min", "false_closure": "Falsche Lidschlüsse je min"}
 DETERMINISTIC = ("fps",)
 AXES = (("separation", "Trennung"), ("ordering", "Rang-\nordnung"), ("quiet", "Ruhe\n(wach)"), ("stability", "Stabilität"),

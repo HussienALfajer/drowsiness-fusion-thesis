@@ -147,6 +147,36 @@ def _cmd_openapi(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_thesis_assets(args: argparse.Namespace) -> int:
+    from drowsyfusion import thesis
+
+    values = thesis.write_assets()
+    print(f"{len(values)} numbers and the tables written to {thesis.OUT}")
+    problems = thesis.check_text(known=values)
+    if problems:
+        print("\n".join(problems), file=sys.stderr)
+        return 1
+    if args.pdf:
+        try:
+            print(thesis.build_pdf())
+        except (FileNotFoundError, RuntimeError) as e:
+            print(e, file=sys.stderr)
+            return 1
+    return 0
+
+
+def _cmd_reproduce(args: argparse.Namespace) -> int:
+    from drowsyfusion.reproduce import StepFailed, reproduce
+
+    try:
+        pdf = reproduce(lambda name, s: print(f"{name:24s} {s:7.1f} s", flush=True), jobs=args.jobs, pdf=not args.no_pdf)
+    except (StepFailed, RuntimeError) as e:
+        print(e, file=sys.stderr)
+        return 1
+    print(pdf if pdf else "PDF not built" + ("" if args.no_pdf else ": no LaTeX with latexmk and biber found"))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     enable_utf8_output()
     parser = argparse.ArgumentParser(prog="python -m drowsyfusion")
@@ -179,6 +209,15 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("openapi", help="print the API contract (for the generated frontend types)")
     p.set_defaults(func=_cmd_openapi)
+
+    p = sub.add_parser("thesis-assets", help="write the numbers and tables of the thesis and check its text")
+    p.add_argument("--pdf", action="store_true", help="also build thesis/main.pdf (needs LaTeX)")
+    p.set_defaults(func=_cmd_thesis_assets)
+
+    p = sub.add_parser("reproduce", help="recompute everything: extraction, experiments, thesis assets, PDF")
+    p.add_argument("--jobs", type=int, default=4, help="experiments to run at the same time")
+    p.add_argument("--no-pdf", action="store_true", help="stop after the thesis assets")
+    p.set_defaults(func=_cmd_reproduce)
 
     args = parser.parse_args(argv)
     return int(args.func(args))

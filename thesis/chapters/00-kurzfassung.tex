@@ -1,0 +1,81 @@
+\chapter*{Kurzfassung}
+\addcontentsline{toc}{chapter}{Kurzfassung}
+
+Müdigkeit zeigt sich im Gesicht: Die Augen schließen länger, der Mund öffnet
+sich zum Gähnen, der Kopf sinkt. Keines dieser Zeichen ist für sich allein
+eindeutig. Diese Arbeit untersucht, wie sich sechs mit einer gewöhnlichen
+Kamera gemessene Merkmale zu einem Müdigkeitsindex von $0$ bis $100$ verbinden
+lassen: der Zeitanteil geschlossener Augen (PERCLOS), lange Lidschlüsse,
+Blinzeldauer, Gähnen, Kopfnicken und Blinzelrate. Ausgangspunkt ist ein
+vorhandener Prototyp, der die Merkmale misst und als gewichtetes Mittel
+zusammenfasst.
+
+Sechs Fusionsverfahren ohne Lernphase werden hinter einer gemeinsamen
+Schnittstelle umgesetzt: gewichtetes Mittel, Potenzmittel, redundanzbereinigtes
+Mittel, Fuzzy-Regeln nach Mamdani, naiver Bayes und die
+Dempster-Shafer-Regel. Zwei überwachte Verfahren stehen bereit, werden aber
+nicht bewertet, weil Daten mit echten Müdigkeitsangaben fehlen. Untersucht
+werden alle Merkmalskombinationen, Gewichte, Zeitfenster und Glättungen sowie
+Trennung, Stabilität, Empfindlichkeit und Robustheit der Verfahren.
+
+Die Daten sind \Z{DataRecordings} Aufnahmen \emph{einer} Person, die Müdigkeit
+auf Anweisung \emph{gespielt} hat. Die Ergebnisse beschreiben deshalb das
+Verhalten der Verfahren und belegen keine Müdigkeitserkennung. In diesem Rahmen
+gilt: Der Index des Ausgangssystems trennt gestellt müde von wachen Aufnahmen
+mit einer Fläche unter der ROC-Kurve (AUC, Zufall ergibt \lit{0,5}) von
+\Z{CmpLinearAuc} \KI{CmpLinearAucLo}{CmpLinearAucHi}. Kein anderes Verfahren ist darin nachweisbar besser, auch das beste nicht
+(Fuzzy-Regeln mit ausgewählten Parametern, \Z{CmpFuzzyTunedAuc}
+\KI{CmpFuzzyTunedAucLo}{CmpFuzzyTunedAucHi}). Schon das Merkmal \enquote{lange
+Lidschlüsse} allein erreicht \Z{ChkOnlyLongClosureAuc}. Auf denselben Aufnahmen
+verändern die Auswahl der Merkmale, der Bezug auf das wache Verhalten der Person
+und die Länge der Zeitfenster die Trennung stärker als die Regel. Wählt man die
+Einstellungen aber ohne die bewertete Aufnahme, bestätigt sich der Gewinn beim
+gewichteten Mittel nicht.
+
+Zwei Einschränkungen wiegen schwer: Die gestellt müden Aufnahmen sind länger als
+die wachen, und das stärkste Merkmal beruht zum Teil auf Lidschlüssen, die das
+System fälschlich als lang erkennt. Solche Fehler sind auch die Störung mit der
+größten Wirkung auf den Index.
+
+Neben den Verfahren entstanden eine reproduzierbare Auswertung, eine
+Weboberfläche für Messung und Vergleich sowie ein Studienprotokoll, mit dem
+sich der Index künftig an Selbstauskünften mehrerer Personen prüfen lässt.
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\begin{otherlanguage}{english}
+\decimalpoint
+Drowsiness shows in the face: eye closures become longer, the mouth opens in a
+yawn, the head drops. None of these signs is conclusive on its own. This thesis
+studies how six features measured with an ordinary camera can be combined into
+a drowsiness index from $0$ to $100$: PERCLOS, long eye closures, blink
+duration, yawning, head nodding and blink rate. The starting point is an
+existing prototype that measures the features and combines them as a weighted
+mean.
+
+Six fusion rules that need no training are implemented behind one interface:
+weighted mean, power mean, redundancy-corrected mean, Mamdani fuzzy rules,
+naive Bayes and Dempster-Shafer combination. Two supervised models are
+available but not evaluated, because data with real drowsiness ratings are
+missing. The thesis examines all feature subsets, weights, time windows and
+smoothing, and compares the rules in separation, stability, sensitivity and
+robustness.
+
+The data are \Z{DataRecordings} recordings of \emph{one} person who
+\emph{acted} drowsy on cue. The results therefore describe how the rules behave
+and do not demonstrate drowsiness detection. Within this frame, the index of
+the existing prototype separates staged drowsy from alert recordings with an
+area under the ROC curve (AUC) of \Z{CmpLinearAuc} \KI{CmpLinearAucLo}{CmpLinearAucHi}. No other rule is
+demonstrably better, not even the best one (fuzzy rules with selected
+parameters, \Z{CmpFuzzyTunedAuc} \KI{CmpFuzzyTunedAucLo}{CmpFuzzyTunedAucHi}).
+Long closures alone already reach \Z{ChkOnlyLongClosureAuc}. On the same
+recordings, the choice of features, a reference to the person's own alert
+behaviour and the window lengths change the separation more than the rule does.
+When settings are selected without the scored recording, however, the gain is
+not confirmed for the weighted mean.
+
+Two limitations weigh heavily: the staged recordings are longer than the alert
+ones, and the strongest feature partly rests on closures that the system wrongly
+detects as long. Such errors are also the disturbance with the largest effect on
+the index.
+\end{otherlanguage}
