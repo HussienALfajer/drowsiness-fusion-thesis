@@ -83,6 +83,7 @@ def test_configuration(tmp_path: Path, uta: Path) -> None:
         configured_root("uta_rldd", config)
 
 
+@pytest.mark.videos
 def test_datasets_command_reports_absent_data(monkeypatch: pytest.MonkeyPatch, tmp_path: Path,
                                               capsys: pytest.CaptureFixture[str]) -> None:
     monkeypatch.setattr(external, "CONFIG", tmp_path / "none.json")
@@ -93,6 +94,7 @@ def test_datasets_command_reports_absent_data(monkeypatch: pytest.MonkeyPatch, t
     assert "none extracted" in capsys.readouterr().err
 
 
+@pytest.mark.videos
 def test_guided_recordings_keep_the_baseline_settings() -> None:
     cfg = Settings.load()
     guided = get_dataset("baseline").recordings()[0]
@@ -174,6 +176,7 @@ def test_labels_carry_no_signal_when_shuffled_within_nobody(synthetic: Synthetic
     np.testing.assert_array_equal(before, after)
 
 
+@pytest.mark.videos
 def test_labelled_refuses_staged_and_single_subject_data(synthetic: Synthetic, monkeypatch: pytest.MonkeyPatch) -> None:
     with pytest.raises(ValueError, match="staged"):
         labelled.load("baseline", 1.0, 300)
@@ -191,6 +194,7 @@ def test_kss_reports_become_episodes(monkeypatch: pytest.MonkeyPatch) -> None:
     assert [(x.label, x.start, x.end) for x in e] == [("alert", -300.0, 0.0), ("unassigned", 0.0, 300.0), ("drowsy", 400.0, 700.0)]
 
 
+@pytest.mark.videos
 def test_a_wrong_folder_is_explained_and_hides_nothing_else(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     from fastapi.testclient import TestClient
 

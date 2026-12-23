@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from drowsyfusion.datasets import Recording, get_dataset
+from drowsyfusion.datasets import MissingData, Recording, get_dataset
 from drowsyfusion.evaluation.metrics import auc
 from drowsyfusion.external import DatasetError, kss_class
 from drowsyfusion.extract import cache_path, load_cache
@@ -32,10 +32,6 @@ from drowsyfusion.numbers import Numbers, camel
 from drowsyfusion.sessions import kss_reports
 
 RANK = {"alert": 0, "unassigned": 1, "low_vigilant": 2, "drowsy": 3}
-
-
-class MissingData(RuntimeError):
-    """The experiment needs labelled data that is not there."""
 
 
 @dataclass(frozen=True)

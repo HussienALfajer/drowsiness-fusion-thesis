@@ -40,6 +40,10 @@ SCENARIOS = ("control", "alert", "frequent_blinks", "long_closures", "slow_blink
 index is `drowsyfusion.evaluation.metrics.EXPECTED_RANK`."""
 
 
+class MissingData(RuntimeError):
+    """An experiment needs recordings that are not there."""
+
+
 @dataclass(frozen=True)
 class Recording:
     id: str

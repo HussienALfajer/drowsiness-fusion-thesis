@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 import pytest
+from conftest import VIDEOS
 
 from drowsyfusion.datasets import iter_recordings
 from drowsyfusion.evaluation import systems as sy
@@ -174,6 +175,8 @@ def test_systems_round_trip(tmp_path) -> None:
 # ------------------------------------------------------------- disturbances
 @pytest.fixture(scope="module")
 def cache() -> pd.DataFrame:
+    if not VIDEOS:
+        pytest.skip("baseline videos not present")
     recording = next(iter_recordings("baseline", ["seq_E_combined"]))
     if not cache_path(recording).is_file():
         pytest.skip("feature cache missing; run `python -m drowsyfusion extract`")

@@ -5,8 +5,21 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from drowsyfusion.datasets import iter_recordings
+from drowsyfusion.datasets import BASELINE_ROOT, iter_recordings
 from drowsyfusion.extract import cache_path
+
+
+VIDEOS = any((BASELINE_ROOT / "recordings").glob("*.mp4"))
+
+
+def pytest_collection_modifyitems(items) -> None:
+    """The videos show a person and are not in the repository. Whoever clones
+    it should see skipped tests, not broken ones."""
+    if not VIDEOS:
+        skip = pytest.mark.skip(reason="baseline videos not present")
+        for item in items:
+            if item.get_closest_marker("videos"):
+                item.add_marker(skip)
 
 
 def make_cache(seconds: float = 120.0, fps: float = 30.0, calibration_s: float = 10.0,

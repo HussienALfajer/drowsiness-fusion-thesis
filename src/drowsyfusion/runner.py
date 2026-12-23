@@ -15,7 +15,7 @@ from importlib.metadata import version
 from pathlib import Path
 from typing import Any, Callable
 
-from drowsyfusion.datasets import REPO_ROOT
+from drowsyfusion.datasets import BASELINE_ROOT, REPO_ROOT, MissingData, get_dataset
 
 Runner = Callable[[dict[str, Any], Path], dict[str, Any]]
 
@@ -60,6 +60,25 @@ def _source_clean() -> bool | None:
     return out.strip() == ""
 
 
+def check_recordings(dataset: str) -> None:
+    """Refuse to compute from nothing or from a part: the outputs in the
+    repository would be replaced by numbers of other recordings."""
+    from drowsyfusion.extract import cache_path
+
+    recordings = get_dataset(dataset).recordings()
+    if dataset == "baseline":
+        expected = {p.name.removesuffix(".truth.json") for p in (BASELINE_ROOT / "recordings").glob("*.truth.json")}
+        missing = expected - {r.id for r in recordings}
+        if missing:
+            raise MissingData(f"{len(missing)} of {len(expected)} videos are missing in {BASELINE_ROOT / 'recordings'}. "
+                              "They show a person and are not part of the repository; without them the results can be read, "
+                              "not recomputed.")
+    if not recordings:
+        raise MissingData(f"no recordings in dataset {dataset!r}; `python -m drowsyfusion datasets` shows what is present")
+    if not all(cache_path(r).is_file() for r in recordings):
+        raise MissingData(f"features are not extracted yet; run `python -m drowsyfusion extract --dataset {dataset}` first")
+
+
 def run(path: Path) -> dict[str, Any]:
     config = load_config(path)
     kinds = _kinds()
@@ -68,6 +87,8 @@ def run(path: Path) -> dict[str, Any]:
     out = (REPO_ROOT / config["output"]).resolve()
     if REPO_ROOT.resolve() not in out.parents:
         raise ValueError(f"output {config['output']!r} is outside the repository")
+    if config["kind"] != "labelled":  # checks its data itself
+        check_recordings(config["dataset"])
     summary = kinds[config["kind"]](config, out)
     canonical = json.dumps(config, sort_keys=True, ensure_ascii=False)
     provenance = {

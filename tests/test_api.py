@@ -12,6 +12,7 @@ import cv2
 import numpy as np
 import pandas as pd
 import pytest
+from conftest import VIDEOS
 from fastapi.testclient import TestClient
 
 from drowsyfusion import sessions
@@ -28,6 +29,8 @@ CLIP = "seq_E_combined"
 
 @pytest.fixture(scope="module")
 def recording():
+    if not VIDEOS:
+        pytest.skip("baseline videos not present")
     r = next(iter_recordings("baseline", [CLIP]))
     if not cache_path(r).is_file():
         pytest.skip("feature cache missing; run `python -m drowsyfusion extract`")

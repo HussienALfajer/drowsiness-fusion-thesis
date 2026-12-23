@@ -69,7 +69,7 @@ def _cmd_datasets(args: argparse.Namespace) -> int:
 def _cmd_run(args: argparse.Namespace) -> int:
     from pathlib import Path
 
-    from drowsyfusion.experiments.labelled import MissingData
+    from drowsyfusion.datasets import MissingData
     from drowsyfusion.runner import run
 
     try:

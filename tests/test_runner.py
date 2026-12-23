@@ -3,11 +3,13 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
+from drowsyfusion import runner
 from drowsyfusion.analysis.report import run_feature_analysis
-from drowsyfusion.datasets import REPO_ROOT
+from drowsyfusion.datasets import REPO_ROOT, MissingData
 from drowsyfusion.runner import load_config
 
 CONFIG = REPO_ROOT / "experiments" / "02_feature_analysis.json"
@@ -35,3 +37,20 @@ def test_feature_analysis_end_to_end(cached_recordings, tmp_path: Path) -> None:
     assert "Truth used" in text and "R6" in text
     review = json.loads((tmp_path / "review.json").read_text(encoding="utf-8"))
     assert all(item["verdict"] in ("confirmed", "minor", "not_confirmed") for item in review)
+
+
+def test_missing_videos_never_replace_the_results(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Without this check a clone without videos computed from nothing and
+    wrote over the committed results."""
+    (tmp_path / "recordings").mkdir()
+    for name in ("dim", "dark"):
+        (tmp_path / "recordings" / f"{name}.truth.json").write_text("{}", encoding="utf-8")
+    present: list[SimpleNamespace] = []
+    monkeypatch.setattr(runner, "get_dataset", lambda _: SimpleNamespace(recordings=lambda: present))
+    monkeypatch.setattr(runner, "BASELINE_ROOT", tmp_path)
+    monkeypatch.setattr(runner, "_kinds", lambda: {"feature_analysis": lambda config, out: pytest.fail("was run")})
+    with pytest.raises(MissingData, match="2 of 2 videos are missing"):
+        runner.run(CONFIG)
+    present.append(SimpleNamespace(id="dim"))
+    with pytest.raises(MissingData, match="1 of 2 videos are missing"):
+        runner.run(CONFIG)

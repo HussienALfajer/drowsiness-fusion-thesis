@@ -13,10 +13,12 @@ def values() -> dict[str, str]:
     return thesis.collect()
 
 
+@pytest.mark.videos
 def test_the_thesis_text_is_clean(values):
     assert thesis.check_text(known=values) == []
 
 
+@pytest.mark.videos
 def test_the_generated_assets_are_current(values, tmp_path):
     """Results that change without a new `thesis-assets` run would leave the
     PDF with old numbers."""

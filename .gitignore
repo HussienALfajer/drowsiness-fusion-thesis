@@ -34,3 +34,4 @@ thesis/*.glsdefs
 thesis/*.lof
 thesis/*.lot
 thesis/main.pdf
+*.tsbuildinfo
