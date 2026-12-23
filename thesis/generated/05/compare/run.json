@@ -105,8 +105,8 @@
       "step_s": 0.1
     }
   },
-  "repository_commit": "5637067200bc50bca5575bd96bf60af2df3c8ce4",
-  "source_clean": false,
+  "repository_commit": "d658757218cff6ba62e2160848ad4bdf7819180a",
+  "source_clean": true,
   "baseline_commit": "a6aeaa8",
   "versions": {
     "numpy": "1.26.4",

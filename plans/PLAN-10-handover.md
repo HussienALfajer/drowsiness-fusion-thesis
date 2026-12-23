@@ -16,7 +16,7 @@
 
 ## Definition of Done
 
-- [ ] All suites green; fresh clone reproduces every thesis figure.
-- [ ] Thesis PDF built; README checked against the actual commands.
+- [x] All suites green; fresh clone reproduces every thesis figure.
+- [x] Thesis PDF built; README checked against the actual commands.
 
 Commit: `PLAN-10: integration, reproduction pipeline and hand-over`
