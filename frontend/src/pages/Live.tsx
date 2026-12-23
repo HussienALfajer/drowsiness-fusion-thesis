@@ -1,7 +1,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { CircleDot, Play, RefreshCw, Square } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { api, type Schemas } from "../api/client";
+import { api, post, type Schemas } from "../api/client";
 import { FUSERS, type Tokens } from "../colors";
 import { axis, base, limits, type Option, Plot } from "../components/Chart";
 import { FeatureBars } from "../components/FeatureBars";
@@ -31,7 +31,7 @@ function SourcePicker({ live }: { live: LiveState }) {
   const [camera, setCamera] = useState("");
   const [recording, setRecording] = useState("");
   const cameras = useMutation({
-    mutationFn: () => api<Schemas["CameraModel"][]>("/api/live/cameras"),
+    mutationFn: () => post<Schemas["CameraModel"][]>("/api/live/cameras"),
     onSuccess: (found) => setCamera(found[0] ? String(found[0].index) : ""),
   });
   const recordings = useQuery({
@@ -300,6 +300,11 @@ export default function Live() {
   const info = useQuery({ queryKey: ["fusers"], queryFn: () => api<Schemas["FusersResponse"]>("/api/fusers") });
   const kss = useKssPrompt(message?.recording ?? null, !message?.metrics?.calibrating);
 
+  // A failed save must not be announced as saved.
+  useEffect(() => {
+    if (live.error) setSaved(false);
+  }, [live.error]);
+
   const running = message?.state === "running";
   const active = running || message?.state === "starting";
   const metrics = running ? message.metrics : null;
@@ -388,7 +393,10 @@ export default function Live() {
             {local(message.error, "message")}
           </div>
         )}
-        {saved && !message?.recording && <Notice>{t.live.saved}</Notice>}
+        {saved && !live.busy && message?.state !== "error" && !message?.recording && <Notice>{t.live.saved}</Notice>}
+        {!!message?.unavailable.length && (
+          <Notice>{t.live.unavailable(message.unavailable.map((n) => t.fusers[n] ?? n).join(", "))}</Notice>
+        )}
         {!active && (
           <Card>
             <SourcePicker live={live} />

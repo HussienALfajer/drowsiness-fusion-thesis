@@ -176,9 +176,10 @@ def create_app(engine: LiveEngine | None = None, dist: Path | None = None) -> Fa
         return m.LiveStatus(message=live_ws.update_model(live.latest, live.overlay), history=[live_ws.tick_model(t) for t in live.history] if history else [],
                             fusers=live.configs)
 
-    @app.get("/api/live/cameras", tags=["live"])
+    @app.post("/api/live/cameras", tags=["live"])
     def get_cameras() -> list[m.CameraModel]:
-        """Opens every camera for a moment; only on the user's request."""
+        """Opens every camera for a moment; only on the user's request. A POST,
+        so that the origin check keeps other web sites out."""
         from blinkdetect.camera import enumerate_cameras
         if live.running:
             raise ApiError(409, "live.recording" if live.recording else "job.busy")
@@ -201,7 +202,9 @@ def create_app(engine: LiveEngine | None = None, dist: Path | None = None) -> Fa
         if (live.recording or {}).get("id") == session:
             raise ApiError(409, "session.active")
         try:
-            sessions.delete_session(session)
+            service.delete_session(session)
+        except PermissionError:
+            raise ApiError(409, "session.busy") from None
         except (ValueError, FileNotFoundError):
             raise ApiError(404, "session.unknown") from None
         return Response(status_code=204)

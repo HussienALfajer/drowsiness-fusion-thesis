@@ -40,7 +40,7 @@ export function useLive(): Live {
     let closed = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let attempt = 0;
-    let shown: { at: number; state: string; tick: number } = { at: 0, state: "", tick: -1 };
+    let shown = { at: 0, state: "", tick: -1, recording: "" };
 
     const draw = async (jpeg: Blob) => {
       const bitmap = await createImageBitmap(jpeg).catch(() => null);
@@ -84,8 +84,10 @@ export function useLive(): Live {
         if (jpeg) void draw(jpeg);
         const tick = m.tick?.number ?? -1;
         const now = performance.now();
-        if (m.state === shown.state && tick === shown.tick && now - shown.at < TEXT_EVERY_MS) return;
-        shown = { at: now, state: m.state, tick };
+        const recording = m.recording?.id ?? "";
+        const same = m.state === shown.state && tick === shown.tick && recording === shown.recording;
+        if (same && now - shown.at < TEXT_EVERY_MS) return;
+        shown = { at: now, state: m.state, tick, recording };
         setMessage(m);
         const latest = m.tick;
         if (latest) setHistory((h) => extend(h, latest));

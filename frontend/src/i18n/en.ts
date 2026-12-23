@@ -153,6 +153,8 @@ export const en: Texts = {
     interval: "Interval in minutes",
     consent: "The person has agreed to the recording in writing.",
     startRecord: "Start recording",
+    unavailable: (names: string) =>
+      `Not computed because the reference recordings are missing on this computer: ${names}.`,
     saved: "The session is saved and listed under “Recordings”.",
     kssTitle: "How sleepy have you been during the last 5 minutes?",
     kssHint: "Karolinska Sleepiness Scale. Choose an answer (keys 1 to 9 work as well) and confirm it.",
@@ -354,7 +356,7 @@ export const en: Texts = {
       noise: "Deviation, share of the open–closed EAR distance",
       drop: "Share of lost frames",
       false_closure: "False closures per min",
-      face_loss: "Gap in s",
+      face_loss: "Face losses per min",
       fps: "Frames/s",
     },
     mae: "Mean deviation in points",

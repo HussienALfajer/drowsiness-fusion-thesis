@@ -31,7 +31,7 @@ from drowsyfusion.experiments.engine import effective_fuser, make_run
 from drowsyfusion.external import DatasetError
 from drowsyfusion.extract import cache_path, load_cache, read_meta
 from drowsyfusion.fusion.base import LEVELS, YELLOW, RED, FusionSeries, LevelMap, batch_from_cache, literature_anchors, literature_weights
-from drowsyfusion.fusion.normalise import NORMALISERS
+from drowsyfusion.fusion.normalise import NORMALISERS, PercentileNormaliser, ZScoreNormaliser
 from drowsyfusion.fusion.registry import CATALOGUE, Reference, build_fuser, fit_fuser, needs_fit
 from drowsyfusion.truth import load_truth
 from drowsyfusion.windows import CORE_FEATURES, WindowSpec
@@ -53,6 +53,10 @@ MESSAGES: dict[str, tuple[str, str]] = {
     "fuser.invalid": ("Diese Einstellung ist nicht gültig: {detail}", "This setting is not valid: {detail}"),
     "fuser.needs_labels": ("Überwachte Verfahren brauchen Müdigkeitslabels, die noch nicht vorliegen.",
                            "Supervised approaches need drowsiness labels, which do not exist yet."),
+    "fuser.no_references": ("Dieses Verfahren braucht die Referenzaufnahmen des Datensatzes „baseline“. Sie fehlen auf diesem Computer.",
+                            "This approach needs the reference recordings of the dataset “baseline”. They are missing on this computer."),
+    "fuser.other_person": ("Eine persönliche Normierung braucht wache Aufnahmen derselben Person. Im Labor gibt es sie nur für den Datensatz „baseline“.",
+                           "A personal normalisation needs alert recordings of the same person. The lab only has them for the dataset “baseline”."),
     "experiment.unknown": ("Das Experiment „{name}“ gibt es nicht.", "There is no experiment “{name}”."),
     "experiment.no_results": ("„{name}“ wurde noch nicht ausgeführt.", "“{name}” has not been run yet."),
     "experiment.no_figure": ("Diese Abbildung gibt es nicht.", "There is no such figure."),
@@ -68,6 +72,11 @@ MESSAGES: dict[str, tuple[str, str]] = {
     "live.command": ("Der Befehl ist nicht gültig: {detail}", "The command is not valid: {detail}"),
     "camera.lost": ("Die Kamera {index} liefert keine Bilder mehr.", "Camera {index} stopped delivering images."),
     "session.unknown": ("Diese Sitzung gibt es nicht.", "There is no such session."),
+    "session.busy": ("Eine Datei der Sitzung ist noch geöffnet. Bitte das Video schließen und noch einmal löschen.",
+                     "A file of the session is still open. Please close the video and delete again."),
+    "session.not_saved": ("Die Aufzeichnung konnte nicht gespeichert werden (Speicherplatz prüfen). Bereits geschriebene Teile werden beim nächsten "
+                          "Start wiederhergestellt. {detail}",
+                          "The recording could not be saved (check the free disk space). Parts already written are restored at the next start. {detail}"),
     "session.active": ("Diese Sitzung wird gerade aufgezeichnet.", "This session is being recorded."),
 }
 
@@ -235,6 +244,13 @@ def browser_video(dataset: str, recording: str) -> Path:
     return target
 
 
+def delete_session(session: str) -> None:
+    """The session and every converted copy of its video."""
+    for copy in (PREVIEWS / "own").glob(f"{session}-*.mp4") if sessions.SESSION_ID.fullmatch(session) else ():
+        copy.unlink()
+    sessions.delete_session(session)
+
+
 def _transcode(source: Path, target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_name(target.stem + ".tmp.mp4")
@@ -326,7 +342,11 @@ def fuse(request: m.FuseRequest) -> m.FuseResponse:
         raise ApiError(422, "fuser.invalid", detail=str(e)) from None
     fitted_on = 0
     if needs_fit(fuser):
+        if request.dataset != "baseline" and isinstance(fuser.normaliser, (ZScoreNormaliser, PercentileNormaliser)):
+            raise ApiError(409, "fuser.other_person")
         refs = [x for x in references(run["windows"]) if request.dataset != "baseline" or x.recording != r.id]
+        if not refs:
+            raise ApiError(409, "fuser.no_references")
         fuser, fitted_on = fit_fuser(fuser, refs), len(refs)
     batch = batch_from_cache(cache, WindowSpec(**run["windows"]), request.step_s)
     standard = batch if run["windows"] == vars(WindowSpec.baseline()) else batch_from_cache(cache, step_s=request.step_s)

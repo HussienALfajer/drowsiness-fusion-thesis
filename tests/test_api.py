@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import struct
 import sys
+import threading
 import time
 
 import cv2
@@ -194,6 +195,11 @@ def test_evaluation_summary(client) -> None:
 
 
 # ----------------------------------------------------------------- security
+def test_foreign_pages_cannot_open_the_cameras(client) -> None:
+    assert client.get("/api/live/cameras").status_code in (404, 405)
+    assert client.post("/api/live/cameras", headers={"origin": "https://example.org"}).status_code == 403
+
+
 def test_foreign_pages_are_refused(client) -> None:
     evil = {"Origin": "https://example.com"}
     assert client.post("/api/live/kss", json={"value": 3}, headers=evil).status_code == 403
@@ -366,6 +372,8 @@ def test_unfinished_sessions_are_recovered(root) -> None:
         w.write(row | {"t": 5.0 + i / 30}, None)
     w.add_kss(10.0, 4)
     assert not list(iter_recordings("own"))
+    assert sessions.recover() == [], "a session that is still being written must stay untouched"
+    w._release()  # the system does this when the process dies
     assert sessions.recover() == [w.id]
     r = next(iter_recordings("own"))
     assert len(load_cache(r)) == sessions.PART_ROWS and sessions.kss_reports(r)[0]["t"] == 5.0
@@ -374,3 +382,86 @@ def test_unfinished_sessions_are_recovered(root) -> None:
         sessions.SessionWriter("Max Mustermann", video=False, source="")
     with pytest.raises(ValueError):
         sessions.delete_session("..")
+
+
+ROW = {"t": 0.0, "closure_start": np.nan, "closure_stop": np.nan, "yawn_start": np.nan, "head_drop_start": np.nan}
+
+
+def test_a_damaged_part_costs_only_itself(root) -> None:
+    w = sessions.SessionWriter("P8", video=False, source="clip")
+    for i in range(2 * sessions.PART_ROWS):
+        w.write(ROW | {"t": i / 30}, None)
+    w._release()
+    (w.path / "part-00002.parquet").write_bytes(b"PAR1 cut off")
+    broken = root / "sessions" / "20260101-000000-P9"
+    broken.mkdir()
+    (broken / "session.json").write_text('{"ended_at": null}')
+    assert sessions.recover() == [w.id]
+    assert len(load_cache(next(iter_recordings("own", [w.id])))) == sessions.PART_ROWS
+    assert (w.path / "damaged-part-00002.parquet").is_file()
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="only Windows keeps open files")
+def test_deleting_an_open_video_can_be_repeated(root) -> None:
+    w = sessions.SessionWriter("P1", video=False, source="clip")
+    w.write(ROW, None)
+    w.finish()
+    (w.path / "video.mp4").write_bytes(b"x")
+    copy = root / "preview" / "own" / f"{w.id}-abc.mp4"
+    copy.parent.mkdir(parents=True)
+    copy.write_bytes(b"x")
+    with (w.path / "video.mp4").open("rb"), pytest.raises(PermissionError):
+        service.delete_session(w.id)
+    assert [s["id"] for s in sessions.list_sessions()] == [w.id]
+    service.delete_session(w.id)
+    assert not w.path.exists() and not copy.exists()
+
+
+def test_live_measurements_are_never_extracted_again(root) -> None:
+    from drowsyfusion.extract import extract
+    w = sessions.SessionWriter("P1", video=False, source="clip")
+    w.write(ROW, None)
+    w.finish()
+    assert extract(next(iter_recordings("own", [w.id])), force=True).skipped
+
+
+def test_live_runs_without_reference_recordings(root, clip) -> None:
+    engine = LiveEngine(references=lambda: [])
+    engine.start(LiveSource("file", path=clip, label="clip", speed=0))
+    engine._thread.join(60)
+    assert engine.latest.state == "ended" and engine.latest.unavailable == ("decorrelated",)
+    assert len(engine.latest.tick.outputs) == 5
+
+
+def test_overlapping_starts_leave_one_thread(root, clip) -> None:
+    engine = LiveEngine(references=lambda: [])
+    source = LiveSource("file", path=clip, label="clip", speed=1.0)
+    engine.start(source)
+    calls = [threading.Thread(target=engine.start, args=(source,)) for _ in range(3)]
+    for c in calls:
+        c.start()
+    for c in calls:
+        c.join(60)
+    assert sum(t.name == "live" for t in threading.enumerate()) == 1
+    engine.stop()
+    assert not any(t.name == "live" for t in threading.enumerate())
+
+
+def test_a_failed_save_is_reported(root, clip, monkeypatch) -> None:
+    def full(*_a, **_k):
+        raise OSError(28, "No space left on device")
+    monkeypatch.setattr(sessions, "_complete", full)
+    engine = LiveEngine(references=lambda: [])
+    engine.start(LiveSource("file", path=clip, label="clip", speed=0))
+    engine.start_recording(sessions.SessionWriter("P1", video=False, source="clip"))
+    engine._thread.join(60)
+    assert engine.latest.state == "error" and engine.latest.error == "session.not_saved" and engine.latest.recording is None
+
+
+def test_personal_normalisation_needs_the_same_person(client, recording) -> None:
+    w = sessions.SessionWriter("P2", video=False, source="clip")
+    for row in load_cache(recording).head(300).to_dict("records"):
+        w.write(row, None)
+    w.finish()
+    body = {"dataset": "own", "recording": w.id, "fuser": {"type": "linear", "normaliser": {"kind": "zscore"}}}
+    assert code(client.post("/api/fuse", json=body)) == "fuser.other_person"

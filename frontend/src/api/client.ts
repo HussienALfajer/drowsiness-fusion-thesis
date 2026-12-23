@@ -52,3 +52,18 @@ export function records(table: Table | null | undefined): Record<string, number 
 }
 
 export const asNumber = (v: unknown): number => (typeof v === "number" ? v : NaN);
+
+/** Position of the sample closest to `t` in ascending times, or null when none
+ *  lies within `within` seconds (a gap in the recording). */
+export function nearest(times: number[], t: number, within = 0.15): number | null {
+  let low = 0;
+  let high = times.length;
+  while (low < high) {
+    const middle = (low + high) >> 1;
+    if ((times[middle] ?? 0) < t) low = middle + 1;
+    else high = middle;
+  }
+  const distance = (i: number) => Math.abs((times[i] ?? Infinity) - t);
+  const best = low > 0 && distance(low - 1) <= distance(low) ? low - 1 : low;
+  return distance(best) <= within ? best : null;
+}

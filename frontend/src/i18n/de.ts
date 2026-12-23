@@ -161,6 +161,7 @@ export const de = {
     interval: "Abstand in Minuten",
     consent: "Die Person hat der Aufzeichnung schriftlich zugestimmt.",
     startRecord: "Aufzeichnung starten",
+    unavailable: (names: string) => `Nicht berechnet, weil die Referenzaufnahmen auf diesem Computer fehlen: ${names}.`,
     saved: "Die Sitzung ist gespeichert und steht unter „Aufnahmen“.",
     kssTitle: "Wie schläfrig waren Sie in den letzten 5 Minuten?",
     kssHint:
@@ -371,7 +372,7 @@ export const de = {
       noise: "Streuung, Anteil des EAR-Abstands offen–geschlossen",
       drop: "Anteil verlorener Bilder",
       false_closure: "Falsche Lidschlüsse pro min",
-      face_loss: "Ausfall in s",
+      face_loss: "Gesichtsverluste pro min",
       fps: "Bilder/s",
     } as Record<string, string>,
     mae: "Mittlere Abweichung in Punkten",

@@ -51,6 +51,10 @@ _COLUMNS = ("t", "frame", "calibrating", "frame_valid", "mouth_ok", "pose_ok", "
             "long_closure_warning")
 
 
+class NoReferences(ValueError):
+    """A fuser is fitted on recordings that are not on this computer."""
+
+
 # ------------------------------------------------------------------ features
 class OnlineFeatures:
     """The rolling part of the cache that the core features need."""
@@ -116,6 +120,8 @@ class LiveUpdate:
     """Key of the message catalogue, e.g. `camera.open_failed`."""
     error_params: Mapping[str, Any] = field(default_factory=dict)
     recording: Mapping[str, Any] | None = None
+    unavailable: tuple[str, ...] = ()
+    """Fusers left out because their reference recordings are missing."""
 
 
 @dataclass(frozen=True)
@@ -138,6 +144,8 @@ class LiveEngine:
         self.settings = settings or Settings.load()
         self._references = references
         self._lock = threading.RLock()
+        self._control = threading.RLock()
+        """Held for the whole of a start or stop, never by the capture thread."""
         self._thread: threading.Thread | None = None
         self._stop = threading.Event()
         self._listeners: set[Callable[[], None]] = set()
@@ -202,40 +210,31 @@ class LiveEngine:
 
     # ------------------------------------------------------------- controls
     def start(self, source: LiveSource) -> None:
-        with self._lock:
+        with self._control:
             self.stop()
-            self._stop = threading.Event()
-            self._history.clear()
-            self._calibrate = False
-            self._pending_events.clear()
-            self._latest = LiveUpdate(self._seq, "starting", source=source.label)
-            self._thread = threading.Thread(target=self._run, args=(source, self._stop), name="live", daemon=True)
-            self._publish()
-            self._thread.start()
+            with self._lock:
+                self._stop = threading.Event()
+                self._history.clear()
+                self._calibrate = False
+                self._pending_events.clear()
+                self._latest = LiveUpdate(self._seq, "starting", source=source.label)
+                self._thread = threading.Thread(target=self._run, args=(source, self._stop), name="live", daemon=True)
+                self._publish()
+                self._thread.start()
 
     def stop(self, timeout: float = 10.0) -> None:
-        thread = self._thread
-        if thread is not None and thread.is_alive() and thread is not threading.current_thread():
-            self._stop.set()
-            # The worker takes the lock to publish, so it must be free here.
-            self._lock_released_join(thread, timeout)
-        self._thread = None
-        self.stop_recording()
-        if self._latest.state in ("starting", "running"):
-            self._publish(state="idle", jpeg=None, metrics=None)
-
-    def _lock_released_join(self, thread: threading.Thread, timeout: float) -> None:
-        depth = 0
-        while self._lock._is_owned():  # type: ignore[attr-defined]
-            self._lock.release()
-            depth += 1
-        try:
-            thread.join(timeout)
-        finally:
-            for _ in range(depth):
-                self._lock.acquire()
-        if thread.is_alive():
-            raise RuntimeError("the capture thread did not stop")
+        with self._control:
+            thread = self._thread
+            if thread is not None and thread.is_alive():
+                self._stop.set()
+                # The worker takes `_lock` to publish, so it must be free here.
+                thread.join(timeout)
+                if thread.is_alive():
+                    raise RuntimeError("the capture thread did not stop")
+            self._thread = None
+            self.stop_recording()
+            if self._latest.state in ("starting", "running"):
+                self._publish(state="idle", jpeg=None, metrics=None)
 
     def calibrate(self) -> None:
         self._calibrate = True
@@ -261,8 +260,23 @@ class LiveEngine:
         if needs_fit(fuser):
             if self._references is None:
                 raise ValueError(f"{fuser.name} needs reference recordings")
-            fuser = fit_fuser(fuser, self._references())
+            references = self._references()
+            if not references:
+                raise NoReferences(f"{fuser.name} needs the baseline recordings, which are missing or not extracted")
+            fuser = fit_fuser(fuser, references)
         return fuser
+
+    def _fusers(self, configs: Sequence[Mapping[str, Any]]) -> tuple[dict[str, Fuser], tuple[str, ...]]:
+        """The fusers by name and the names of those that cannot run here."""
+        found, missing = {}, []
+        for c in configs:
+            name = str(c.get("name", c["type"]))
+            try:
+                found[name] = self._fuser(c)
+            except NoReferences as e:
+                log.warning("%s", e)
+                missing.append(name)
+        return found, tuple(missing)
 
     # ------------------------------------------------------------ recording
     def start_recording(self, session: SessionWriter) -> None:
@@ -278,8 +292,10 @@ class LiveEngine:
             session, self._session = self._session, None
         if session is None:
             return None
-        session.finish()
-        self._publish()
+        try:
+            session.finish()
+        finally:
+            self._publish()
         return session.id
 
     def add_kss(self, value: int) -> float:
@@ -307,8 +323,12 @@ class LiveEngine:
                 if self._thread is threading.current_thread() or stop.is_set():
                     session, self._session = self._session, None
             if session is not None:
-                session.finish()
-                self._publish()
+                try:
+                    session.finish()
+                    self._publish()
+                except OSError as e:
+                    log.exception("the recording could not be completed")
+                    self._publish(state="error", error="session.not_saved", error_params={"detail": str(e)}, jpeg=None)
 
     def _measure(self, spec: LiveSource, stop: threading.Event) -> None:
         if spec.kind == "camera":
@@ -326,6 +346,7 @@ class LiveEngine:
             started, first_t, next_tick, number, event_id = time.perf_counter(), None, 0.0, 0, 0
             events: deque[LiveEvent] = deque(maxlen=MAX_EVENTS)
             tick: Tick | None = None
+            unavailable: tuple[str, ...] = ()
             while not stop.is_set():
                 raw = source.read()
                 if raw is None:
@@ -357,7 +378,7 @@ class LiveEngine:
                     configs = self._configs if self._new_configs else None
                     self._new_configs = False
                 if configs is not None:
-                    fusers = {str(c.get("name", c["type"])): self._fuser(c) for c in configs}
+                    fusers, unavailable = self._fusers(configs)
                     next_tick = t
                 if session is not None:
                     session.write(row, frame.image)
@@ -379,7 +400,7 @@ class LiveEngine:
                         self._history.append(tick)
                     next_tick = max(next_tick + FUSE_EVERY_S, t)
                 self._publish(state="running", metrics=m, tick=tick, events=tuple(events), jpeg=self._encode(frame.image, pipeline),
-                              size=(frame.width, frame.height), fps=float(m.fps), error=None, error_params={})
+                              size=(frame.width, frame.height), fps=float(m.fps), error=None, error_params={}, unavailable=unavailable)
 
     def _encode(self, image: np.ndarray, pipeline: BlinkPipeline) -> bytes:
         result = pipeline.last_result if self._overlay != "none" else None
@@ -397,4 +418,4 @@ def _advance(fuser: Fuser, batch: FeatureBatch) -> FusionOutput:
     return fuser._advance(batch, fuser._state).output(0)
 
 
-__all__ = ["CORE_FEATURES", "LiveEngine", "LiveEvent", "LiveSource", "LiveUpdate", "OnlineFeatures", "Tick"]
+__all__ = ["CORE_FEATURES", "LiveEngine", "LiveEvent", "LiveSource", "LiveUpdate", "NoReferences", "OnlineFeatures", "Tick"]

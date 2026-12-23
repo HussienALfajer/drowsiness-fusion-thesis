@@ -5,19 +5,24 @@ feature cache in the format of `extract` and, if wanted, the video. Nothing
 leaves the computer and nothing here is versioned.
 
 Measurements are written in parts while recording, so a crash loses at most
-the last part; `recover` completes such a session at the next start.
+the last part; `recover` completes such a session at the next start. A lock
+that the system frees with the process keeps `recover` away from a session
+that another running server is still writing.
 """
 from __future__ import annotations
 
 import json
+import logging
 import math
+import os
 import re
 import shutil
 import threading
+import time
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Mapping
+from typing import IO, Any, Mapping
 
 import cv2
 import numpy as np
@@ -29,11 +34,30 @@ from blinkdetect.config import Settings
 
 from drowsyfusion.datasets import DATA_ROOT, Recording
 
+log = logging.getLogger(__name__)
+
 SESSIONS_ROOT = DATA_ROOT / "sessions"
 PART_ROWS = 900
 VIDEO_FPS = 30.0
 PARTICIPANT = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,15}")
 SESSION_ID = re.compile(r"\d{8}-\d{6}-[A-Za-z0-9][A-Za-z0-9_-]{0,15}")
+
+
+def _lock(path: Path) -> IO[bytes] | None:
+    """The open lock file of a session, or None while another writer has it."""
+    handle = (path / "writer.lock").open("ab")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            handle.seek(0)
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        handle.close()
+        return None
+    return handle
 
 
 class _Video:
@@ -85,12 +109,11 @@ class SessionWriter:
         self._t0: float | None = None
         self._lock = threading.RLock()
         self._closed = False
+        self._owner = _lock(self.path)
         self._save()
 
     def _save(self) -> None:
-        tmp = self.path / "session.tmp"
-        tmp.write_text(json.dumps(self.info, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        tmp.replace(self.path / "session.json")
+        _write_info(self.path, self.info)
 
     def status(self) -> dict[str, Any]:
         with self._lock:
@@ -121,7 +144,10 @@ class SessionWriter:
     def _flush(self) -> None:
         if self._rows:
             self._parts += 1
-            pd.DataFrame(self._rows).to_parquet(self.path / f"part-{self._parts:05d}.parquet", index=False)
+            part = self.path / f"part-{self._parts:05d}.parquet"
+            tmp = part.with_suffix(".tmp")
+            pd.DataFrame(self._rows).to_parquet(tmp, index=False)
+            tmp.replace(part)
             self._rows = []
             self._save()
 
@@ -139,18 +165,40 @@ class SessionWriter:
             if self._closed:
                 return
             self._closed = True
-            self._flush()
-            if self._video is not None:
-                self._video.close()
-            _complete(self.path, self.info)
+            try:
+                self._flush()
+                if self._video is not None:
+                    self._video.close()
+                _complete(self.path, self.info)
+            finally:  # after a full disk, `recover` can still complete the session
+                self._release()
+
+    def _release(self) -> None:
+        if self._owner is not None:
+            self._owner.close()
+            self._owner = None
+
+    def discard(self) -> None:
+        """Remove a session that never started."""
+        with self._lock:
+            self._closed = True
+            self._release()
+            shutil.rmtree(self.path, ignore_errors=True)
 
 
 def _complete(path: Path, info: dict[str, Any]) -> None:
     """Join the parts into the cache and mark the session as finished."""
     from drowsyfusion.extract import CACHE_VERSION, META_KEY, settings_hash
-    parts = sorted(path.glob("part-*.parquet"))
-    if parts:
-        frame = pd.concat([pd.read_parquet(p) for p in parts], ignore_index=True)
+    parts, frames = [], []
+    for part in sorted(path.glob("part-*.parquet")):
+        try:
+            frames.append(pd.read_parquet(part))
+            parts.append(part)
+        except (OSError, pa.ArrowInvalid):  # cut off by a power failure; the other parts are still good
+            log.warning("%s: %s cannot be read and is left out", info["id"], part.name)
+            part.replace(part.with_name(f"damaged-{part.name}"))
+    if frames:
+        frame = pd.concat(frames, ignore_index=True)
         info["duration_s"], info["frames"] = float(frame["t"].iloc[-1]), len(frame)
         cfg = Settings.load()
         meta = {"cache_version": CACHE_VERSION, "settings_hash": settings_hash(cfg), "recording": info["id"], "dataset": "own",
@@ -158,29 +206,48 @@ def _complete(path: Path, info: dict[str, Any]) -> None:
                 "fps": len(frame) / max(1e-9, info["duration_s"]), "settings": cfg.to_dict()}
         table = pa.Table.from_pandas(frame, preserve_index=False)
         table = table.replace_schema_metadata({**(table.schema.metadata or {}), META_KEY: json.dumps(meta)})
-        pq.write_table(table, path / "cache.parquet", compression="zstd")
-        for p in parts:
-            p.unlink()
+        tmp = path / "cache.tmp"
+        pq.write_table(table, tmp, compression="zstd")
+        tmp.replace(path / "cache.parquet")
     info["ended_at"] = datetime.now().astimezone().isoformat(timespec="seconds")
-    (path / "session.json").write_text(json.dumps(info, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    _write_info(path, info)
+    # Last, so that a crash in between never leaves fewer rows than were measured.
+    for part in parts:
+        part.unlink()
+
+
+def _write_info(path: Path, info: Mapping[str, Any]) -> None:
+    tmp = path / "session.tmp"
+    tmp.write_text(json.dumps(info, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(path / "session.json")
 
 
 def read_session(path: Path) -> dict[str, Any] | None:
     try:
-        return json.loads((path / "session.json").read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+        info = json.loads((path / "session.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
         return None
+    return info if isinstance(info, dict) and {"id", "participant", "ended_at"} <= info.keys() else None
 
 
 def recover(root: Path | None = None) -> list[str]:
-    """Complete sessions that a crash left open. Call only while no
-    recording is running."""
+    """Complete sessions that a crash left open. Sessions that are still being
+    written are left alone, and one broken session does not hide the others."""
     done = []
     for path in sorted((root or SESSIONS_ROOT).glob("*")):
         info = read_session(path)
-        if info is not None and info["ended_at"] is None:
+        if info is None or info["ended_at"] is not None:
+            continue
+        owner = _lock(path)
+        if owner is None:
+            continue
+        try:
             _complete(path, info)
             done.append(info["id"])
+        except Exception:  # noqa: BLE001 - the server must start; the files stay for the next attempt
+            log.exception("session %s cannot be completed", path.name)
+        finally:
+            owner.close()
     return done
 
 
@@ -190,13 +257,27 @@ def list_sessions(root: Path | None = None) -> list[dict[str, Any]]:
 
 
 def delete_session(session_id: str, root: Path | None = None) -> None:
-    """Remove a session with everything in it (a participant's right)."""
+    """Remove a session with everything in it (a participant's right).
+
+    The video goes first and `session.json` last: if a file is still open, the
+    session stays listed and deleting can be repeated.
+    """
     if not SESSION_ID.fullmatch(session_id):
         raise ValueError("not a session id")
     path = (root or SESSIONS_ROOT) / session_id
     if read_session(path) is None:
         raise FileNotFoundError(session_id)
-    shutil.rmtree(path)
+    files = sorted((p for p in path.iterdir()), key=lambda p: (p.name == "session.json", p.suffix != ".mp4"))
+    for file in files:
+        for wait in (0.1, 0.3, 0.6, 1.0, None):  # the browser may just be closing the video
+            try:
+                file.unlink()
+                break
+            except PermissionError:
+                if wait is None:
+                    raise
+                time.sleep(wait)
+    path.rmdir()
 
 
 @dataclass(frozen=True)

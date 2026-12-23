@@ -57,7 +57,8 @@ def update_model(u: LiveUpdate, overlay: str) -> m.LiveMessage:
         seq=u.seq, state=u.state, source=u.source, width=u.size[0] if u.size else None, height=u.size[1] if u.size else None, fps=round(u.fps, 1),
         overlay=overlay, metrics=metrics, tick=tick_model(u.tick) if u.tick else None,
         events=[m.LiveEventModel(id=e.id, t=round(e.t, 3), kind=e.kind, duration_ms=_r(e.duration_ms, 1), value=e.value) for e in u.events],
-        recording=m.LiveRecording(**u.recording) if u.recording else None, error=message(u.error, u.error_params) if u.error else None)
+        recording=m.LiveRecording(**u.recording) if u.recording else None, unavailable=list(u.unavailable),
+        error=message(u.error, u.error_params) if u.error else None)
 
 
 def packet(u: LiveUpdate, overlay: str) -> bytes:
@@ -102,8 +103,13 @@ def execute(engine: LiveEngine, command: m.LiveCommand) -> None:
             raise ApiError(422, "live.consent")
         if not PARTICIPANT.fullmatch(command.participant or ""):
             raise ApiError(422, "live.participant")
-        engine.start_recording(SessionWriter(command.participant or "", video=command.video, source=engine.latest.source or "", note=command.note,
-                                             kss_interval_min=command.kss_interval_min, study=command.study))
+        session = SessionWriter(command.participant or "", video=command.video, source=engine.latest.source or "", note=command.note,
+                                kss_interval_min=command.kss_interval_min, study=command.study)
+        try:
+            engine.start_recording(session)
+        except RuntimeError:
+            session.discard()
+            raise
     elif command.action == "stop_recording":
         if engine.stop_recording() is None:
             raise ApiError(409, "live.not_recording")
@@ -137,6 +143,8 @@ async def serve(ws: WebSocket, engine: LiveEngine) -> None:
                 first: Any = e.errors()[0]
                 where = ".".join(map(str, first["loc"]))
                 reply = m.LiveReply(type="error", action=action, error=message("live.command", {"detail": f"{where}: {first['msg']}"}))
+            except OSError as e:
+                reply = m.LiveReply(type="error", action=action, error=message("session.not_saved", {"detail": str(e)}))
             except RuntimeError as e:
                 reply = m.LiveReply(type="error", action=action, error=message("live.failed", {"detail": str(e)}))
             await ws.send_text(reply.model_dump_json())
@@ -153,4 +161,9 @@ async def serve(ws: WebSocket, engine: LiveEngine) -> None:
         unsubscribe()
         for task in tasks:
             task.cancel()
-        await asyncio.gather(*tasks, return_exceptions=True)
+        # not gather(): cancelled while waiting, it raises a new CancelledError
+        # that the cancel scope of the server does not recognise as its own
+        await asyncio.wait(tasks)
+        for task in tasks:
+            if not task.cancelled():
+                task.exception()  # marks it as seen

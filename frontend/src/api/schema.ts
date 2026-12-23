@@ -270,13 +270,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        get?: never;
+        put?: never;
         /**
          * Get Cameras
-         * @description Opens every camera for a moment; only on the user's request.
+         * @description Opens every camera for a moment; only on the user's request. A POST,
+         *     so that the origin check keeps other web sites out.
          */
-        get: operations["get_cameras_api_live_cameras_get"];
-        put?: never;
-        post?: never;
+        post: operations["get_cameras_api_live_cameras_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -777,6 +778,8 @@ export interface components {
             /** Events */
             events: components["schemas"]["LiveEventModel"][];
             recording: components["schemas"]["LiveRecording"] | null;
+            /** Unavailable */
+            unavailable: string[];
             error: components["schemas"]["ErrorDetail"] | null;
         };
         /** LiveMetrics */
@@ -1786,7 +1789,7 @@ export interface operations {
             };
         };
     };
-    get_cameras_api_live_cameras_get: {
+    get_cameras_api_live_cameras_post: {
         parameters: {
             query?: never;
             header?: never;

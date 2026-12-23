@@ -221,7 +221,8 @@ def extract(recording: Recording, settings: Settings | None = None, root: Path =
     """Extract one recording into its Parquet cache (no-op when fresh)."""
     cfg = settings if settings is not None else Settings.load()
     path = cache_path(recording, root)
-    if not force and is_fresh(recording, cfg, root):
+    # A live measurement is the original; a video of it could only make it worse.
+    if (read_meta(path) or {}).get("live") or (not force and is_fresh(recording, cfg, root)):
         frames = pq.read_metadata(path).num_rows
         return ExtractResult(recording.key, path, frames, 0.0, True)
     cfg = settings_for(recording, cfg)

@@ -3,7 +3,7 @@ import type { ECharts } from "echarts/core";
 import { ArrowLeft, SlidersHorizontal, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { api, post, q, type Schemas } from "../api/client";
+import { api, nearest, post, q, type Schemas } from "../api/client";
 import { FUSERS, type Tokens } from "../colors";
 import { axis, base, ChartCard, localNumber, type Option } from "../components/Chart";
 import { Button, Card, Dialog, Failure, Loading, PageTitle } from "../components/ui";
@@ -30,6 +30,7 @@ export default function RecordingDetail() {
   const chart = useRef<ECharts | null>(null);
   const cursor = useRef<HTMLDivElement>(null);
   const [videoFailed, setVideoFailed] = useState(false);
+  const [released, setReleased] = useState(false);
   const [confirm, setConfirm] = useState(false);
 
   const list = useQuery({
@@ -60,7 +61,13 @@ export default function RecordingDetail() {
     }, []),
   });
   const remove = useMutation({
-    mutationFn: () => api(`/api/sessions/${q(id)}`, { method: "DELETE" }),
+    mutationFn: () => {
+      // Windows cannot delete a file that the player still holds open.
+      video.current?.pause();
+      setReleased(true);
+      return api(`/api/sessions/${q(id)}`, { method: "DELETE" });
+    },
+    onError: () => setReleased(false),
     onSuccess: async () => {
       await client.invalidateQueries({ queryKey: ["recordings", "own"] });
       navigate("/recordings?dataset=own");
@@ -312,8 +319,8 @@ export default function RecordingDetail() {
               preload="auto"
               aria-label={`${t.recordings.video} ${id}`}
               className="aspect-[4/3] w-full rounded bg-black"
-              src={`/api/recordings/${q(id)}/video?dataset=${q(dataset)}`}
-              onError={() => setVideoFailed(true)}
+              src={released ? undefined : `/api/recordings/${q(id)}/video?dataset=${q(dataset)}`}
+              onError={() => !released && setVideoFailed(true)}
             />
           )}
           {info && (
@@ -367,10 +374,10 @@ export default function RecordingDetail() {
                 ],
                 rows: (fused.data[0]?.t ?? []).map((x, k) => {
                   // The signals have a finer grid than the index.
-                  const i = Math.round((x - (s.t[0] ?? 0)) / 0.1);
+                  const i = nearest(s.t, x);
                   return [
                     x,
-                    ...["ear_mean", "mar", "dpitch"].map((n) => s.fields[n]?.[i] ?? null),
+                    ...["ear_mean", "mar", "dpitch"].map((n) => (i === null ? null : (s.fields[n]?.[i] ?? null))),
                     ...fused.data.map((d) => d?.result.index[k] ?? null),
                   ];
                 }),

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { records } from "../api/client";
+import { nearest, records } from "../api/client";
 import { splitSystem, TOKENS } from "../colors";
 import { makeFormat } from "../i18n";
 import { de } from "../i18n/de";
@@ -102,4 +102,15 @@ it("keeps text readable on every surface (WCAG AA)", () => {
         const [a, b] = [luminance(text), luminance(ground)].sort((x, y) => y - x) as [number, number];
         expect((a + 0.05) / (b + 0.05)).toBeGreaterThanOrEqual(4.5);
       }
+});
+
+describe("nearest sample", () => {
+  it("looks up by time, also after a gap", () => {
+    const times = [0, 0.1, 0.2, 2.2, 2.3];
+    expect(nearest(times, 0.12)).toBe(1);
+    expect(nearest(times, 2.2)).toBe(3);
+    expect(nearest(times, 1)).toBeNull();
+    expect(nearest(times, 9)).toBeNull();
+    expect(nearest([], 0)).toBeNull();
+  });
 });

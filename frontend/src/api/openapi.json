@@ -3,7 +3,7 @@
   "info": {
     "title": "DrowsyFusion",
     "description": "Measurement, fusion and evaluation of a camera-based drowsiness index. Not a medical device.",
-    "version": "0.1.0"
+    "version": "1.0.0"
   },
   "paths": {
     "/api/datasets": {
@@ -955,13 +955,13 @@
       }
     },
     "/api/live/cameras": {
-      "get": {
+      "post": {
         "tags": [
           "live"
         ],
         "summary": "Get Cameras",
-        "description": "Opens every camera for a moment; only on the user's request.",
-        "operationId": "get_cameras_api_live_cameras_get",
+        "description": "Opens every camera for a moment; only on the user's request. A POST,\nso that the origin check keeps other web sites out.",
+        "operationId": "get_cameras_api_live_cameras_post",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -972,7 +972,7 @@
                     "$ref": "#/components/schemas/CameraModel"
                   },
                   "type": "array",
-                  "title": "Response Get Cameras Api Live Cameras Get"
+                  "title": "Response Get Cameras Api Live Cameras Post"
                 }
               }
             }
@@ -2483,6 +2483,13 @@
               }
             ]
           },
+          "unavailable": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unavailable"
+          },
           "error": {
             "anyOf": [
               {
@@ -2507,6 +2514,7 @@
           "tick",
           "events",
           "recording",
+          "unavailable",
           "error"
         ],
         "title": "LiveMessage",

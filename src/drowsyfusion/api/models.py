@@ -330,6 +330,8 @@ class LiveMessage(BaseModel):
     tick: LiveTick | None
     events: list[LiveEventModel]
     recording: LiveRecording | None
+    unavailable: list[str]
+    """Fusers left out because their reference recordings are missing."""
     error: ErrorDetail | None
 
 
